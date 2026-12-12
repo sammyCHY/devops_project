@@ -2,14 +2,14 @@
 
 ### GitHub Actions and CI/CD Course Project - YAML
 
-Welcome to this engaging and practical course on GitHubs Actions and Continuous Integration/Continuous Deployment (CI/CD). In this course, I will embark on a  journey to master the art of automating your software development processes using one of the most powerful tools available on Github. Whether you're a seasoned developer or a beginner, this course is designed to equip you with the essential skills needed to streamline your development workflow, enhance the quality of your code, and significantly reduce the time to deploy new features and fixes.
+This course project introduces GitHub Actions workflow YAML and CI/CD fundamentals. It covers workflow triggers, jobs, steps, dependencies, and secrets, using sample repository tasks to explain how automated checks fit into a software delivery process.
 
 
 ## Why This Course is Relevant for Learners
 
-![The Image is the ci/cd image orchestration architecture](image/images/cicd-orchestration.png)
+![The CI/CD image orchestration architecture](image/images/cicd-orchestration.png)
 
-Imagine you are a conductor of an orchestra. Each musician (developer) plays a different instrument (code) and must synchronize perfectly to create harmonious music (software). In this scenario, GitHub Actions and CI/CD processes are like your conductor's baton, helping you to orchestrate the diverse elements of software development. Just as a conductor ensures that each musician enters at the right time and the music flows smoothly, CI/CD coordinates the various stages of development, testing, and deployment, ensuring that the final product is delivered seamlessly and efficiently. This course, therefore, is not just about learning the technicalities of GitHub Actions; It's about learning how to conduct your software development orchestra with skill and precision, leading to a symphony of streamlined processes and high-quality outcomes.   
+CI/CD pipelines automate repeatable validation and delivery tasks. GitHub Actions workflows define events that start a run, jobs executed by runners, and steps that perform the required commands or actions.   
 
 
 Lesson 3: Workflow Syntax and Structure
@@ -147,7 +147,7 @@ Lesson Details:
         # Steps will be defined next
     ```
 
-![The Image shows the build steps on the Github action workflow](image/images/build-step1.png)
+![Screenshot showing the build steps on the GitHub Actions workflow](image/images/build-step1.png)
 
 **Adding Build Steps:**
 
@@ -168,7 +168,7 @@ steps:
   run: npm run build
   # 'npm run build' runs the build script defined in your 'package.json'. This is typically used for compiling or preparing your code for deployment.
 ```
-![The Image shows the build steps on the Github action workflow](image/images/build-step2.png)
+![Screenshot showing the build steps on the GitHub Actions workflow](image/images/build-step2.png)
 
 Running Tests in the Workflow:
 
@@ -184,7 +184,7 @@ Running Tests in the Workflow:
   # 'npm test' runs the test script defined in your 'package.json'. It's crucial for ensuring that your code works as expected before deployment.
 ```  
 
-![The Image shows the run test on the Github action workflow](image/images/run-test.png)
+![Screenshot showing the run test on the GitHub Actions workflow](image/images/run-test.png)
 
 **Learner Notes:**
 
@@ -229,7 +229,7 @@ jobs:
       # Access 'CUSTOM_VAR' in a step.
 ```
 
-![The Image shows the environment variable on the Github action workflow](image/images/environmental_variables.png)
+![Screenshot showing the environment variable on the GitHub Actions workflow](image/images/environmental_variables.png)
 
 2. ### Working with Secrets: 
 
@@ -282,13 +282,13 @@ jobs:
         # Access the output of 'step-one' in 'step-two'.
 ```
 
-![The Image shows the pipeline deployment on the Github action workflow](image/images/build-completed2.png)
+![Screenshot showing the pipeline deployment on the GitHub Actions workflow](image/images/build-completed2.png)
 
 
-![The Image shows the complete deployment on the Github action workflow](image/images/build-completed.png)
+![Screenshot showing the complete deployment on the GitHub Actions workflow](image/images/build-completed.png)
 
 
-![The Image shows the last display  deployment on the Github action workflow](image/images/git-yaml-final1.png)
+![Screenshot showing the last display deployment on the GitHub Actions workflow](image/images/git-yaml-final1.png)
 
 
 **Learner Notes:**

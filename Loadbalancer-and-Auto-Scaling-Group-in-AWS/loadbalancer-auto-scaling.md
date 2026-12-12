@@ -4,7 +4,7 @@
 
 ### Load Balancer and AutoScailing group mini project. 
 
-Today, I'm Exploring two essential tools in AWS:Load Balancers and Auto Scaling Groups. Imagine Load Balancers as traffic directors, making sure every visitor to my website gets where they need to go without any jams. And when the crowd starts pouring in, Auto scaling Groups kick into gear, bringing in extra servers to handle the rush. But before I jump in, let's get comfy with some basic cloud networking concepts. Ready to get started? Let's do this!
+This guide documents an AWS lab covering load balancers, Auto Scaling groups, and the networking concepts that support them. The steps show how a load balancer distributes requests and how an Auto Scaling group maintains or adjusts EC2 capacity.
 
 
 # Project Goals:
@@ -32,49 +32,36 @@ Acquire troubleshooting skills to identify and resolve issues related to connect
 
 What is High Availability?
 
-Scalability is like being able to handle growth without breaking a sweat. Imagine I have a small bakery, and suddenly, I have to get a lot more customers than expected. Scalability means I can quickly bake more bread and pastries without the bakery falling apart. In tech, It's similar to set up my systems so that they can handle more and more users or customers without crashing or slowing down. So, whether it's adding more servers to my website during a big sale or making sure my app can handle a sudden surge in downloads, scalability ensure everything runs smoothly.
+Scalability is the ability of a system to handle changing demand by adjusting capacity or improving resource use. This lab demonstrates horizontal scaling by adding or removing EC2 instances through an Auto Scaling group.
 
 Let's understand some terms before going ahead with our practical.
 
-1. Server: It's like a big computer that stores and shares stuff, like websites or apps, with other computers.
+1. **Server:** A system that provides an application or resource over a network.
 
-2. Client: This is my computer or phone, asking the server for stuff, like loading a web page or using an app.
+2. **Client:** A user device or process that sends requests to a server.
 
-![The image shows the client and server connecting](image/images/client.png)
+![Screenshot showing the client and server connecting](image/images/client.png)
 
 
-![The image shows the client and server connecting](image/images/client2.png)
+![Screenshot showing the client and server connecting](image/images/client2.png)
 
-3. Traffic: Think of the "busy road" as the network infrastructre, like highways and streets, that connects servers (where websites and apps are hosted) to clients (like my computer or phone). It's where data packets travel back and forth, carrying information between the servers and the clients.
+3. **Traffic:** Requests and responses transmitted between clients, load balancers, and backend servers.
 
-4. Redundancy: This is like having backups for importance stuff, just in case something breaks. It's like having spare parts for my bike so that I can keep riding even if something
-breaks.
+4. **Redundancy:** Duplicate capacity or components that can continue service when another component fails.
 
-5. Server Load: Imagine a server like a superhero carrying heavy bags of data. Server load is like how heavy those bags are. Too many bags can slow the superhero down!
+5. **Server load:** The amount of work handled by a server, including active requests and resource use.
 
-6. Routing: Routing refers to the process of determining the best path for data packets to travel from their source (like a server) to their destination (like a client devices). It's like finding the most efficient route on a map to reach my destination while avoiding traffic jams and roadblocks. Routing ensures that data packets reach their intended destination quickly and reliably across the network.
+6. **Routing:** The process of selecting a path for network traffic based on destination addresses and routing rules.
 
 # What is Load balancer?
 
-- Imagine, I have a popular restaurant with only one cashier. As the day goes goes on, more and more customers start coming in, lining up to place their orders. Eventually, the line gets so long that customers become frustrated, dome may even leave without ordering, and the cashier gets overwhelmed trying to handle all the orders.
+A load balancer distributes incoming requests across a configured set of targets. Health checks can remove unhealthy targets from rotation, and the load balancer can route new requests to healthy targets. Availability depends on the application design, target health, and load-balancer configuration.
 
-- A load balancer is like adding more cashier to the restaurant to help manage the increasing number of customers. It's a specialized device or software that evenly distribute incoming network traffic or workload across multiple servers or resources.
-
-- So, I can say that a load balancer helps spread the workload across several servers, ensuring that no single server gets overwhelmed with too much traffic or requests. This not only improves the performance and response time of the system but also increase its reliability and availability. If one server goes down,the load balancer can redirect traffic to the remaining servers, minimizing downtime and ensuring that the service remains.
-
-![The image shows the client and server on loadbalancing](image/images/clients-server.png)
+![Screenshot showing the client and server on loadbalancing](image/images/clients-server.png)
 
 **Why is a load balancer important, and what could happen if we don't use it?**
 
-- Imagine my website is like a bustling restaurant, and each visitor is a hungry customer lining up to place an order. Just like how a single cashier would struggle to handle a long line of customers, a single server for my website would struggle to handle too many visitors at once.
-
-- That's where the load balancer comes in! It's like hiring extra cashiers for my restaurant. The load balancer helps spread out all those incoming visitors accross multiple servers, so no single server gets overwhelmed. Thsi keeps things running smoothly, and visitors don't have to wait forever to see my website.
-
-- But what I didn't have a load balancer? well, It's d be like trying to run a restaurant with just one cashier on a super busy day. The line would get longer and longer, customers would get frustrated and might leave without ordering. And worst of all, my cahsier would be stressed out and might even crash under the pressure.
-
-- Similarly, without a load balancer, my website could slow down or even crash when too many people try to visit it at once. Visitors would get error messages instead of seeing my awesome website, and I could end up losing customers and business.
-
-So, in simple terms, a load balancer is lkie having extra cashiers for my website, making sure everything runs smoothly even when lots of people are trying to visit it at the same time.
+A load balancer can improve availability by routing requests to healthy targets and can help distribute traffic during demand spikes. It does not create application capacity by itself; the target group and Auto Scaling configuration must provide enough healthy instances. Without a load balancer, clients may connect directly to individual instances and must handle endpoint changes or failures themselves.
 
 **Types of Load balancer**
 
@@ -110,7 +97,7 @@ Once the ALB decides which server should handle the request, it sends the reques
 **Note-** The OSI model is a framework used to understand how different network protocols interact. It has seven layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application. Each layer has a specific role, like how data is transmitted, routed, and presented to users. The Application Load Balancer (Layer 7), allowing it to make decisions based on the content of the data.  
 
 
-![The image shows the application loadbalancer](image/images/users.png)
+![Screenshot showing the application loadbalancer](image/images/users.png)
 
 Lets take a look at a few terms that will help me grasp Auto Scaling Groups easily.
 
@@ -119,12 +106,12 @@ Lets take a look at a few terms that will help me grasp Auto Scaling Groups easi
 **Scaling Out:** When things get busy, scaling out means adding more helpers to handle the work. It's like calling in extra staff at a restaurant when there's a rush of customers. This helps keep things running smoothly and prevents long waits. So scaling Out refers to increase the number of instances in response to increase demand or workload.
 
 
-![The image shows the scaling out](image/images/scaling-out.png)
+![Screenshot showing the scaling out](image/images/scaling-out.png)
 
 
 **Scaling In:** On quieter days, scaling in means sending some of the extra helpers home. It's like letting staff go home early when the restaurant isn't as busy. This saves money and makes sure I will not be paying for more help than I need. So Scaling In refers to decreasing the number of instances when the demand or workload decreases.
 
-![The image shows the scaling in](image/images/scaling-in.png)
+![Screenshot showing the scaling in](image/images/scaling-in.png)
 
 **Auto Scaling:** Auto scaling means automatically adjusting the number of servers or resources based on changing demands or workload. It's like having a smart system that adds more waiters to a restaurants when it gets busy and sends them home when it's quiet, without needing someone to do it manually. This helps ensure that websites or apps can handle varying levels of traffic efficiency and cost-effectively.
 
@@ -145,17 +132,17 @@ Will focus on configuring the Auto Scaling Group.
 We have created some EC2 instances,
 
 
-![The image shows the three ec2 instances](image/images/ec2-instances.png)
+![Screenshot showing the three EC2 instances](image/images/ec2-instances.png)
 
 
 And these instances contain some website having the below content,
 
 
-![The image shows the targer instance html](image/images/index-html-instance1.png)
+![Screenshot showing target EC2 instance response page](image/images/index-html-instance1.png)
 
-![The image shows the targer instance html](image/images/index-html-instance2.png)
+![Screenshot showing target EC2 instance response page](image/images/index-html-instance2.png)
 
-![The image shows the targer instance html](image/images/index-html-instance3.png)
+![Screenshot showing target EC2 instance response page](image/images/index-html-instance3.png)
 
 
 In a real-world scenario, all targets would typically have the same data. But here we've added different data to each of the three target instances to show how the load balancer connects to all of them.
@@ -171,7 +158,7 @@ a) Then, locate the EC2 service by using the search function.
 b) Then click on "EC2".
 
 
-![The image shows the ec2 service](image/images/ec2-service.png)
+![Screenshot showing the EC2 service](image/images/ec2-service.png)
 
 
 2. Now, scroll down untill I locate the Target groups. Click on it.
@@ -179,12 +166,12 @@ b) Then click on "EC2".
 a) Then select the option to create a new target group.
 
 
-![The image shows the target group](image/images/target-group.png)
+![Screenshot showing the target group](image/images/target-group.png)
 
 3. Choose instances as a target type.
 
 
-![The image shows the creating target group](image/images/creating-target-group.png)
+![Screenshot showing the creating target group](image/images/creating-target-group.png)
 
 4. Now, I have to provide a name for my target group.
 
@@ -197,29 +184,29 @@ c) Select "IPv4" as the IP address type.
 d) Next, I have to select the VPC that I ve [perviously created project](./AWS VPC mini project.md) in my projects from the available options. 
 
 
-![The image shows the creating target group for alb](image/images/target-group-for-alb.png)
+![Screenshot showing the creating target group for alb](image/images/target-group-for-alb.png)
 
 e) Keep all settings at their default values and proceed by clicking on the "Next" button.
 
-![The image shows the creating target group created](image/images/creating-target-group-next.png)
+![Screenshot showing the creating target group created](image/images/creating-target-group-next.png)
 
 
 5. Now, I have to choose the instances I've created to serve as targets for the application load balancer.
 
 
-![The image shows the registar target group created](image/images/registar-target.png)
+![Screenshot showing the registar target group created](image/images/registar-target.png)
 
 a) Now, I have to click on "includes as pending below".
 
 b) Now, click on "create target group."
 
 
-![The image shows the create target group](image/images/create-target-group1.png)
+![Screenshot showing the creation of target group](image/images/create-target-group1.png)
 
 My target group is been successfully created.
 
 
-![The image shows the create target group successfully](image/images/target-group-successfully-created.png)
+![Screenshot showing the creation of target group successfully](image/images/target-group-successfully-created.png)
 
 
 B - Creating Load balancer
@@ -229,12 +216,12 @@ B - Creating Load balancer
 a) Then select the option to create a new load balancer
 
 
-![The image shows the create load balancer](image/images/new-load-balancer.png)
+![Screenshot showing the creation of load balancer](image/images/new-load-balancer.png)
 
 2. After selecting to create a new load balancer, proceed by choosing the "Create" option specifically for the Application Load Balancer.
 
 
-![The image shows the selection of load balancer type](image/images/load-balancer-type.png)
+![Screenshot showing the selection of load balancer type](image/images/load-balancer-type.png)
 
 3. Enter the name for my load balancer, ensuring it reflect it's purpose cleraly.
 
@@ -242,12 +229,12 @@ a) Then, select "Internet-facing" as the scheme.
 
 b) Choose "IPv4" as the IP address type
 
-![The image shows the creation of load balancer](image/images/my-first-load-balancer.png)
+![Screenshot showing the creation of load balancer](image/images/my-first-load-balancer.png)
 
 
 c) Select the VPC I have already created in the [previous project](./AWS VPC mini project.md).
 
-![The image shows the network mapping of load balancer](image/images/network-mapping.png)
+![The network mapping of load balancer](image/images/network-mapping.png)
 
 
 d) Select the AZ and choose the public subnet there.
@@ -257,48 +244,48 @@ As in our [Previous VPC project](./AWS VPC mini project.md), we have created onl
 **Note:** My subnet will not be considered as public subnet until I associate the route table which I have given the path for internet gateway so I have to make sure to do that part.
 
 
-![The image shows the network mapping of load balancer](image/images/network-mapping-public.png)
+![The network mapping of load balancer](image/images/network-mapping-public.png)
 
 a) For now, use the default or already created security group as it is.
 
-![The image shows the  security group of load balancer](image/images/security-group.png)
+![Screenshot showing the security group of load balancer](image/images/security-group.png)
 
 
 b) Select the target group I have created just before in part -1.
 
 
-![The image shows the listeners and routing](image/images/listeners-routing.png)
+![Screenshot showing the listeners and routing](image/images/listeners-routing.png)
 
 
 c) Now leave everything as it is and click on create load balancer.
 
 
-![The image shows the final creation fo load balancer](image/images/create-load-balancer-final.png)
+![Screenshot showing the final creation fo load balancer](image/images/create-load-balancer-final.png)
 
 
 If you get something like this below.
 
-![The image shows the error in creatin load balaner](image/images/basic-configuration.png)
+![Screenshot showing load balancer creation error](image/images/basic-configuration.png)
 
 
 Just use a smaller name
 
-![The image shows the error in creatin load balaner](image/images/basic-configuration2.png)
+![Screenshot showing load balancer creation error](image/images/basic-configuration2.png)
 
 My application load balancer has been created successfully.
 
 
-![The image shows the creation of application load balaner](image/images/application-load-balancer-created-successfully.png)
+![Screenshot showing the creation of application load balancer](image/images/application-load-balancer-created-successfully.png)
 
 **Note:** If I encounter a message indicating "0 healthy targets" and "0 unhealthy targets, " it likely means that my targets have not been properly attached to the target group. Ensure that the attachement process has been completed successfully to resolve the issue.
 
 
-![The image shows the selection target group healthy and unhealthy](image/images/my-target-group-healthy.png)
+![Screenshot showing the selection target group healthy and unhealthy](image/images/my-target-group-healthy.png)
 
 After creating the ALB (Application Load Balancer), go to target groups section and check the healthy of the instances.
 
 
-![The image shows thetarget group status check](image/images/my-target-group-status-check.png)
+![Screenshot showing thetarget group status check](image/images/my-target-group-status-check.png)
 
 Note: If you notice that all instances are marked as unhealthy or if any individual instance is deemed unhealthy, It's essential to first verify connectivity. I can do this by attempting to ping the instances to confirm network reachability.
 
@@ -307,12 +294,12 @@ To troubleshoot, follow these steps:
 1. Search for "Command prompt" on my laptop
 
 
-![The image shows the command prompt on the search box](image/images/command-prompt.png)
+![Screenshot showing the command prompt on the search box](image/images/command-prompt.png)
 
 2. Copy the public IP addresses of the instances
 
 
-![The image shows the copy public ip address of instance](image/images/copy-ip-address-instances.png)
+![Screenshot showing the copy public IP address of instance](image/images/copy-ip-address-instances.png)
 
 
 3. Open Command Prompt and type:
@@ -320,10 +307,10 @@ To troubleshoot, follow these steps:
 `ping <public IP of instance>`
 
 
-![The image shows the ping and IP on the terminal](image/images/ping1.png)
+![Screenshot showing the ping and IP on the terminal](image/images/ping1.png)
 
 
-![The image shows the ping and IP on the terminal](image/images/ping2.png)
+![Screenshot showing the ping and IP on the terminal](image/images/ping2.png)
 
 
 It appears thats I'm currently unable to establish a connection to the instance using its public IP address. If I will be able to successfully connect to the instances via their public IP addresses, it confirms that there's connectivity to them. In that case, if the intances are still marked as unhealthy in the load balancer, I may need to investigate further to determine the root cause of the issue.
@@ -351,7 +338,7 @@ If I re seeing this type of output, it indicates that the connectivity has been 
 
 Currently, our actual output indicates that all our instances are healthy.
 
-![The image shows the registered targets](image/images/registered-targets.png)
+![Screenshot showing the registered targets](image/images/registered-targets.png)
 
 Now,
 
@@ -359,7 +346,7 @@ Now,
 
 5. Paste it into a new tab within your Chrome browser.
 
-![Alt text](./Gif/Load balancer and Autoscailing group mini project gif/ibvideo.gif)
+![Animation showing Alt text](./Gif/Load balancer and Autoscailing group mini project gif/ibvideo.gif)
 
 Here, you'll observe that the load balancer is evenly distributing the workload across all three instances.
 
@@ -375,17 +362,17 @@ A- Creating Auto Scaling group.
 a) click on it.
 
 
-![The image shows the click auto scaling group](image/images/auto-scaling-group.png)
+![Screenshot showing the click auto scaling group](image/images/auto-scaling-group.png)
 
 Alternatively, I can scroll down on the EC2 page and navigate to the Auto Scaling Group in the Auto Scaling section. Once there, click on the "Auto scaling Groups" link to proceed.
 
 
-![The image shows the amazon auto scaling group](image/images/amazon-auto-scaling-group.png)
+![Screenshot showing the AWS Auto Scaling group](image/images/amazon-auto-scaling-group.png)
 
 
 3. Click on "create a launch template"
 
-![The image shows the choose launch template](image/images/choose-launch-template.png)
+![Screenshot showing the choose launch template](image/images/choose-launch-template.png)
 
 Now, I will be navigated to the new tab where I will have to launch a template.
 
@@ -393,24 +380,24 @@ Now, I will be navigated to the new tab where I will have to launch a template.
 
 a) In the "Quick Start" section of the AWS Management Console, select the "Amazon Linux AMI" option.
 
-![The image shows the create launch template](image/images/create-launch-template.png)
+![Screenshot showing EC2 launch template configuration](image/images/create-launch-template.png)
 
 This will provide you with a pre-configured Amazon Machine Image (AMI) for launching instances based on the Amazon Linux operating system.
 
 b) Choose the instance type as "t2 micro."
 
 
-![The image shows the create launch template](image/images/launch-template-content.png)
+![Screenshot showing EC2 launch template configuration](image/images/launch-template-content.png)
 
 
 c) Now, Choose the "create new pair" option in the key pair section
 
 
-![The image shows the amazon machine image](image/images/amazon-machine-image.png)
+![Screenshot showing the Amazon Machine Image (AMI)](image/images/amazon-machine-image.png)
 
 d) Provide a name for the key pair.e) Click on "Create key pair."
 
-![The image shows the creation the key pair](image/images/create-key-pair.png)
+![Screenshot showing the creation the key pair](image/images/create-key-pair.png)
 
 I have successfully created and added the key pair to the launch template. Although, I have already existing key, I don't need to create new key.
 
@@ -421,33 +408,33 @@ f) In the network settings, select the public subnet that I have created in [Pre
 g) When configuring security groups, I have two options: I can either use a pre-existing security group or create a new one.
 
 
-![The image shows the creation of the key pair](image/images/key-pair.png)
+![Screenshot showing the creation of the key pair](image/images/key-pair.png)
 
-**Note:** Ensure that the security group being used allows inbound and outbound traffic for all types of traffic for the CIDR 0.0.0.0/0.
+**Security group guidance:** Allow only the listener ports required by the exercise from the intended client CIDR. Permit backend traffic from the load balancer's security group, and restrict SSH to a trusted administrator CIDR; do not allow all traffic from `0.0.0.0/0`.
 
 h) Now, Click on "Advanced Network Configuration."
 
 
-![The image shows the network setting](image/images/network-setting.png)
+![Screenshot showing the network setting](image/images/network-setting.png)
 
 i) Select the "Enable" option for auto-assigning public IP addresses.
 
-j) And choose the security group that has an inbound and outbound rule allowing all traffic.
+j) Select the security group with only the required listener and backend rules. Keep administrative ports restricted to trusted sources.
 
 
-![The image shows the advanced network configuration](image/images/advanced-network-configuration.png)
+![Screenshot showing the advanced network configuration](image/images/advanced-network-configuration.png)
 
 
 k) Now Go to advanced settings.
 
-![The image shows the ebs volume](image/images/ebs-volume.png)
+![Screenshot showing the ebs volume](image/images/ebs-volume.png)
 
 l) In the user data section, include the following code.  
 
-![The image shows the advanced details user data](image/images/advanced-user-data.png)
+![Screenshot showing the advanced details user data](image/images/advanced-user-data.png)
 
 
-![The image shows the bash code](image/images/bash-code.png)
+![Screenshot showing the bash code](image/images/bash-code.png)
 
 
 **Explanation of the user data script**
@@ -477,14 +464,14 @@ yum install -y httpd: Installs the Apache web server (HTTPD) package.
 m) Now, click on "Craete launch template."
 
 
-![The image shows the creation of launch templates](image/images/create-launch-template.png)
+![Screenshot showing the creation of launch templates](image/images/create-launch-template.png)
 
 I have successfully created the launch template,
 
 Now, return to my previous tab containing the Auto Scaling Group settings.
 
 
-![The image shows the launch of templates](image/images/launch-template.png)
+![Screenshot showing the launch of templates](image/images/launch-template.png)
 
 
 5. Now, provide a name for the Auto Scaling Group.
@@ -492,19 +479,19 @@ Now, return to my previous tab containing the Auto Scaling Group settings.
 a) Select the launch template that was created earlier.
 
 
-![The image shows the launch of templates](image/images/choose-launch-template2.png)
+![Screenshot showing the launch of templates](image/images/choose-launch-template2.png)
 
 
 6. Now, click on the "Next"
 
 
-![The image shows the launch of templates](image/images/launch-template-next.png)
+![Screenshot showing the launch of templates](image/images/launch-template-next.png)
 
 
 7. Choose the required instances attributes.
 
 
-![The image shows the required instance attribute](image/images/required-instance-attribute.png)
+![Screenshot showing the required instance attribute](image/images/required-instance-attribute.png)
 
 8. Select the VPC that was created in the [Previous project](./AWS VPC mini project.md).
 
@@ -512,11 +499,11 @@ a) Select the Availability zones.
 
 b) Click on "Next"
 
-![The image shows the network settings](image/images/network.png)
+![Screenshot showing the network settings](image/images/network.png)
 
 9. Now, choose the option to "Attach to a new load balancer"
 
-![The image shows the configuration of advanced option](image/images/configured-advanced-options.png)
+![Screenshot showing the configuration of advanced option](image/images/configured-advanced-options.png)
 
 a) Select the load balancer type as "Application Load Balancer,"
 
@@ -525,12 +512,12 @@ b) Provide a name for the load balancer.
 c) choose "Internet-facing" for the load balancer scheme. Ensure to review the VPC ID before proceeding.
 
 
-![The image shows the attache of the load balancer](image/images/attach-new-load-balancer.png)
+![Screenshot showing the attache of the load balancer](image/images/attach-new-load-balancer.png)
 
 d) I have to select public subnets for both availability zones.
 
 
-![The image shows the network mapping in different subnet](image/images/network-mapping.png)
+![The network mapping in different subnet](image/images/network-mapping.png)
 
 
 **Note -**
@@ -542,7 +529,7 @@ d) I have to select public subnets for both availability zones.
 e) In the default routing configuraton, I have the option to create a new target group.
 
 
-![The image shows the setting of listener and routing](image/images/listener-routing.png)
+![Screenshot showing the setting of listener and routing](image/images/listener-routing.png)
 
 
 f) I have to provide name for target group.
@@ -550,20 +537,20 @@ f) I have to provide name for target group.
 g) Click on Next
 
 
-![The image shows the next to set a target group](image/images/next.png)
+![Screenshot showing the next to set a target group](image/images/next.png)
 
 
 10. In this section, I can specify my desired capacity for instances created by the Auto Scaling Group.
 
 
 
-![The image shows the configuration of group size and scaling](image/images/configure-group-size-and-scaling.png)
+![Screenshot showing the configuration of group size and scaling](image/images/configure-group-size-and-scaling.png)
 
 
 a) Also specify the minimium and maximium capacity as per my requirements.
 
 
-![The image shows the scaling](image/images/scaling.png)
+![Screenshot showing auto Scaling activity](image/images/scaling.png)
 
 
 **Note-**
@@ -579,19 +566,19 @@ So, in simpler terms, the desired capacity is what I aim for, the minimum capaci
 
 b) Now, proceed by clicking on "Next"
 
-![The image shows the scaling](image/images/scaling-next.png)
+![Screenshot showing auto Scaling activity](image/images/scaling-next.png)
 
 
 11. Click on "Next" once more to proceed further.
 
 
-![The image shows the scaling](image/images/auto-scaling-next.png)
+![Screenshot showing auto Scaling activity](image/images/auto-scaling-next.png)
 
 
 12.  Tags can be added by clicking on add tags.
 
 
-![The image shows the tags can be added on auto scaling group](image/images/auto-scaling-tags.png)
+![Screenshot showing the tags can be added on auto scaling group](image/images/auto-scaling-tags.png)
 
 a) Choose the desired key and value for the tag.
 
@@ -599,18 +586,18 @@ b) Then proceed by clicking on "Next."
 
 
 
-![The image shows the tags can be added on auto scaling group](image/images/auto-scaling-add-tags.png)
+![Screenshot showing the tags can be added on auto scaling group](image/images/auto-scaling-add-tags.png)
 
 
 13. I have to review the settings I have configured for the Auto Scaling Group, and once satisfied click on "Create Auto Scaling Group".
 
 
-![The image shows the creation of the auto scaling group](image/images/create-auto-scaling-group.png)
+![Screenshot showing auto Scaling group configuration](image/images/create-auto-scaling-group.png)
 
 
 Auto Scaling group is been configured successfully.
 
-![The image shows the creation of the auto scaling group](image/images/ auto-scaling-group-configured.png)
+![Screenshot showing auto Scaling group configuration](image/images/ auto-scaling-group-configured.png)
 
 
 14. Click on "new-asg"
@@ -619,7 +606,7 @@ Auto Scaling group is been configured successfully.
 15. Navigate to the "Instance Management" section.
 
 
-![The image shows the auto scaling group of instance management](image/images/auto-scaling-group-instance-management.png)
+![Screenshot showing the auto scaling group of instance management](image/images/auto-scaling-group-instance-management.png)
 
 
 Here, I will observe that the Auto Scaling Group has successfully created instances according to the desired capacity I have specified, which in this case is 2.
@@ -628,7 +615,7 @@ Here, I will observe that the Auto Scaling Group has successfully created instan
 
 
 
-![The image shows the load balancer created](image/images/load-balancer-created.png)
+![Screenshot showing the load balancer created](image/images/load-balancer-created.png)
 
 
 Note- In Case If it doesn't appear immediately, try refreshing the page by clicking on the top square-shaped icon. Click on it.
@@ -638,7 +625,7 @@ The two instances were created by the Auto Scaling Group. Since the desired capa
 ************
 
 
-Lets observe the behaviour when one of the instances created by the Auto Scaling Group (ASG) is deleted.
+Lets observe the behavior when one of the instances created by the Auto Scaling Group (ASG) is deleted.
 
 As depicted in the GIF provided, the ASG will automatically launch a new instance to maintain the desired state. This demonstrates the dynamic nature of ASG, which adjusts the number of instances based on the configured capacity settings.
 

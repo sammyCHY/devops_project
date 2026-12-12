@@ -11,11 +11,11 @@ Let's create our first pipeline job
 
 i. From the dashboard menu on the left side, click on new item.
 
-![The Image shows the jenkins dashboard menu](image/images/dashboard-menu-jenkins.png)
+![Screenshot showing the Jenkins dashboard menu](image/images/dashboard-menu-jenkins.png)
 
 ii. Create a pipeline job and name it "My pipeline job"
 
-![The Image shows the creation of "My pipeline job"](image/images/my-pipeline-job.png)
+![Screenshot showing the creation of "My pipeline job"](image/images/my-pipeline-job.png)
 
 
 # Configuring Build Trigger
@@ -27,7 +27,7 @@ i. Click "Configure" your job and add this configurations
 ii. Click on build trigger to configure triggering the job from Github webhook
  
 
-![The Image shows the configuring build trigger](image/images/configure-buildtrigger.png)
+![Screenshot showing the configuring build trigger](image/images/configure-buildtrigger.png)
 
 
 iii. Since we have created a github webhook previously, I do not need to create another one again.
@@ -148,14 +148,14 @@ Definition
 
 Pipeline script
 
-![The Image shows the jenkins pipeline script](image/images/jenkins-pipeline-script.png)
+![Screenshot showing the Jenkins pipeline script](image/images/jenkins-pipeline-script.png)
 
 The stage 1 of the script connects jenkins to github repository. To generate syntax for my github repository, follow the steps below.
 
 
 i. Click on the pipeline syntax
 
-![The Image shows the pipeline syntax](image/images/pipeline-syntax.png)
+![Screenshot showing the pipeline syntax](image/images/pipeline-syntax.png)
 
 This Image above has to be reviewed and replaced with the dockerfile name but the link below is the correct snippet code for the script.
 
@@ -200,19 +200,19 @@ Steps
 
 Sample Step
 
-![The Image shows the version control](image/images/version-control.png)
+![Screenshot showing the version control](image/images/version-control.png)
 
 
 iii. Paste your repository url and make sure your branch is "main"
 
 
-![The Image shows the url repository main](image/images/url-repository-main.png)
+![Screenshot showing the url repository main](image/images/url-repository-main.png)
 
 
 iv. Generate your pipeline script.
 
 
-![The Image shows the generation](image/images/generate-pipeline-script.png)
+![Screenshot showing the generation](image/images/generate-pipeline-script.png)
 
 
 Now you can replace the generated script for connect jenkins with github.
@@ -225,7 +225,7 @@ Before jenkins can run docker commands, we need to install docker on the same in
 
 i. Create a file named docker.sh
 
-![The Image shows the creation of dockerfile](image/images/creation-dockerfile.png)
+![Screenshot showing the creation of dockerfile](image/images/creation-dockerfile.png)
 
 ii. Open the file and paste the script below
 
@@ -255,7 +255,7 @@ iv. Make the file executable
 ```
 chmod u+x docker.sh
 ```
-![The Image shows the docker executable file](image/images/docker.sh-executable-file.png)
+![Screenshot showing the Docker executable file](image/images/docker.sh-executable-file.png)
 
 *************
 v. Execute the file
@@ -264,17 +264,17 @@ v. Execute the file
 ./docker.sh
 ```
 
-![The Image shows the docker file been executed](image/images/executable-dockerfile1.png)
+![Screenshot showing dockerfile build and execution output](image/images/executable-dockerfile1.png)
 
-![The Image shows the docker file been executed](image/images/executable-dockerfile2.png)
+![Screenshot showing dockerfile build and execution output](image/images/executable-dockerfile2.png)
 
-![The Image shows the docker file been executed](image/images/executable-dockerfile3.png)
+![Screenshot showing dockerfile build and execution output](image/images/executable-dockerfile3.png)
 
-![The Image shows the docker file been executed](image/images/executable-dockerfile4.png)
+![Screenshot showing dockerfile build and execution output](image/images/executable-dockerfile4.png)
 
-![The Image shows the docker file been executed](image/images/executable-dockerfile5.png)
+![Screenshot showing dockerfile build and execution output](image/images/executable-dockerfile5.png)
 
-![The Image shows the docker file been executed](image/images/executable-dockerfile6.png)
+![Screenshot showing dockerfile build and execution output](image/images/executable-dockerfile6.png)
 
 
 
@@ -285,7 +285,7 @@ Now that I have docker installed on the same instance with Jenkins, I need to cr
 
 i. Create a new file named `dockerfile`
 
-![The Image shows the docker file created](image/images/dockerfile-created.png)
+![Screenshot showing the Dockerfile created](image/images/dockerfile-created.png)
 
 
 ii. Paste the code snippet below in the file
@@ -311,16 +311,16 @@ iii. Create an `index.html`file and paste the content below
 Congratulations, You have successfully run your first pipeline code.
 ```
 
-![The Image shows the index.html file](image/images/index-htmlfile.png)
+![Screenshot showing HTML index file](image/images/index-htmlfile.png)
 
 
 Pushing these files `dockerfile` and `index.html` will trigger jenkins to automatically run new build for my pipeline
 
-![The Image shows the dockerfile and html file](image/images/dockerfile&htmlfile.png)
+![Screenshot showing the dockerfile and HTML file](image/images/dockerfile&htmlfile.png)
 
-When you push and start getting some errors like in the image below.
+If the pipeline fails after a push, review the error output shown below before applying the troubleshooting steps that follow.
 
-![The Image show the error when pushing jenkinsfile](image/images/resolve.png)
+![Screenshot showing the error when pushing jenkinsfile](image/images/resolve.png)
 
 
 Approach the error with some certain measures below:
@@ -376,19 +376,19 @@ If you’re running this inside a Jenkins pipeline, ensure that Jenkins has perm
 
 After the whole process, the result below is the console output result.
 
-![The Image show the console output result](image/images/console-output1.png)
+![Screenshot showing the console output result](image/images/console-output1.png)
 
 
-![The Image show the console output result](image/images/console-output2.png)
+![Screenshot showing the console output result](image/images/console-output2.png)
 
 
-![The Image show the console output result](image/images/console-output3.png)
+![Screenshot showing the console output result](image/images/console-output3.png)
 
 
 To access the content of `index.html` on my web browser, I need to first edit inbound rules and open the port that is mapped the container to (8081)
 
 
-![The Image shows the editing of the security inbound rule to port 8081](image/images/inbound-rule.png)
+![Screenshot showing the editing of the security inbound rule to port 8081](image/images/inbound-rule.png)
 
 I can now access the content of index.html on my web browser
 
@@ -396,6 +396,6 @@ I can now access the content of index.html on my web browser
 http://jenkins-ip-address:8081
 ```
 
-![The Image shows the jenkins server IP displays index.html page on a web browser](image/images/jenkins-index-html-web-browser.png)
+![Screenshot showing the Jenkins server IP displays `index.html` page on a web browser](image/images/jenkins-index-html-web-browser.png)
 
  

@@ -8,12 +8,12 @@ In this final phase, you will dive deep into the sophisticated aspects of GitHub
 
 **The Importance of Advanced Concepts in CI/CD**
 
-![The Image the advanced concept of ci/cd](image/images/advanced-github-action-image.png)
+![Illustration of advanced GitHub Actions and CI/CD concepts](image/images/advanced-github-action-image.png)
 
 Imagine you're an architect and builder rolled into one, constructing a skyscraper. In the early stages, the focus is on laying the foundation and building the structure - analogous to setting up basic CI/CD pipelines. As your skyscraper (software project) grows taller and more complex, the demands change, Now, you need to ensure that the building is not just strong but also efficient in resources use (optimization), safe for its occupants (security), and able to adapt to changing needs over time (maintainability).
 
 
-Just like in constructing a skyscraper, in software development, you need to evolve your tools and strategies to manage more complex, large scale, and more critical projects. Advanced GitHub Actions skills ensure your CI/CD processes are like a well-designed skyscraper: robust, efficient, adaptable, and secure.This module will equip you with the expertise to build these towering structures in the digital word, ensuring your projects stand tall and strong in the ever-changing landscape of software development. 
+Advanced GitHub Actions practices help teams manage larger workflows through reusable jobs, dependency caching, matrix testing, controlled concurrency, protected environments, and secret management. These controls improve consistency and security, but each workflow still requires testing and review. 
 
 
 **Lesson 1: Best Practices for GitHub Actions**

@@ -1,15 +1,11 @@
 # Implementing Wordpress Website with LVM Storage Management.
-This projact has to do with Implementing wordpress website with LVM storage Management on AWS EC2 Ubuntu.
-
-- The course provides a step-by-step introduction to implementing wordpress on AWS EC2 Ubuntu as the operating system.
-
-- The project will also teach how to leverage the power of AWS cloud infrastructure to build scalable and reliable WordPress sites. 
+This training project documents a WordPress lab on Ubuntu EC2 with Linux Logical Volume Manager (LVM) storage. It covers disk preparation, volume creation, web-tier setup, and connection to a separate MySQL database server. The guide describes a learning exercise, not a production service. 
 
 ### Understanding 3 Tier Architecture 
 
 **Web solution with Wordpress**
 
-In this project I'm tasked to prepare storage infrastructure on two Linux servers and Implement a basic web solution using **WordPress**.
+The exercise prepares storage on separate Linux servers for a basic WordPress web tier and MySQL database tier.
 
 ### Project 6 consist of two parts:
 
@@ -21,7 +17,7 @@ In this project I'm tasked to prepare storage infrastructure on two Linux server
 
 - The **Three-tier Architecture** is a client-server software architecture pattern that comprise of 3 separate layers.
 
-![The image shows the three tier architecture](image/images/three-tier-architecture.png)
+![The three tier architecture](image/images/three-tier-architecture.png)
 
 
 1. **Presentation Layer** (PL): This is the user interface such as the client server or browser on a laptop.
@@ -45,46 +41,46 @@ The project will be carried out using *`RedHat`* **OS for this project**
 
 Step 1. - Prepare a Web Server.
 
-![The image shows the server, the web-server and database server](image/images/web-server&database-server.png)
+![Screenshot showing the server, the web-server and database server](image/images/web-server&database-server.png)
 
 1. Launch an EC2 instance that will serve as "Web Server". Create 3 volume in the same AZ as a web server EC2, each of 10 GiB.
 The video on this link show how to Add EBS Volume to an EC2 Instance [click here to watch the video](https://www.youtube.com/watch?v=HPXnXkBzIHw)
 
-![The image shows the add of EBS Volume to an EC2 instance](image/images/volume-db.png)
+![Screenshot showing the add of EBS Volume to an EC2 instance](image/images/volume-db.png)
 
 
 2. Attach all three volumes one by one to the Web Server EC2 Instance.
 
-![The image shows the attached volume](image/images/attached-volume.png)
+![Screenshot showing the attached volume](image/images/attached-volume.png)
 
 3. Open up the Linux terminal to begin configuration.
 
 4. I will have to use `lsblk` command to inspect what block devices are attached to the server. Notice names of the newly created devices. All devices in the Linux in /dev/ directory. Inspect it with `ls/dev/` and I have to make sure all 3 newly created block devices there- their names will likely be `xvdf`, `xvdg`, `xvdh`.
 
-![The image shows the 3 newly created block devices](image/images/lsblk-attached-volume.png)
+![Screenshot showing the 3 newly created block devices](image/images/lsblk-attached-volume.png)
 
 4. Use `df -h` command to see all mounts and free space on your server
 
-![The image shows the mounts partition server](image/images/df-h-mounted-point.png)
+![Screenshot showing the mounts partition server](image/images/df-h-mounted-point.png)
 
 5. Use `gdisk` utility to create a single partition on each of the 3 disks
 
-![The image shows the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdf1.png)
+![Screenshot showing the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdf1.png)
 
 
-![The image shows the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdf2.png)
+![Screenshot showing the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdf2.png)
 
 
-![The image shows the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdfg1.png)
+![Screenshot showing the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdfg1.png)
 
 
-![The image shows the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdfg2.png)
+![Screenshot showing the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdfg2.png)
 
 
-![The image shows the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdfh1.png)
+![Screenshot showing the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdfh1.png)
 
 
-![The image shows the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdfh2.png)
+![Screenshot showing the gdisk to create a partition](image/images/sudo-gdisk-dev-xvdfh2.png)
 
 After the partition.
 
@@ -92,25 +88,25 @@ After the partition.
 
 
 
-![The image shows the configured partition](image/images/lsblk-mounted.png)
+![Screenshot showing the configured partition](image/images/lsblk-mounted.png)
 
 
 6. Install  `lvm2` packaging using `sudo yum install lvm2`. Run `sudo lvmdiskscan` command to check for available partitions.
 
 
-![The image shows the lvm2 packaging](image/images/sudo-yum-install-lvm1.png)
+![Screenshot showing the lvm2 packaging](image/images/sudo-yum-install-lvm1.png)
 
 
 
-![The image shows the lvm2 packaging](image/images/sudo-yum-install-lvm2.png)
+![Screenshot showing the lvm2 packaging](image/images/sudo-yum-install-lvm2.png)
 
 
-![The image shows the lvm2 packaging](image/images/sudo-yum-install-lvm3.png)
+![Screenshot showing the lvm2 packaging](image/images/sudo-yum-install-lvm3.png)
 
 
 Run `sudo lvmdiskscan` command to check for available.
 
-![The image shows the lvmdiskscan](image/images/sudo-lvmdiskscan.png)
+![Screenshot showing the lvmdiskscan](image/images/sudo-lvmdiskscan.png)
 
 
 7. Use  `pvcreate` utility to mark each each of 3 disks as physical volumes (PVs) to be used by LVM
@@ -122,12 +118,12 @@ Run `sudo lvmdiskscan` command to check for available.
 `sudo pvcreate /dev/xvdh1`
 
 
-![The image shows the use pvcreate](image/images/pvcreate.png)
+![Screenshot showing the use pvcreate](image/images/pvcreate.png)
 
 
 8. Verify that the physical volume has been created successfully by running `sudo pvs`
 
-![The image shows the created physical volume](image/images/sudo-pvs.png)
+![Screenshot showing the created LVM physical volume](image/images/sudo-pvs.png)
 
 9. Use `vgcreate` utility to add all 3 PVs to a volume group (VG). Name the VG **webdata-vg** 
 
@@ -136,7 +132,7 @@ Run `sudo lvmdiskscan` command to check for available.
 10. Verify that the VG has been created successfully by running `sudo vgs`
 
 
-![The image shows the VG created running successfull](image/images/sudo-vgs.png)
+![Screenshot showing the VG created running successfull](image/images/sudo-vgs.png)
 
 
 11. Use `lvcreate` utility to create 2 logical volumes. apps-lv (**Use half of the PV size**), and **logs-lv Use the remaining space of the PV size**. **NOTE**: *apps-lv* will be used to store data for the Website while, *logs-lv* will be used to store data for *logs*.
@@ -147,13 +143,13 @@ Run `sudo lvmdiskscan` command to check for available.
 
 12. Verify that the Logical volume has been created successfully by running `sudo lvs`
 
-![The image shows the logical volume created](image/images/sudo-lvs.png)
+![Screenshot showing the logical volume created](image/images/sudo-lvs.png)
 
 13. Verify the entire setup.
 
 `sudo vgdisplay -v #view complete setup - VG, pv, and LV`
 
-![The image shows the vgdisplay](image/images/sudo-lvs-vgs-pvs.png)
+![Screenshot showing the vgdisplay](image/images/sudo-lvs-vgs-pvs.png)
 
 
 14. Use `mkfs.ext4` to format the logical volumes with `ext4` filesystem
@@ -162,11 +158,11 @@ Run `sudo lvmdiskscan` command to check for available.
 
 `sudo mkfs -t ext4 /dev/webdata-vg/logs-lv`
 
-![The image shows the formatting of logical volume](image/images/sudo-mkfs-ext4-apps-l.png)
+![Screenshot showing the formatting of logical volume](image/images/sudo-mkfs-ext4-apps-l.png)
 
 
 
-![The image shows the formatting of logical volume](image/images/sudo-mkfs-ext4-logs-l.png)
+![Screenshot showing the formatting of logical volume](image/images/sudo-mkfs-ext4-logs-l.png)
 
 
 15. Create **/var/www/html** directory to store website files
@@ -174,20 +170,20 @@ Run `sudo lvmdiskscan` command to check for available.
 `sudo mkdir -p /var/www/html`
 
 
-![The image shows the creation html directory](image/images/sudo-mkdir-p-html.png)
+![Screenshot showing the creation HTML directory](image/images/sudo-mkdir-p-html.png)
 
 16. Create **/home/recovery/logs** to store backup of log data.
 
 `sudo mkdir -p /home/recovery/logs`
 
-![The image shows the recovery logs](image/images/sudo-mkdir-recovery-logs.png)
+![Screenshot showing the recovery logs](image/images/sudo-mkdir-recovery-logs.png)
 
 
 17. Mount **/var/www/html** on **apps-lv** volume
 
 `sudo mount /dev/webdata-vg/apps-lv /var/www/html/`
 
-![The image shows the mounted webdata vg](image/images/sudo-mounted.png)
+![Screenshot showing the mounted webdata vg](image/images/sudo-mounted.png)
 
 
 18. Use **rsync** utility to backup all the files in the log directory **/var/log** into **/home/recovery/logs** (This is required before mounting the file system).
@@ -195,10 +191,10 @@ Run `sudo lvmdiskscan` command to check for available.
 
 `sudo rsync -av /var/log/. /home/recovery/logs/`
 
-![The image shows the recovery logs](image/images/sudo-rsync1.png)
+![Screenshot showing the recovery logs](image/images/sudo-rsync1.png)
 
 
-![The image shows the recovery logs](image/images/sudo-rsync2.png)
+![Screenshot showing the recovery logs](image/images/sudo-rsync2.png)
 
 
 19. Mount **/var/log** on **logs-lv** logical volume. (Note that all the existing data on /var/log will be deleted. That is why 15 above is very important).
@@ -206,7 +202,7 @@ Run `sudo lvmdiskscan` command to check for available.
 `sudo mount /dev/webdata-vg/logs-lv /var/log`
 
 
-![The image shows the mounted logs](image/images/sudo-mount-vg-webdata-logs.png)
+![Screenshot showing the mounted logs](image/images/sudo-mount-vg-webdata-logs.png)
 
 
 20. Restore log files back into **/var/log** directory.
@@ -221,14 +217,14 @@ The UUID of the device will be used to update the `/etc/fstab` file;
 `sudo blkid`
 
 
-![The image shows the sudo vi ect fstab for mount configuration](image/images/sudo-blkid.png)
+![Screenshot showing the sudo vi ect fstab for mount configuration](image/images/sudo-blkid.png)
 
 
 sudo vi `/etc/fstab`
 
 Update `/etc/fstab` in this format using UUID and leading and ending quotes should be removed.
 
-![The image shows the update etc/fstab](image/images/sudo-vi-etc-fstab.png)
+![Screenshot showing the update etc/fstab](image/images/sudo-vi-etc-fstab.png)
 
 
 22. Test the configuration and reload the daemon.
@@ -237,16 +233,16 @@ Update `/etc/fstab` in this format using UUID and leading and ending quotes shou
 
 `sudo systemctldaemon-reload`
 
-![The image shows the sudo mount -a](image/images/sudo-mount-a.png)
+![Screenshot showing the sudo mount -a](image/images/sudo-mount-a.png)
 
 
-![The image shows the reload of the uuid configuration](image/images/sudo-systemctl-daemon-reload.png)
+![Screenshot showing the reload of the uuid configuration](image/images/sudo-systemctl-daemon-reload.png)
 
 
 23. Verify the setup by running `df -h`, output must look like this:
 
 
-![The image shows the running setup by using df -h](image/images/sudo-systemctl-daemon-reload-df-h.png)
+![Screenshot showing the running setup by using df -h](image/images/sudo-systemctl-daemon-reload-df-h.png)
 
 
 
@@ -263,11 +259,11 @@ Launch a second RedHat EC2 instance that will have a role - 'DB Server' Repeat t
   
   `sudo yum -y update`
 
-![The image shows the sudo yum -y update](image/images/sudo-yum-y-update2.png)
+![Screenshot showing the sudo yum -y update](image/images/sudo-yum-y-update2.png)
 
 
 
-![The image shows the sudo yum -y update](image/images/sudo-yum-y-update3.png)
+![Screenshot showing the sudo yum -y update](image/images/sudo-yum-y-update3.png)
 
 
 
@@ -281,7 +277,7 @@ Launch a second RedHat EC2 instance that will have a role - 'DB Server' Repeat t
 
 `sudo systemctl start httpd`
 
-![The image shows the sudo systemctl enable, start and status of httpd](image/images/sudo-systemctl-start&status-httpd.png)
+![Screenshot showing the sudo systemctl enable, start and status of httpd](image/images/sudo-systemctl-start&status-httpd.png)
 
 4. To install PHP and it's dependencies.
 
@@ -304,28 +300,28 @@ Launch a second RedHat EC2 instance that will have a role - 'DB Server' Repeat t
 `setsebool -P httpd_execmem 1`
 
 
-![The image shows the fedoraproject](image/images/sudo-yum-install-fedoraproject1.png)
+![Screenshot showing the fedoraproject](image/images/sudo-yum-install-fedoraproject1.png)
 
 
-![The image shows the fedoraproject](image/images/sudo-yum-install-fedoraproject2.png)
+![Screenshot showing the fedoraproject](image/images/sudo-yum-install-fedoraproject2.png)
 
 
-![The image shows the install yum-utilis-remirepo](image/images/sudo-yum-install-remirepo1.png)
+![Screenshot showing the install yum-utilis-remirepo](image/images/sudo-yum-install-remirepo1.png)
 
 
-![The image shows the install yum-utilis-remirepo](image/images/sudo-yum-install-remirepo2.png)
-
-
-
-![The image shows the yum module reset php](image/images/sudo-yum-module-reset-php1.png)
+![Screenshot showing the install yum-utilis-remirepo](image/images/sudo-yum-install-remirepo2.png)
 
 
 
-![The image shows the yum module reset php](image/images/sudo-yum-module-reset-php2.png)
+![Screenshot showing the yum module reset PHP](image/images/sudo-yum-module-reset-php1.png)
 
 
 
-![The image shows the systemctl start & enable php](image/images/sudo-systemctl-start&enable-php-fpm.png)
+![Screenshot showing the yum module reset PHP](image/images/sudo-yum-module-reset-php2.png)
+
+
+
+![Screenshot showing the systemctl start & enable PHP](image/images/sudo-systemctl-start&enable-php-fpm.png)
 
 
 5. Restart Apache.
@@ -350,19 +346,19 @@ Launch a second RedHat EC2 instance that will have a role - 'DB Server' Repeat t
 `cp -R wordpress /var/www/html/`
 
 
-![The image shows the creation of mkdir & cd wordpress](image/images/mkdir-wordpress&cd-wordpress.png)
+![Screenshot showing the creation of mkdir & cd wordpress](image/images/mkdir-wordpress&cd-wordpress.png)
 
 
 
-![The image shows the yum module reset php](image/images/sudo-yum-module-reset-php2.png)
+![Screenshot showing the yum module reset PHP](image/images/sudo-yum-module-reset-php2.png)
 
 
 
-![The image shows the wordpress installation](image/images/sudo-wget-wordpress.png)
+![Screenshot showing the wordpress installation](image/images/sudo-wget-wordpress.png)
 
 
 
-![The image shows the cp wordpress to html ](image/images/sudo-cp-r-wordpress-config.png)
+![Screenshot showing the cp wordpress to HTML](image/images/sudo-cp-r-wordpress-config.png)
 
 
 7. Configure SELinux Policies.
@@ -371,7 +367,7 @@ Launch a second RedHat EC2 instance that will have a role - 'DB Server' Repeat t
 `sudo chcon -t httpd_sys_rw_content_t /var/www/html/wordpress -R`
 `sudo setsebool -P httpd_can_network_connect=1`
 
-![The image shows the sudo chown -R apache](image/images/sudo-chown-r-apache-apache-var-www-html.png)
+![Screenshot showing the sudo chown -R apache](image/images/sudo-chown-r-apache-apache-var-www-html.png)
 
 
 # Step 4 - Install MySQL on your DB Server EC2
@@ -379,10 +375,10 @@ Launch a second RedHat EC2 instance that will have a role - 'DB Server' Repeat t
 `sudo yum update`
 `sudo yum install mysql-server`
 
-![The image shows the installation of mysql-server](image/images/sudo-yum-install-mysql-server1.png)
+![Screenshot showing the installation of MySQL-server](image/images/sudo-yum-install-mysql-server1.png)
 
 
-![The image shows the installation of mysql-server](image/images/sudo-yum-install-mysql-server2.png)
+![Screenshot showing the installation of MySQL-server](image/images/sudo-yum-install-mysql-server2.png)
 
 
 Verify that the service is up and running by using `sudo systemctl status mysqld`, if it is not running, restart the service and enable it so it will be running even after reboot:
@@ -391,7 +387,7 @@ Verify that the service is up and running by using `sudo systemctl status mysqld
 
 `sudo systemctl enable mysqld`
 
-![The image shows the systemctl restart & enable mysqld](image/images/sudo-systemctl-restart&enable-mysqld-db.png)
+![Screenshot showing the systemctl restart & enable mysqld](image/images/sudo-systemctl-restart&enable-mysqld-db.png)
 
 
 # Step 5 - Configure DB to work with WordPress
@@ -414,7 +410,7 @@ Verify that the service is up and running by using `sudo systemctl status mysqld
 **Hint:** I have to open MySQL port 3306 on DB Server EC2. For extra security, I , have allow access to the DB Server **ONLY** from the Web Server's IP address, so in the Inbound Rule configuration specify source as /32
 
 
-![The image shows the configure WordPress](image/images/inbound-rule.png)
+![Screenshot showing the configure WordPress](image/images/inbound-rule.png)
 
 1. Install `MySQL` client and test that I have to connect from the Web Server to the DB server by using `mysql-client`
 
@@ -422,37 +418,37 @@ Verify that the service is up and running by using `sudo systemctl status mysqld
 
 sudo mysql -u admin -p -h <DB-Server-Private-IP-address>
 
-![The image shows the database](image/images/show-database.png)
+![Screenshot showing the database](image/images/show-database.png)
 
 
 2. Verify if the it's successfully execute `SHOW DATABASES;` command and see a list of existing databases.
 
 3. Change permissions and configuration so Apache could use WordPress:
 
-4. Enable TCP port 80 in Inbound Rule configuration for the Web Server EC2 (enable from everywhere 0.0.0.0/0 or from the workstation's IP)
+4. Allow inbound TCP port 80 from the intended client CIDR. Restrict SSH to a trusted administrator address and keep database ports private; avoid opening administration or database access to `0.0.0.0/0`.
 
 5. Try to access the web-browser from the link to the wordpress `http://<Web-Server-Public-IP-Address>/wordpress/`
 
 
 
-![The image shows the hosted wordpress](image/images/wp-admin-wordpress.png)
+![Screenshot showing the hosted wordpress](image/images/wp-admin-wordpress.png)
 
 
-![The image shows the hosted wordpress](image/images/wp-admin-wordpress1.png)
+![Screenshot showing the hosted wordpress](image/images/wp-admin-wordpress1.png)
 
 
-![The image shows the hosted wordpress](image/images/wp-admin-wordpress2.png)
+![Screenshot showing the hosted wordpress](image/images/wp-admin-wordpress2.png)
 
-![The image shows the hosted wordpress](image/images/wp-admin-wordpress3.png)
-
-
-![The image shows the hosted wordpress](image/images/wp-admin-wordpress4.png)
+![Screenshot showing the hosted wordpress](image/images/wp-admin-wordpress3.png)
 
 
-![The image shows the hosted wordpress](image/images/wp-admin-wordpress5.png)
+![Screenshot showing the hosted wordpress](image/images/wp-admin-wordpress4.png)
 
 
-![The image shows the hosted wordpress](image/images/wp-admin-wordpress6.png)
+![Screenshot showing the hosted wordpress](image/images/wp-admin-wordpress5.png)
 
 
-![The image shows the hosted wordpress](image/images/wp-admin-wordpress7.png)
+![Screenshot showing the hosted wordpress](image/images/wp-admin-wordpress6.png)
+
+
+![Screenshot showing the hosted wordpress](image/images/wp-admin-wordpress7.png)

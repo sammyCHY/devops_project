@@ -4,16 +4,14 @@
 
 ### Introduction to Module 3: Implementing Continuous Integration with GitHub Actions.
 
-Welcome to module 3 of our GitHub Actions course, focused on Implementing Continuous Integration. In this module, you will delve into more advanced aspects of GitHub Actions, learning how to configure build matrices for testing across multiple environments and integrating essential code quality checks. Whether you are aspiring developer or an experienced coder looking to streamline your workflow, this module is designed to enhance your skills in automating and improving the quality of your software development process. 
+This module covers continuous integration with GitHub Actions, including build matrices and code-quality checks. The workflow examples show how to validate changes across multiple environments before they are merged. 
 
 
 ## Why Continuous Integration is Essential for Learners 
 
-![The Image shows the continuous integration for Learners](image/images/integration-image.png)
+![Screenshot showing the continuous integration for Learners](image/images/integration-image.png)
 
-Imagine you're building a complex puzzle. Each piece represents a part of your code - a feature, a bug fix, or a new functionality. In the absence of continuous integration, adding a new piece to the puzzle is like working in the dark. You hope it fits perfectly without affecting the existing pieces,but you can't be sure until the entire puzzle is complete. This approach is time-consuming and prone to errors.
-
-Now, Imagine having a system that illuminates each new piece as you add it, instantly showing you how it fits with the existing ones. This is what continuous integration does for software development. It allows you to integrate changes frequently and detect   issues early, ensuring that each 'piece' of your code seamlessly integrate with the existing 'Puzzle' without disruptions. By mastering continuous Integration with GitHub Actions, You are not just learning to code; you are learning to build your software puzzle efficiently, piece by piece, ensuring quality and cohesion at every step.
+Continuous integration runs automated checks on frequent changes so defects are detected earlier. A workflow can test multiple runtime versions or operating systems and report results before a change is merged.
 
 ## Pre-requisites
 

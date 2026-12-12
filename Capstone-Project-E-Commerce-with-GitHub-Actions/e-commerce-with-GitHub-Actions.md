@@ -4,7 +4,7 @@
 
 ### Project Overview: Automated Pipeline for an E-Commerce Platform
 
-Hypothetical Use Case:
+**Hypothetical training scenario:**
 
 You are tasked with developing and maintaining an e-commerce platform. This platform has two primary components:
 
@@ -13,7 +13,7 @@ You are tasked with developing and maintaining an e-commerce platform. This plat
    - E- **Commerce Frontend:** A web application for users to browse products, manage their accounts, and place orders.
 
 
-The goal is to automate the integration and deployment process for both components using GitHub Actions, ensuring continuous delivery and integration.
+The exercise demonstrates CI/CD workflow setup for a sample API and frontend. It does not imply a live storefront or commercial deployment.
 
 
 **Project Tasks:**
@@ -22,21 +22,21 @@ The goal is to automate the integration and deployment process for both componen
 
    - Create a new GitHub repository named `e-commerce-platform`. 
 
-![The Image shows the GitHub repository name e-commerce-platform](image/images/ecommerce-repository.png)
+![Screenshot showing the GitHub repository name e-commerce-platform](image/images/ecommerce-repository.png)
 
    - Inside the repository, create two directories: `api` for the backend and `webapp` for the frontend.
 
-![The Image shows the two directories api & webapp in the repository](image/images/two-directory-api-webapp.png)
+![Screenshot showing the two directories API & webapp in the repository](image/images/two-directory-api-webapp.png)
 
 **Task 2: Initialize GitHub Actions**
 
    - Initialize a Git repository and add your initial project structure.
 
-![The Image shows the git repository initialized](image/images/initialize-git-repository.png)
+![Screenshot showing the git repository initialized](image/images/initialize-git-repository.png)
 
    - Create `.github/workflows` directory in your repository for GitHub Actions.
 
-![The Image shows the github workflow](image/images/github-workflow.png)
+![Screenshot showing the GitHub workflow](image/images/github-workflow.png)
 
 **Task 3: Backend API Setup:**
 
@@ -50,7 +50,7 @@ Ensure the Node.js installed either in local computer or server. Check by runnin
 
   `npm -v`
    
-![The Image shows the node.js and npm](image/images/node-npm.png)
+![Screenshot showing the Node.js and npm](image/images/node-npm.png)
 
 If Node.js is not installed, download it from [Node.js official website.](https://nodejs.org/en)
 
@@ -65,7 +65,7 @@ Navigate to the `api` directory and initialize a new Node.js Project:
 
 npm init -y
 
-![The Image shows the created api directory](image/images/cp-api-json-file.png)
+![Screenshot showing the API project directory](image/images/cp-api-json-file.png)
 
 This will creates a 'package.json' file.
 
@@ -91,7 +91,7 @@ npm install --save-dev jest supertest
 
 In your `package.json` modify the `"scripts"` section:
 
-![The Image shows the modification of unit test in the API](image/images/unit-test-api.png)
+![Screenshot showing the modification of unit test in the API](image/images/unit-test-api.png)
 
 **Task 4: Frontend Web Application Setup**
 
@@ -109,24 +109,24 @@ npx create-react-app webapp
 ```
 
 
-![The Image shows the Installation of npx-react-app webapp](image/images/npx-webapp1.png)
+![Screenshot showing Create React App setup output](image/images/npx-webapp1.png)
 
 
-![The Image shows the Installation of npx-react-app webapp](image/images/npx-webapp2.png)
+![Screenshot showing Create React App setup output](image/images/npx-webapp2.png)
 
 
-![The Image shows the Installation of npx-react-app webapp](image/images/npx-webapp3.png)
+![Screenshot showing Create React App setup output](image/images/npx-webapp3.png)
 
 
-![The Image shows the Installation of npx-react-app webapp](image/images/npx-webapp4.png)
+![Screenshot showing Create React App setup output](image/images/npx-webapp4.png)
 
 
-![The Image shows the Installation of npx-react-app webapp](image/images/npx-webapp5.png)
+![Screenshot showing Create React App setup output](image/images/npx-webapp5.png)
 
 
 This will generate a new "React app" inside the `webapp` directory
 
-![The Image will shows the new react app generated](image/images/new-react-app.png)
+![Screenshot showing the generated React application](image/images/new-react-app.png)
 
 Once the installation is complete, navigate into the directory:
 
@@ -142,7 +142,7 @@ To interact with the backend API, I will need `axios` for HTTP requests and `rea
 npm install axios react-router-dom
 ```
 
-![The Image shows the Installation of axios and react-router-dom](image/images/axios-react-router-dom.png)
+![Screenshot showing installation of Axios and React Router](image/images/axios-react-router-dom.png)
 
 
 **Step 3: Set Up API Communication**
@@ -151,7 +151,7 @@ Modify the `src/App.js` file to fetch data from my backend.
 
 EXAMPLE:
 
-![The Image shows the modification of src App.js for API communication](image/images/src-app.js-modification.png)
+![Screenshot showing `src/App.js` configured to call the backend API](image/images/src-app.js-modification.png)
 
 
 **Step 4: Start the React Application**
@@ -204,12 +204,12 @@ npm start
 
 **Task 10: Project Documentation** 
 
-   - Document your project setup, work details, and instructions for local development i a `README.md` file.
+   - Document project setup, implementation details, and local development instructions in a `README.md` file.
 
 
 **Conclusion**
 
-This capstone project aims to provide hands-on experience in automating CI/CD pipeline for a real-world e-commerce application, encompassing aspects like backend API management, frontend web development, Docker containerization, and cloud deployment.
+This training capstone demonstrates GitHub Actions workflow design for a sample e-commerce API and frontend. It covers backend tests, frontend build steps, Docker packaging, and deployment workflow concepts without claiming a live storefront or production release.
 
 ### Additional Resources:
 

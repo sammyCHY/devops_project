@@ -2,7 +2,7 @@
 ### Docker Containers for Beginners
 ### Introduction to Docker Containers
 
-Docker containers are lightweight, portable, and executable units that encapsulate an application and its dependencies. In the previous step, I worked a little with docker container. I would dive deep into the basics of working with Docker containers, from launching a running containers to managing their lifecycle.
+This guide covers the Docker container lifecycle: creating, running, inspecting, stopping, and removing containers. The commands use Ubuntu-based examples and explain how a container runs from an image and how its configuration can be inspected.
 
 ### Running Containers.
 
@@ -13,14 +13,14 @@ Recall that I pulled an ubuntu image from the official ubuntu repository on dock
 ```
 docker run ubuntu
 ```
-![The image show the docker run ubuntu](image/images/docker-run-ubuntu.png)
+![Screenshot showing the Docker run Ubuntu](image/images/docker-run-ubuntu.png)
 
-The image above shows that the container is created but not running. I can start the conatiner by running.
+The image above shows that the container is created but not running. I can start the container by running.
 
 ```
 docker start CONTAINER_ID
 ```
-![The image show the docker start container_id](image/images/docker-start-container_id.png)
+![Screenshot showing the Docker start container_id](image/images/docker-start-container_id.png)
 
 ### Launching Containers with Different Options
 

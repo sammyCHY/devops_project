@@ -1,6 +1,6 @@
 # Setting up Secure Authentication to AWS API
 
-Following the requirement detailed in the project, the initial step in crafting our script is to ensure I have the necessary AWS account setup for authentication and resource management in the cloud. This setup is crucial for enabling the script to create EC2 instances and S3 buckets efficiently. Here's how to proceed:
+This training guide demonstrates AWS API authentication for a script that creates EC2 and S3 resources. Prefer an attached IAM role, IAM Identity Center, or short-lived web-identity credentials. The access-key steps below are retained for learning only; never commit or publish live credentials.
 
 1. # Create an IAM Role: 
 Begin by establishing an IAM role that encapsulates the permissions required for the operations our script will perform.
@@ -10,7 +10,7 @@ Begin by establishing an IAM role that encapsulates the permissions required for
 - Log in to the AWS Management Console.
 - Go to the IAM (Identity and Access Management) service.
 
-![The image shows the IAM role created](image/images/IAM-dashboard-role.png)
+![Screenshot showing the IAM role created](image/images/IAM-dashboard-role.png)
 
 2. ### Create the Role
 
@@ -19,13 +19,13 @@ Begin by establishing an IAM role that encapsulates the permissions required for
 - In the IAM dashboard, click Roles on the sidebar and then click Create role.
 Choose Trusted Entity:
 
-![The image shows the selection and creation of the role](image/images/create-role.png)
+![Screenshot showing the selection and creation of the role](image/images/create-role.png)
 
 2. ### Choose Trusted Entity:
 
 - Select the trusted entity that will assume the role.
 
-![The image shows the selection of the trusted entity for the role](image/images/create-role1.png)
+![Screenshot showing the selection of the trusted entity for the role](image/images/create-role1.png)
 
 - For AWS services like Lambda or EC2, choose AWS Service.
 
@@ -37,7 +37,7 @@ Choose Trusted Entity:
 
 - For example, if this role is for EC2 instances, select EC2 and click Next.
 
-![The image shows the selection of the trusted entity for the role](image/images/create-role1.png)
+![Screenshot showing the selection of the trusted entity for the role](image/images/create-role1.png)
 
 3. ### Attach Policies for Permissions.
 
@@ -45,18 +45,18 @@ Choose Trusted Entity:
 Attach the necessary policies to define the permissions for the role.
 
 
-For example, attach AmazonS3FullAccess if the role needs full access to S3.
+For this lab, a broad managed policy is shown only to illustrate policy attachment. Prefer a custom policy limited to the exact S3 actions and bucket resources required by the script.
 
-![The image shows the policy permissions attached role](image/images/roles-add-permission.png)
+![Screenshot showing the policy permissions attached role](image/images/roles-add-permission.png)
 
 
-![The image shows the policy permissions attached role](image/images/IAM-role-created.png)
+![Screenshot showing the policy permissions attached role](image/images/IAM-role-created.png)
 
-![The image shows the policy permissions attached role](image/images/role-created.png)
+![Screenshot showing the policy permissions attached role](image/images/role-created.png)
 
 
 2. # Create an IAM Policy: 
-Design an IAM policy granting full access to both EC2 and S3 services. This policy ensures our script has then necessary permissions to manage these resources.
+Define only the EC2 and S3 actions and resource ARNs required by the script. The broad managed policies shown later are for a disposable training account and should not be reused for a real workload.
 
 1. Policy JSON Document
 Here's the JSON structure for the policy:
@@ -83,7 +83,7 @@ Copy code
 - Action: ec2:* and s3:* grant all possible actions for EC2 and S3 services.
 Resource: The wildcard * allows access to all resources (e.g., all EC2 instances and S3 buckets). You can restrict this to specific resources if needed.
 
-![The image shows the specify policy of json](image/images/specify-policy-json.png)
+![Screenshot showing the specify policy of JSON](image/images/specify-policy-json.png)
 
 2. ### Create the Policy via the AWS Management Console
 Log in to the AWS Management Console.
@@ -91,34 +91,34 @@ Log in to the AWS Management Console.
 - Navigate to the IAM service.
 - Click on Policies in the left navigation pane.
 
-![The image shows the creation of policy](image/images/create-policy.png)
+![Screenshot showing the creation of policy](image/images/create-policy.png)
 
 
 Click on the search box and typing in "AmazonEC2FullAccess" among the policy names.
 
-![The image shows the creation of policy](image/images/create-policy1.png)
+![Screenshot showing the creation of policy](image/images/create-policy1.png)
 
 
 - After the selection click on create policy to choose service.
 
-![The image shows the specify permission on policy](image/images/specify-permission-policy.png)
+![Screenshot showing the specify permission on policy](image/images/specify-permission-policy.png)
 
-![The image shows the specify permission on policy](image/images/specify-permission-policy1.png)
-
-
-![The image shows the specify permission on policy](image/images/specify-permission-policy2.png)
+![Screenshot showing the specify permission on policy](image/images/specify-permission-policy1.png)
 
 
-![The image shows the specify permission on policy](image/images/resources-policy-all.png)
+![Screenshot showing the specify permission on policy](image/images/specify-permission-policy2.png)
+
+
+![Screenshot showing the specify permission on policy](image/images/resources-policy-all.png)
 
 - After the selection then review and create interface displays to view the selected options.
 
-![The image shows the review and create policy](image/images/review-and-create-policy1.png)
+![Screenshot showing the review and create policy](image/images/review-and-create-policy1.png)
 
 - The policy created.
 
 
-![The image shows the review and create policy](image/images/policy-for-sammy-created.png)
+![Screenshot showing the review and create policy](image/images/policy-for-sammy-created.png)
 
 3. ### Attach the Policy
 
@@ -141,37 +141,37 @@ Instantiate an IAM user named automation_user. This user will serve as the prima
 
 - In the left navigation pane, click Users.
 
-![The image shows the user in IAM console](image/images/create-user.png)
+![Screenshot showing the user in IAM console](image/images/create-user.png)
 
 - Click the Add users button.
 
-![The image shows the add user in IAM console](image/images/create-user1.png)
+![Screenshot showing the add user in IAM console](image/images/create-user1.png)
 
 - Enter automation_user in the User name field.
 
-![The image shows the user name "automation_user" in IAM console](image/images/create-user2.png)
+![Screenshot showing the user name "automation_user" in IAM console](image/images/create-user2.png)
 
 
-![The image shows the user tags description](image/images/access-key-tag.png)
+![Screenshot showing the user tags description](image/images/access-key-tag.png)
 
 - Set permission
 
-![The image shows the set permission](image/images/user-set-permission.png)
+![Screenshot showing the set permission](image/images/user-set-permission.png)
 
 - After, the input and selection then review and create user.
 
-![The image shows the user review and create](image/images/user-review-and-create.png)
+![Screenshot showing the user review and create](image/images/user-review-and-create.png)
 
 
 - Under Select AWS access type:
 
-Choose Access key - Programmatic access. This option generates credentials (Access Key ID and Secret Access Key) for the user, which your script will use.
+Creating an access key produces a long-lived Access Key ID and Secret Access Key. Prefer role-based credentials; if this demonstration requires a key, create it only in a disposable account, store it in a secret manager, and delete it when the exercise ends.
 
 Click Next: Permissions.
 
 
 4. # Assign the User to the IAM Role: 
-Link the automation_user to the previously created IAM role to inherit its permissions. This step is vital for enabling the necessary access levels for our automation tasks.
+An IAM user does not inherit a role's permissions simply by being linked to it. To use a role, configure its trust policy for the user and grant the user `sts:AssumeRole`; the script must then request and use temporary role credentials. This lab also shows direct policy attachment as a separate training pattern.
 
 Update the Trust Policy of the IAM Role
 Ensure the IAM role's trust policy allows the automation_user to assume the role.
@@ -185,13 +185,13 @@ Ensure the IAM role's trust policy allows the automation_user to assume the role
 - Update the trust policy to allow automation_user to assume the role:
 json
 
-![The image shows the role user updated](image/images/role-user-updated.png)
+![Screenshot showing the role user updated](image/images/role-user-updated.png)
 
 
-![The image shows the role user updated](image/images/roles-user-access-linked.png)
+![Screenshot showing the role user updated](image/images/roles-user-access-linked.png)
 
 5. # Attach the IAM Policy to the User:
-Ensure that the automation_user is explicitly granted the permissions defined in our IAM policy by attaching the policy directly to the user. This attachment solidifies the user's access to EC2 and S3 resources.
+Choose one credential pattern for the exercise. With direct user permissions, attach the scoped policy to the dedicated training user. With role assumption, grant `sts:AssumeRole` and use the temporary session credentials instead of attaching the same broad permissions directly.
 
 Log in to the AWS Management Console.
 
@@ -208,8 +208,7 @@ Click on Add permissions.
 Select Attach policies directly.
 
 Search for and attach either:
-AmazonEC2FullAccess (for EC2 full access)
-AmazonS3FullAccess (for S3 full access)
+`AmazonEC2FullAccess` and `AmazonS3FullAccess` grant broad service permissions. Use them only in a disposable training account; for practical deployments, attach a custom policy limited to the required actions and resources.
 Alternatively, attach a custom policy if you created one earlier.
 
 Review and Confirm:
@@ -217,18 +216,18 @@ After selecting the policies, click on Next and then Add permissions to finalize
 
 6. # Create Programmatic Access Credentials:
  
- Generate programmatic access credentials- specifically, an **access key ID** and a **secret access key** for **automation_user**. These credentials are indispensable for authenticating our script with the AWS API through the Linux terminal, allowing it to create and manage cloud resources programmatically.
+ Long-lived IAM access keys are shown only for this legacy training exercise. Prefer role-based temporary credentials. Never include a real key in Git, a screenshot, or a README; if a key has been exposed, deactivate it and rotate it immediately.
 
-![The image shows the user access key](image/images/create-user-access-key.png)
-
-
-![The image shows the user access key](image/images/user-access-key1.png)
+![Screenshot showing the user access key](image/images/create-user-access-key.png)
 
 
-![The image shows the user access key](image/images/user-access-key-created.png)
+![Screenshot showing the user access key](image/images/user-access-key1.png)
 
 
-![The image shows the user access key](image/images/user-access-key-created1.png)
+![Screenshot showing the user access key](image/images/user-access-key-created.png)
+
+
+![Screenshot showing the user access key](image/images/user-access-key-created1.png)
 
 
 ***Installing and Configuring the AWS CLI***
@@ -288,7 +287,7 @@ generated for my ***automation_user.*** This will authenticate my CLI (Command L
 
 ***Understanding APIs***
 
-Before proceeding further, it's essential to understand what an ***API*** (Application Programming Interface) is nd it's relevance here. An API is a set of protocols and tools that allows different software applications to communicate with each other. In the context of AWS, the AWS API enables my scripts or the AWS CLI to interact with AWS services programmatically. This means I can create, modify, and delete AWS resources by making API calls, which are just structured requests that the AWS platform can understand and act upon.
+An application programming interface (API) defines how software systems exchange requests and responses. The AWS CLI and SDKs send authenticated requests to AWS service APIs; permissions determine which resource actions each request may perform.
 
 ***Configuring AWS CLI for access to AWS:***
 
@@ -310,12 +309,12 @@ To verify that my AWS CLI is configured correctly and can communicate with AWS s
 
 `aws ec2 describe-regions --output table`
 
-This command queries the EC2 service for a list of all regions and formats the output as a table. which makes it easy to read. You will recieve a list of regions.
+This command queries the EC2 service for a list of all regions and formats the output as a table. which makes it easy to read. You will receive a list of regions.
 
- ![The image shows the command queries the EC2 service](image/images/user-configuration1.png)
+ ![Screenshot showing AWS CLI query for EC2 resources](image/images/user-configuration1.png)
 
 
- ![The image shows the command queries the EC2 service](image/images/user-configuration2.png)
+ ![Screenshot showing AWS CLI query for EC2 resources](image/images/user-configuration2.png)
 
 
 Now I'm ready to begin developing my shell script.

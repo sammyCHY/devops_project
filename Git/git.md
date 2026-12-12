@@ -81,7 +81,7 @@ Follow these process to open initialize git repo:
 - while you are inside the folder run **git init** command
 
 
-![The image below shows the git_init command](image/images/git_init.png)
+![Screenshot showing the git_init command](image/images/git_init.png)
 
 
 # 3. Git Commit:
@@ -95,7 +95,7 @@ It is more or less like saving the changes made on the files. Changes can be add
 - Add the changes to git stagging area using this command **git add**
 - To commit the changes to your git run this command **git commit -m "initial commit"**
 
-![The image below shows the git_commit command](image/images/git_commit.png)
+![Screenshot showing the git_commit command](image/images/git_commit.png)
 
 
 # 4. WORKING WITH BRANCHES:
@@ -106,7 +106,7 @@ To create a new branch run this command **git checkout -b**
 The -b flag helps to create and change into a new branch
 make a new branch by running this command **git checkout -b my-new-branch**
 
-![The image below shows the git_checkout command](image/images/git_checkout.png)
+![Screenshot showing the git_checkout command](image/images/git_checkout.png)
 
 
 # 5. LISTING GIT BRANCHES:
@@ -114,7 +114,7 @@ Use this command below to list the branches on the local git repository
 **git branch**
 
 
-![The image below shows the git_branch command](image/images/git_branch.png)
+![Screenshot showing the git_branch command](image/images/git_branch.png)
 
 
 
@@ -122,7 +122,7 @@ Use this command below to list the branches on the local git repository
 Run this command below
 git checkout >branch_name<
 
-![The image below shows the git_checkout_oldbranch command](image/images/git_checkout_oldbranch.png)
+![Screenshot showing the git_checkout_oldbranch command](image/images/git_checkout_oldbranch.png)
 
 
 
@@ -133,7 +133,7 @@ first we change into branch A and run the git command below:
 **git merge B**
 
 
-![The image below shows the git_merge_B command](image/images/git_merge_B.png)
+![Screenshot showing the git_merge_B command](image/images/git_merge_B.png)
 
 
 # 8. DELETING A GIT BRANCH:
@@ -151,18 +151,18 @@ Add a remote repository to the local repository using this command below.
 - git remote add origin >link to github repo<
 
 
-![The image below shows the git_remote_add command](image/images/git_remote_add.png)
+![Screenshot showing the git_remote_add command](image/images/git_remote_add.png)
 
 To get the remote link on the github, click on the green button, copy the https link. A sample is shown below.
 
-![The image below shows the github_remotelink command](image/images/github_remotelink.png)
+![Screenshot showing the github_remotelink command](image/images/github_remotelink.png)
 
 - After the commiting the changes in the local repo, then, the content can be push to the remote repo using the command bellow.
 
 **git push origin <branch name<**
 
 
-![The image below shows the git_push_origin command](image/images/git_push_origin.png)
+![Screenshot showing the git_push_origin command](image/images/git_push_origin.png)
 
 The words origin refers to the remote repo link, it evaluates to the remote repo url, It can be any words of your choice.
 
@@ -174,7 +174,7 @@ It also help us to make a copy of our remote repository into our local machine a
 The command is as follows.
 **git clone >link to the remote repository<**
 
-![The image below shows the git_clone command](image/images/git_clone.png)
+![Screenshot showing the git_clone command](image/images/git_clone.png)
 
 
 

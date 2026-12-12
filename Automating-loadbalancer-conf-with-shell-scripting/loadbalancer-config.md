@@ -1,50 +1,46 @@
-# Auomating Loadbalancer Configuration with Shell Scripting
+# Automating Load Balancer Configuration with Shell Scripting
 
-This project is load balancer configuration with ease using scripting and simple *CI/CD* on jenkins. This project demonstrate how to automate the setup and maintenance of load balancer using a freestyle job, enhancing efficiency and reducing manual effort.
+This training guide documents Bash automation for deploying and configuring Apache backend servers and an Nginx load balancer. It also outlines how a Jenkins Freestyle job can invoke the scripts in a lab; it does not describe a production service.
 
 ## Automate the Deployment of Webservers
 
-In the Implementing load balancer with Nginx course, I deployed two backend servers, with a load balancer distributing traffic accross the webservers. I did that by typing commands right on the terminal.
-
-In this course I will be automating the entire process. I will do that by writting a shell script that when ran, all that will did manually will be done automatically. As **DevOps Engineers** automation is at the heart of the work we do. Automation help us speed the deployment of services and reduce the chance of making errors in our day to day activity.
-
-This course will give a great introduction to automation.
+The prior Nginx lab configured two backend servers and a load balancer with manual commands. This exercise moves those repeatable setup steps into Bash scripts and shows how a Jenkins Freestyle job can invoke the automation. Review commands before running them in a disposable lab environment.
 
 
 # Deploying and Configuring the Webservers
 
 ## Deploying and Configuring the Webservers.
 
-- All the process I need to deploy the webservers has been **codified** in the shell script below:
+The following Bash script automates the repeatable web-server deployment steps:
 
 `#!/bin/bash`
 
-![The image shows the apache file automation](image/images/sudo-apt-install&update-apache2.png)
+![Screenshot showing Apache package installation and update commands](image/images/sudo-apt-install&update-apache2.png)
 
 - Follow the steps below to run the script:
 
 ## Step 1: 
-Provision an EC2 instance running ubuntu 20.04. 
+Provision an EC2 instance running Ubuntu 20.04. 
 
 ## Step 2: 
-Open port 8000 to allow traffic from anywhere using the security group.
+For the lab, allow TCP port 8000 only from the Nginx load balancer security group or a trusted test source. Do not expose the backend port to `0.0.0.0/0`.
 
 ## Step 3:
 Connect to the webserver via the terminal using SSH client.
 
 ## Step 4: 
-Open a file, paste the script above and close the file using the command below:
+Create the script file and open it in the editor:
 
 `sudo vi install.sh`
 
-To close the file type the **esc** key then **Shift +:wqa!**
+Paste the script, press **Esc**, type `:wq`, and press **Enter** to save and exit.
 
 ## Step 5:
 Change the permissions on the file to make an executable using the command below:
 
 `sudo chmod +x install.sh`
 
-![The image shows the executable file permission](image/images/apache-execute-file.png)
+![Screenshot showing execute permission set on the installation script](image/images/apache-execute-file.png)
 
 
 ## Step 6: 
@@ -52,51 +48,51 @@ Run the shell script using the command below.
 
 `./install.sh PUBLIC_IP`
 
-![The image shows the running of the shell scripting](image/images/webserver1_exe.png)
+![Screenshot showing shell script output for web server 1](image/images/webserver1_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver2_exe.png)
+![Screenshot showing shell script output for web server 2](image/images/webserver2_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver3_exe.png)
+![Screenshot showing shell script output for web server 3](image/images/webserver3_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver4_exe.png)
+![Screenshot showing shell script output for web server 4](image/images/webserver4_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver5_exe.png)
+![Screenshot showing shell script output for web server 5](image/images/webserver5_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver6_exe.png)
+![Screenshot showing shell script output for web server 6](image/images/webserver6_exe.png)
 
 
 
-# The Second Webserver-2 Below.
+## Configure the second backend web server
 
 
-![The image shows the running of the shell scripting](image/images/webserver1a_exe.png)
+![Screenshot showing shell script output for web server 1](image/images/webserver1a_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver2b_exe.png)
+![Screenshot showing shell script output for web server 2](image/images/webserver2b_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver3c_exe.png)
+![Screenshot showing shell script output for web server 3](image/images/webserver3c_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver4d_exe.png)
+![Screenshot showing shell script output for web server 4](image/images/webserver4d_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver5e_exe.png)
+![Screenshot showing shell script output for web server 5](image/images/webserver5e_exe.png)
 
 
-![The image shows the running of the shell scripting](image/images/webserver6f_exe.png)
+![Screenshot showing shell script output for web server 6](image/images/webserver6f_exe.png)
 
 
 # Deployment of Nginx as a Load Balancer using Shell script
 
 ### Automate the Deployment of Nginx as a Load Balancer using Shell script.
 
-Having successfully deployed and configured two webservers, I will move on to the load balancer. As a prerequisite, I need to provision an **EC2** instance running ubuntu 22.04, open port 80 to anywhere using the security group and connect to the load balancer via the terminal.
+After configuring the two backend web servers, provision a separate Ubuntu 22.04 EC2 instance for Nginx. Allow HTTP on port 80 only from the intended client CIDR, and restrict SSH to a trusted administrator address.
 
 
 ### Deploying and Configuring Nginx Load Balancer
@@ -116,7 +112,7 @@ On the terminal, open a file nginx.sh using command below:
 Copy and paste the script inside the file.
 
 
-![The image shows the shell scripting file](image/images/second-secript.png)
+![Screenshot showing Bash script source file](image/images/second-secript.png)
 
 
 ### Step 3: 
@@ -129,28 +125,28 @@ Change the file permission to make it an executable using the command below:
 
 `sudo chmod +x nginx.sh`
 
-![The image shows the permission to execute shell scripting](image/images/result.png)
+![Screenshot showing execute permission set on the Bash script](image/images/result.png)
 
 ### Step 5:
 Run the script with the command below:
 
 `./nginx.sh PUBLIC_IP webserver-1 webserver-2`
 
-![The image shows the run script ](image/images/loadbalancer_exe1.png)
+![Screenshot showing shell script execution](image/images/loadbalancer_exe1.png)
 
 
 
-![The image shows the run script ](image/images/loadbalancer_exe2.png)
-
-
-
-
-![The image shows the run script ](image/images/loadbalancer_exe3.png)
+![Screenshot showing shell script execution](image/images/loadbalancer_exe2.png)
 
 
 
 
-![The image shows the run script ](image/images/loadbalancer_exe4.png)
+![Screenshot showing shell script execution](image/images/loadbalancer_exe3.png)
+
+
+
+
+![Screenshot showing shell script execution](image/images/loadbalancer_exe4.png)
 
 
 # Verifying the Setup.
@@ -158,11 +154,11 @@ Run the script with the command below:
 ## Screenshot for webservers
 
 
-![The image shows the webservers ](image/images/webserver-IP2a.png)
+![Screenshot showing backend web server instances](image/images/webserver-IP2a.png)
 
 
-![The image shows the webservers ](image/images/second.png)
+![Screenshot showing backend web server instances](image/images/second.png)
 
 
 
-![The image shows the webservers ](image/images/websever-IP2.png)
+![Screenshot showing backend web server instances](image/images/websever-IP2.png)

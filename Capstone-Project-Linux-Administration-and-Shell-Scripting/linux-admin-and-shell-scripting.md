@@ -1,14 +1,14 @@
 # Linux Administration and Shell Scripting
 
-### Capstone Project: Shell Scrip for AWS IAM Management
+### Capstone Project: Shell Script for AWS IAM Management
 
 **Project Scenario**
 
-CloudOps Solutions is a growing company that recently adopted AWS to manage its cloud infrastructure. As the company scales, they have decided to automate the process of managing AWS Identity and Access Management (IAM) resources. This includes the creation of user groups, and the assignment of permissions for new hires, especially for their DevOps team.
+**Fictional training scenario:** CloudOps Solutions is used as a sample organization for practicing AWS IAM automation. The project creates example users and groups and assigns policies through scripts; it does not describe work performed for an employer or client.
 
 ## Purpose
 
-In this capsone project, I will extend my shell scripting capabilities by creating more functions that extend the ***"aws_cloud_manager.sh"*** script.
+This capstone extends the sample `aws_cloud_manager.sh` script with Bash functions for IAM user and group management through the AWS CLI.
 
 **Objectives:**
 
@@ -131,24 +131,24 @@ echo "Script execution completed successfully."
 2. Function for Each Task:
 - `create_iam_users`: Iterates through the array and creates each user using the `aws iam create-user` CLI command.
 
-![The image shows the creation of user's](image/images/create-users1.png)
+![Screenshot showing IAM user creation](image/images/create-users1.png)
 
-![The image shows the creation of user's](image/images/create-users2.png)
+![Screenshot showing IAM user creation](image/images/create-users2.png)
 
-![The image shows the creation of user's](image/images/create-users3.png)
+![Screenshot showing IAM user creation](image/images/create-users3.png)
 
-![The image shows the creation of user's](image/images/create-users4.png)
+![Screenshot showing IAM user creation](image/images/create-users4.png)
 
 
 - `create_iam_group`: Creates an IAM group named `admin`.
 
-![The image shows the creation of the IAM group](image/images/create-user-group.png)
+![Screenshot showing IAM group creation](image/images/create-user-group.png)
 
 - `attach_policy_to_group`: Attaches the `AdministratorAccess` policy to the `admin`group.
 
 - `assign_users_to_group`: Assigns each IAM user to the `admin` group.
 
-![The image shows the creation of the IAM group](image/images/user-group-created.png)
+![Screenshot showing IAM group creation](image/images/user-group-created.png)
 
 3. Main Execution Block:
 - Each function is called in sequence to perform the tasks: creating users, creating a group, attaching a policy, and assigning users to the group.
@@ -157,30 +157,30 @@ echo "Script execution completed successfully."
 
 1. Install and Configure AWS CLI:
  
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access.png)
 
 
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access1.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access1.png)
 
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access2.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access2.png)
 
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access2a.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access2a.png)
 
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access2b.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access2b.png)
 
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access3.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access3.png)
 
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access4.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access4.png)
 
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access5.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access5.png)
 
- ![The image shows the creation of the access key and aws cli configuration](image/images/create-user-security-access-cli-configured.png)
+ ![Screenshot showing AWS IAM access key creation and AWS CLI configuration](image/images/create-user-security-access-cli-configured.png)
 
 
  2. **Save the Script:**
  - Save the script to a file, e.g., `aws_cloud_managers.sh`.
 
-![The image shows the script file creation](image/images/aws_cloud_managers.sh.png)
+![Screenshot showing the script file creation](image/images/aws_cloud_managers.sh.png)
 
  3. Make the Script Executable:
 
@@ -193,7 +193,7 @@ echo "Script execution completed successfully."
 - Execute the script:
 `./aws_cloud_managers.sh`
 
-![The image shows the running of executable permissions](image/images/aws_cloud_managers-executable.png)
+![Screenshot showing the Bash script's execute permission](image/images/aws_cloud_managers-executable.png)
 
 
 # 2. Define IAM user Names Array:
@@ -257,19 +257,19 @@ done
 echo "IAM user creation process completed."
 
 ```
-![The image shows the array been used to create IAM users](image/images/array-created-iam-users1.png)
+![Screenshot showing Bash array used to create IAM users](image/images/array-created-iam-users1.png)
 
 
-![The image shows the array been used to create IAM users](image/images/array-created-iam-users2.png)
+![Screenshot showing Bash array used to create IAM users](image/images/array-created-iam-users2.png)
 
 
-![The image shows the array been used to create IAM users](image/images/array-created-iam-users3.png)
+![Screenshot showing Bash array used to create IAM users](image/images/array-created-iam-users3.png)
 
 - Store the names of the five IAM users in an array for easy iteration during user creation.
 
-![The image shows the list of the five users in array](image/images/names-five-iam-users1.png)
+![Screenshot showing five user names stored in a Bash array](image/images/names-five-iam-users1.png)
 
-![The image shows the list of the five users in array](image/images/names-five-iam-users2.png)
+![Screenshot showing five user names stored in a Bash array](image/images/names-five-iam-users2.png)
 
 
 # 3. Create IAM Users: 
@@ -380,11 +380,11 @@ create_group() {
 create_group  # Call the function to create the group
 ```
 
-![The image shows the creation of the IAM group called development team](image/images/manage-iam-group-development-team.png)
+![Screenshot showing the creation of the IAM group called development team](image/images/manage-iam-group-development-team.png)
 
 # 5. Attach Administrative Policy to Group:
 
-- Attach an AWS-managed administrative policy (e.g., "AdministratorAccess") to the "admin" group to grant administrative privileges.
+- **Training-only:** This example attaches `AdministratorAccess`, which grants broad permissions. Do not use this policy for routine automation or in a real workload; replace it with a least-privilege policy scoped to the required IAM actions and resources.
 
 ```
  Attach Administrative Policy to the Group
@@ -400,7 +400,7 @@ attach_policy_to_group() {
 attach_policy_to_group. 
 ```
 
-Attaching an administrative policy, such as `AdministratorAccess` to a group involves using the AWS CLI to bind the policy ARN to the group. Let's break down the process step-by-step with a script and its execution.
+This lab demonstrates attaching the AWS-managed `AdministratorAccess` policy to a group. That policy grants broad permissions and is included for demonstration only; use a narrowly scoped policy in real environments.
 
 # Step 1. Save the Script
 
@@ -446,7 +446,7 @@ attach_policy_to_group  # Call the function
 ```
 ./attach_policy.sh
 ```
-![The image shows the creation of the administrative policy attached to the group](image/images/administratoraccess-policy.png)
+![Screenshot showing the administrative policy attached to the IAM group](image/images/administratoraccess-policy.png)
 
 ### Error Handling
 If the script fails to attach the policy, ensure the following:
@@ -516,13 +516,13 @@ nano assign_users_to_group.sh
 ```
 2. Paste the script above into the file.
 
-The Image below is the script pasted in the nano file editor.
+The screenshot below shows the Bash script open in the Nano editor.
 
-![The image shows the assigning of users to group "development_team"](image/images/assign-users-to-group-script.png)
+![Screenshot showing IAM users assigned to the development team group](image/images/assign-users-to-group-script.png)
 
-The Image below is the expected output.
+The screenshot below shows the expected output from running the script.
 
-![The image shows the assigning of users to group "development_team"](image/images/user-to-group-development-run.png)
+![Screenshot showing IAM users assigned to the development team group](image/images/user-to-group-development-run.png)
 
 # Pre-requisite
 

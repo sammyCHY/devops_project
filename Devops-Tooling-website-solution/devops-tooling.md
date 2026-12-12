@@ -1,8 +1,6 @@
-# Devops Tooling Website Solution
+# DevOps Tooling Solution Overview
 
-I want to Introduce a set of DevOps tools that will help my team in day to day activities in managing, developing, testing,deploying and monitoring different projects.
-
-The tools I want my team to be able to use are well known and widely used by multiple DevOps teams, so I will introduce a single DevOps Tooling Solution that will consist of:
+This design outline groups tools commonly used across source control, CI/CD, container orchestration, artifact management, monitoring, and log analysis. The list describes a proposed toolset; it should not be read as evidence that these services were installed or operated in a production environment.
 
 1. Jenkins - free and open source automation server used to build CI/CD pipelines.
 

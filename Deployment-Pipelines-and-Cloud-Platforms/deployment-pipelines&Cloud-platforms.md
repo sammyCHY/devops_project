@@ -5,18 +5,18 @@
 ### Introduction to GitHub Actions Course: Deployment and Cloud Integration.
 
 
-Welcome to our comprehensive course on GitHub Actions, focusing on deployment pipelines and cloud platform integration. In this course, we're going to explore how you can leverage GitHub Actions to automate your deployment processes, effectively pushing your applications to various cloud environments. Whether you're a budding developer, a seasoned engineer, or anyone interested in the world of DevOps, this course is tailored to provide you with practical skills, and insight into the world of continuous integration, continuous deployment, and cloud services.
+This course write-up explains how GitHub Actions workflows automate build, test, and deployment stages and how workflows can interact with cloud platforms. Examples cover pipeline structure, triggers, credentials, and deployment targets. Use a test account and store credentials in GitHub Secrets or an approved identity-federation setup.
 
 
 # The Relevance of This Course for Learners
 
-![The Image shows the relevance on this course for learners](image/images/deployment-pipeline.png)
+![Screenshot showing the relevance on this course for learners](image/images/deployment-pipeline.png)
 
 
-Imagine you're a pilot of a modern airliner - a complex machine with numerous systems and components that need to work in perfectly harmony. In this analogy, your codebase is the airliner, while GitHub Actions represents the sophisticated control systems that manage the aircraft's operations. Each commit, merge, or push you make is akin to adjusting the flight controls, ensuring that the aircraft navigates smoothly and efficiently to its destination - which,in our case, is the successful deployment of your application.
+A GitHub Actions workflow is triggered by repository events and runs a defined sequence of jobs and steps. A well-designed pipeline provides repeatable checks and deployments, with permissions limited to the tasks each job needs.
 
 
-Deploying applications to the cloud without automation is like flying a plane manually without any advanced navigation systems - It's possible, but prone to errors, inefficiencies, and immense stress. GitHub Actions provides the automation - the autopilot, if you will - ensuring that your deployment processes are as smooth, error-free, and efficient as possible. Through this course, you will learn not just to 'fly the plane', but to engage and trust your autopilot, enabling you to manage your applications' journey from development to production with confidence and precision. 
+Automated deployment can reduce repeated manual steps, but it does not guarantee error-free releases. Validate changes with automated tests, review workflow permissions, and use approvals or protected environments for deployments that affect shared systems. 
 
 
 ## Pre - requisites
@@ -268,15 +268,15 @@ Step 1: Choose a Cloud Platform
 
     - A workflow is defined with a series of steps that run on specified events.
 
-![The Image shows the creation of workflow](image/images/creating-workflow-file.png)
+![Screenshot showing the creation of workflow](image/images/creating-workflow-file.png)
 
 
 The AWS IAM creation and secret key generation for pipeline procedure.
 
-![The Image shows the creation of aws "IAM" secret keys and id for deployment and access ](image/images/access&secret-key.png)
+![Screenshot showing the creation of AWS "IAM" secret keys and id for deployment and access](image/images/access&secret-key.png)
 
 
-![The Image shows the creation of aws "IAM" secret keys and id for deployment and access ](image/images/allowec2&s3access-policies.png)
+![Screenshot showing the creation of AWS "IAM" secret keys and id for deployment and access](image/images/allowec2&s3access-policies.png)
 
 
 **Example for AWS Deployment:**
@@ -313,24 +313,24 @@ jobs:
         # For example, using AWS CLI commands to deploy.
 ```
 
-![The Image shows the addition of secrets](image/images/Github-accesskey&secretkey-id.png)
+![Screenshot showing the addition of secrets](image/images/Github-accesskey&secretkey-id.png)
 
 
-![The Image shows the correct set of pipeline deployment to the cloud](image/images/aws-deployment.png)
+![Screenshot showing the correct set of pipeline deployment to the cloud](image/images/aws-deployment.png)
 
 - This workflow deploys your application to AWS when changes are pushed to the main branch. 
 
-![The Image shows the pipeline deployment to the cloud](image/images/deploy-to-aws1.png)
+![Screenshot showing CI/CD pipeline deployment output](image/images/deploy-to-aws1.png)
 
-![The Image shows the pipeline deployment to the cloud](image/images/deploy-to-aws2.png)
+![Screenshot showing CI/CD pipeline deployment output](image/images/deploy-to-aws2.png)
 
-![The Image shows the pipeline deployment to the cloud](image/images/deploy-to-aws3.png)
+![Screenshot showing CI/CD pipeline deployment output](image/images/deploy-to-aws3.png)
 
-![The Image shows the pipeline deployment to the cloud](image/images/deploy-to-aws4.png)
+![Screenshot showing CI/CD pipeline deployment output](image/images/deploy-to-aws4.png)
 
-![The Image shows the pipeline deployment to the cloud](image/images/deploy-to-aws5.png)
+![Screenshot showing CI/CD pipeline deployment output](image/images/deploy-to-aws5.png)
 
-![The Image shows the pipeline deployment to the cloud](image/images/deploy-to-aws6.png)
+![Screenshot showing CI/CD pipeline deployment output](image/images/deploy-to-aws6.png)
 
 
 **Step 3: Configuring Deployment Environments:**

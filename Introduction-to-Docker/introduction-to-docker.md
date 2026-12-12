@@ -4,19 +4,19 @@
 
 ### what are Containers?
 
-In realm of software development and deployment, professionals used to face a dilemma. They crafted brilliant code on their local machines, only to find that when deployed to other environments, it sometimes does not work. The culprit? The notorious "it works on my machine" phenomenon.
+Docker packages an application and its user-space dependencies into an image that can run as a container on compatible hosts. This helps make development and deployment environments more consistent, although host configuration, networking, persistent storage, and external services still require careful setup.
 
-![The image show the questions on development and deployment](image/images/what-are-containers.png)
+![Screenshot showing the questions on development and deployment](image/images/what-are-containers.png)
 
-Get started with Docker, a tool that emerged to a major problem IT industry. A man named Solomon Hykes, who, in 2013, unvailed Docker, a containerisation platform that promised to revolutionize the way IT professionals built, shipped, and ran applications.
+Docker is a platform for building, distributing, and running container images. This guide focuses on its core concepts and commands used in local development.
 
-Imagine containers as magical vessels that encapsulates everything an application needs to run smoothly - its code, libraries, dependencies, and even a dash of configuration magic. These containers ensure that an application remains consistent and behaves the same, whether it's running on a developer's laptop, a testing server, or a live production environment. Docker had bestowed upon IT professionals the power to say goodbye to the days of "it works on my machine."
+A container is an isolated process created from an image. It uses the host kernel and image-provided user-space files, while runtime settings supply configuration such as environment variables, ports, and mounts. Containers improve repeatability but do not guarantee identical behavior across all hosts.
 
 ![The GIF clips shows the Docker logo](image/images/chrome_hVpodoF1qH.gif)
 
-As a learner, I have to find myself at the crossroads of this digital fairytale. why, you may wonder, should you embark on this journey into the world of Docker? Fear not, for the answer lies in the immense benefits that Docker bestows upon its disciples. Moreover, Docker simplifies the deployment process, making it as easy as waving a wand. Gone are the days of wrestling with complex installation procedures and compatibility issues. Docker containers provide a standardized, portable environment, ensuring that my applications run seamlessly across various platforms.
+Docker supports repeatable application packaging and can simplify environment setup. Applications still need compatible host runtimes, network configuration, secrets management, and persistent storage.
 
-So, as you embark on this adventure into Docker, envision yourself as a modern-day sorcerer, wielding the power to conjure applications that dance gracefully from development to deployment.
+Use the examples below to build and run a sample container, then inspect the image and container lifecycle.
 
 Advantages of Conatiners
 
@@ -77,7 +77,7 @@ By the end of this course, learners should aim to achieve the following:
 ### Installing Docker.
 We need to launch an ubuntu 20.04LTS instance and connect to it, then follow the steps below.
 
-![The image shows the installation of ubuntu instance](image/images/launch-ubuntu-for-docker.png)
+![Screenshot showing the installation of Ubuntu instance](image/images/launch-ubuntu-for-docker.png)
 
 Before installing Docker Engine for the first time on a new host machine, it is necessary to configure the Docker repository. Following this setup, we can proceed to install and update Docker directly from the repository.
 
@@ -88,19 +88,19 @@ learn more about [GPG KEYS](https://help.ubuntu.com/community/GnuPrivacyGuardHow
 ```
 sudo apt-get update
 ```
-![The image shows the apt get update](image/images/sudo-apt-update1.png)
+![Screenshot showing the apt get update](image/images/sudo-apt-update1.png)
 
-![The image shows the apt get update](image/images/sudo-apt-update2.png)
+![Screenshot showing the apt get update](image/images/sudo-apt-update2.png)
 
 This a Linux command that refreshes the package list on a Debain-based system, ensuring the latest software information is available for installation.
 
 ``` 
 sudo apt-get install ca-certificates curl gnupg
 ```
-![The image shows the command that refresh package list](image/images/sudo-apt-get-install-ca-certificates-curl-gnupg1.png)
+![Screenshot showing the command that refresh package list](image/images/sudo-apt-get-install-ca-certificates-curl-gnupg1.png)
 
 
-![The image shows the command that refresh package list](image/images/sudo-apt-get-install-ca-certificates-curl-gnupg2.png)
+![Screenshot showing the command that refresh package list](image/images/sudo-apt-get-install-ca-certificates-curl-gnupg2.png)
 
 
 This a Linux command that installs essential packages including certificate authorities, a data tranfer tool (curl), and the GNU privacy Guard for secure communication and package verfication.
@@ -109,7 +109,7 @@ This a Linux command that installs essential packages including certificate auth
 sudo install -m 0755 -d /etc/apt/keyrings
 ```
 
-![The image shows the certificate authorities](image/images/sudo-install-keyrings.png)
+![Screenshot showing the certificate authorities](image/images/sudo-install-keyrings.png)
 
 After, this stage, I need to import Docker's GPG key to my system.
 
@@ -120,7 +120,7 @@ sudo mkdir -p /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 ```
 
-![The image shows the import the GPG Docker](image/images/sudo-mkdir-GPG-key.png)
+![Screenshot showing the import the GPG Docker](image/images/sudo-mkdir-GPG-key.png)
 
 The command above creates a directory (/etc/apt/keyrings) with specific permissions (0755) for storing keyring files, which are used for docker's authentication.
 
@@ -129,21 +129,21 @@ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o 
 ```
 This downloads the Docker GPG key using `curl`
 
-![The image shows the Docker GPG key installation and generation](image/images/download-gpg-key-curl1.png)
+![Screenshot showing the Docker GPG key installation and generation](image/images/download-gpg-key-curl1.png)
 
-![The image shows the Docker GPG key installation and generation](image/images/download-gpg-key-curl2.png)
-
-
-![The image shows the Docker GPG key installation and generation](image/images/download-gpg-key-curl3.png)
+![Screenshot showing the Docker GPG key installation and generation](image/images/download-gpg-key-curl2.png)
 
 
-![The image shows the Docker GPG key installation and generation](image/images/download-gpg-key-curl4.png)
+![Screenshot showing the Docker GPG key installation and generation](image/images/download-gpg-key-curl3.png)
 
 
-![The image shows the Docker GPG key installation and generation](image/images/download-gpg-key-curl5.png)
+![Screenshot showing the Docker GPG key installation and generation](image/images/download-gpg-key-curl4.png)
 
 
-![The image shows the Docker GPG key installation and generation](image/images/download-gpg-key-curl6.png)
+![Screenshot showing the Docker GPG key installation and generation](image/images/download-gpg-key-curl5.png)
+
+
+![Screenshot showing the Docker GPG key installation and generation](image/images/download-gpg-key-curl6.png)
 
 
 ```
@@ -240,7 +240,7 @@ sudo chmod a+r /etc/apt/keyrings/docker.gpg
 ```
 Sets read permissions for all users on the Docker GPG key file within the APT keyring directory.
 
-![The image shows the permissions on the docker GPG key file APT keyring directory](image/images/sudo-chmod-permission-gpg.png)
+![Screenshot showing the permissions on the Docker GPG key file APT keyring directory](image/images/sudo-chmod-permission-gpg.png)
 
 **Let's add the repository to Apt sources**
 
@@ -250,7 +250,7 @@ echo \
   $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | 
   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
-![The image shows the adding of repository to APT sources](image/images/add-repository-to-apt-source.png)
+![Screenshot showing the adding of repository to APT sources](image/images/add-repository-to-apt-source.png)
 
 
 The "echo" command creates a Docker APT repository configuration entry for the Ubuntu system, incorporating the system architecture and Docker GPG key, and then "sudo tee /etc/apt/source.list.d/docker.list> /dev/null" writes this configuration to the "/etc/apt/sources.list.d/docker.list" file.
@@ -258,17 +258,17 @@ The "echo" command creates a Docker APT repository configuration entry for the U
 ```
 sudo apt-get update
 ```
-![The image shows the sudo apt get update](image/images/sudo-aptget-update.png)
+![Screenshot showing the sudo apt get update](image/images/sudo-aptget-update.png)
 
 - Install latest version of docker
 
 ```
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
-![The image shows the installation of docker container plugin](image/images/docker-latest-version1.png)
+![Screenshot showing the installation of Docker container plugin](image/images/docker-latest-version1.png)
 
 
-![The image shows the installation of docker container plugin](image/images/docker-latest-version2.png)
+![Screenshot showing the installation of Docker container plugin](image/images/docker-latest-version2.png)
 
 - Verify that docker has been successfully installed.
 
@@ -276,7 +276,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin 
 sudo systemctl status docker
 ```
 
-![The image shows the status of Docker status](image/images/sudo-systemctl-status-docker.png)
+![Screenshot showing the status of Docker status](image/images/sudo-systemctl-status-docker.png)
 
 By default, after installing docker, it can only be run by root user or using `sudo` command. To run the docker command without sudo execute the command below
 
@@ -296,7 +296,7 @@ The `docker run` command is the entry point to execute containers in Docker. It 
 docker run hello-world
 ```
 
-![The image shows the status of Docker status](image/images/docker-run-hello-world.png)
+![Screenshot showing the status of Docker status](image/images/docker-run-hello-world.png)
 
 When the command is executed, Docker performs the following steps:
 
@@ -322,7 +322,7 @@ When the command is executed, Docker performs the following steps:
     ```
     docker images
     ```
-   ![The image shows the Docker images ](image/images/sudo-docker-image.png) 
+   ![Screenshot showing Docker images available on the local machine](image/images/sudo-docker-image.png) 
 
 Incase if issues is encountered, I have to make sure that Docker is properly installed and that my user has the necessary permissions to run Docker commands.
 
@@ -355,7 +355,7 @@ To view all containers, including those that have stopped, add the `-a` option:
 docker ps -a
 ```
 
- ![The image shows the list of running and stopped Docker container ](image/images/sudo-docker-ps-a.png) 
+ ![Screenshot showing the list of running and stopped Docker container](image/images/sudo-docker-ps-a.png) 
 
 **Docker Stop**
 

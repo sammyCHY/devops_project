@@ -4,7 +4,7 @@
 
 **Project Scenario**
 
-A technology consulting firm, is adopting a cloud architecture for it's software applications. As a DevOps Engineer, my task is to design and implement a robust CI/CD pipeline using Jenkins to automate the deployment of a web application. The goal is to achieve continuous integration, continuous deployment, and ensure the scalability and reliability of the applications.
+This training capstone documents a Jenkins CI/CD pipeline for a sample web application. It covers Jenkins setup, source-control integration, build triggers, Docker image creation, and deployment steps. Restrict Jenkins and application access to trusted networks while working through the lab.
 
 ### Pre-requisite
 
@@ -37,7 +37,7 @@ A technology consulting firm, is adopting a cloud architecture for it's software
 
 **Objective:** Configure Jenkins Server for CI/CD pipeline automation.
 
-![The Image shows the Configured Jenkins server](image/images/jenkins-server-setup.png)
+![Screenshot showing the configured Jenkins server dashboard](image/images/jenkins-server-setup.png)
 
 ### Steps:
 
@@ -56,9 +56,9 @@ Step 1: Server Preparation
    ```
    sudo apt update && sudo apt upgrade -y
    ```
-![The Image shows the update of the server](image/images/sudo-apt-update1.png)
+![Screenshot showing server package update output](image/images/sudo-apt-update1.png)
 
-![The Image shows the update of the server](image/images/sudo-apt-update2.png)
+![Screenshot showing server package update output](image/images/sudo-apt-update2.png)
 
  
 3. **Install Java:** Jenkins requires Java to run.
@@ -69,10 +69,10 @@ Step 1: Server Preparation
         sudo apt install openjdk-11-jdk -y
         ```
      
-![The Image shows the open jdk (Java Development Kit)](image/images/sudo-apt-install-default-jdk-endless1.png)
+![Screenshot showing OpenJDK installation output](image/images/sudo-apt-install-default-jdk-endless1.png)
 
 
-![The Image shows the open jdk (Java Development Kit)](image/images/sudo-apt-install-default-jdk-endless1.png)
+![Screenshot showing OpenJDK installation output](image/images/sudo-apt-install-default-jdk-endless1.png)
 
     **Step 2: Install Jenkins**
 
@@ -91,86 +91,86 @@ sudo apt-get install jenkins
 The command above installs Jenkins. It involves importing the Jenkins GPG key for package verification, adding the Jenkins repository to the system's sources, updating package lists, and finally, installing Jenkins through the package manager (apt-get).
 
 
-![The Image shows the Jenkins Installation](image/images/sudo-wget-jenkins1.png)
+![Screenshot showing Jenkins installation process](image/images/sudo-wget-jenkins1.png)
 
 
-![The Image shows the Jenkins Installation](image/images/sudo-wget-jenkins2.png)
+![Screenshot showing Jenkins installation process](image/images/sudo-wget-jenkins2.png)
 
 
-![The Image shows the Jenkins Installation](image/images/sudo-wget-jenkins3.png)
+![Screenshot showing Jenkins installation process](image/images/sudo-wget-jenkins3.png)
 
 **Check if Jenkins has been installed, and it is up and running**
 
 ```
 sudo systemctl status jenkins
 ```
-![The Image shows the status of Jenkins](image/images/sudo-systemctl-status-jenkins.png)
+![Screenshot showing Jenkins service status](image/images/sudo-systemctl-status-jenkins.png)
 
 
 ********************************************
 
 # Set up necessary Plugins (Git, Docker, etc.).
 
-Setting up necessary plugins like Git, Docker, and others in Jenkins is crucial for integrating version control, containerization, and other tolls into my CI/CD Pipelines. Here's a step-by-step guide to set up these plugins:
+Setting up necessary plugins like Git, Docker, and others in Jenkins is crucial for integrating version control, containerization, and other tools into my CI/CD Pipelines. Here's a step-by-step guide to set up these plugins:
 
 **step 1: Access Jenkins Plugin Manager**
   
 1. Login in to the Jenkins server at      
 `http://<my_server_ip>:8080`
 
-![The Image shows the login into Jenkins](image/images/unlock-jenkins-by-adminpassword.png)
+![Screenshot showing the Jenkins initial sign-in screen](image/images/unlock-jenkins-by-adminpassword.png)
 
-- Run the command command below to generate "admin password" to access jenkins platform.
+- Run the command below to retrieve the initial Jenkins administrator password. Treat it as a secret and remove it from any terminal recordings or screenshots before sharing them.
 
 ```
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
-![The Image shows the adminpassword to Jenkins](image/images/sudo-cat-jenkins-adminpassword.png)
+![Screenshot showing Jenkins initial administrator password retrieval](image/images/sudo-cat-jenkins-adminpassword.png)
 
 
-![The Image shows the login into Jenkins](image/images/unlock-jenkins-by-adminpassword2.png)
+![Screenshot showing the Jenkins initial sign-in screen](image/images/unlock-jenkins-by-adminpassword2.png)
 
 
-![The Image shows the next page to select the plugins installations](image/images/customize-jenkins.png)
+![Screenshot showing the Jenkins plugin setup page](image/images/customize-jenkins.png)
 
 
 After the Selection of the customized page to install all the plugins, then the next page is to configure the user name and password to access the Jenkins platform.
 
-![The Image shows the configuration of username name and password](image/images/getting-started-admin-user.png)
+![Screenshot showing Jenkins administrator account setup](image/images/getting-started-admin-user.png)
 
 
 Next is access into the Jenkins Platform.
 
-![The Image shows the Jenkins platform created](image/images/jenkins-ready.png)
+![Screenshot showing Jenkins initial setup completion screen](image/images/jenkins-ready.png)
 
 
 2. Navigate to the **Manage Jenkins -> Manage Plugins**. 
 
-![The Image shows how to navigate to create jenkins plugins](image/images/manage-jenkins-plugins.png)
+![Screenshot showing Jenkins plugin management page](image/images/manage-jenkins-plugins.png)
 
 - Follow the Image description below to install all the recommended Jenkins Plugins (Git, Docker Pipeline.)
 
 
-![The Image shows the selection of available plugins](image/images/available-plugins.png)
+![Screenshot showing Jenkins plugin selection screen](image/images/available-plugins.png)
 
 
-![The Image shows the selection of available plugins](image/images/available-plugins.png)
+![Screenshot showing Jenkins plugin selection screen](image/images/available-plugins.png)
 
 
 After, selecting the installation of Git plugins then, repeat the same procedure to install "Docker-Pipeline".
 
-![The Image shows of the docker pipeline plugins](image/images/Docker-pipeline-plugins1.png)
+![Screenshot showing Jenkins Docker Pipeline plugin installation](image/images/Docker-pipeline-plugins1.png)
 
-![The Image shows of the docker pipeline plugins](image/images/Docker-pipeline-plugins-installed.png)
+![Screenshot showing Jenkins Docker Pipeline plugin installation](image/images/Docker-pipeline-plugins-installed.png)
 
 
 # Configure Jenkins with required security measures.
 
 On my Jenkins instance, I need to create a new rules for port 8080 in the security group
 
-- By default, Jenkins listens on port 8080, I need to create an inbound rule for this in the security group of my Jenkins instance
+- Jenkins commonly listens on TCP port 8080 in this lab. Restrict inbound access to a trusted administrator IP range or private network; do not expose the Jenkins administration interface to the public internet.
 
-![The Image shows the  inbound security rule of the Jenkins instance](image/images/inbound-security-rule.png)
+![Screenshot showing the inbound security rule of the Jenkins instance](image/images/inbound-security-rule.png)
 
   ### Instruction for Jenkins:
 
@@ -210,51 +210,51 @@ On my Jenkins instance, I need to create a new rules for port 8080 in the securi
   
       - GitHub:
 
-        1. Go to your GitHub account settings -> **Developers Settings -> Personal Access Tokens**.
+        1. Create a repository-scoped GitHub credential with only the permissions required by Jenkins. Prefer a fine-grained token or GitHub App credentials and store the secret in Jenkins Credentials; never include its value in screenshots or repository files.
 
 The procedure to carry out the settings above.
 
-![The Image shows the Github account settings to connect jenkins to version control](image/images/github-account-settings.png)
+![Screenshot showing GitHub settings for connecting Jenkins to source control](image/images/github-account-settings.png)
 
 
-![The Image shows the Github account settings to connect jenkins to version control](image/images/developer-settings.png)
+![Screenshot showing GitHub settings for connecting Jenkins to source control](image/images/developer-settings.png)
 
 
-![The Image shows the Github account settings to connect jenkins to version control](image/images/generate-new-token.png)
+![Screenshot showing GitHub settings for connecting Jenkins to source control](image/images/generate-new-token.png)
 
 
-![The Image shows the Github account settings to connect jenkins to version control](image/images/generate-new-token-classic-final.png)
+![Screenshot showing GitHub settings for connecting Jenkins to source control](image/images/generate-new-token-classic-final.png)
 
-The token named and created after the step below.
+After creation, copy the credential directly into Jenkins Credentials. GitHub may show a token value only once; do not paste it into this guide or commit it to the repository.
 
-![The Image shows the Github account settings to connect jenkins to version control](image/images/my-token-created1.png)
+![Screenshot showing GitHub settings for connecting Jenkins to source control](image/images/my-token-created1.png)
 
-![The Image shows the Github account settings to connect jenkins to version control](image/images/my-token-created2.png)
+![Screenshot showing GitHub settings for connecting Jenkins to source control](image/images/my-token-created2.png)
 
-![The Image shows the Github account settings to connect jenkins to version control](image/images/my-token-created3.png)
+![Screenshot showing GitHub settings for connecting Jenkins to source control](image/images/my-token-created3.png)
 
-![The Image shows the Github account settings to connect jenkins to version control](image/images/my-token-created4.png)
+![Screenshot showing GitHub settings for connecting Jenkins to source control](image/images/my-token-created4.png)
 
-![The Image shows token created ](image/images/token-generated.png)
+![Screenshot showing token created](image/images/token-generated.png)
 
 
 2. **Add Credentials in Jenkins:**
 
     1. Navigate to **Manage Jenkins -> Manage Credentials**.
 
-![The Image shows to create Jenkins management credentials ](image/images/source-code-management-jenkins-credential1.png)
+![Screenshot showing Jenkins credentials setup for source control](image/images/source-code-management-jenkins-credential1.png)
 
 
-![The Image shows to create Jenkins management credentials ](image/images/source-code-management-jenkins-credential2.png)
+![Screenshot showing Jenkins credentials setup for source control](image/images/source-code-management-jenkins-credential2.png)
 
 
     2. Select the appropriate scope (Global or folder-specific).
 
-![The Image shows to create Jenkins management credentials ](image/images/source-code-management-jenkins-credential3.png)
+![Screenshot showing Jenkins credentials setup for source control](image/images/source-code-management-jenkins-credential3.png)
 
     3. Add a new credential:
 
-        - **Kind:** Choose either "Username with password" or "Secret Text" (use "Secret Text" for tokens).
+        - **Kind:** Select **Secret text** for a token and store it as a Jenkins credential. Grant only the repository permissions needed for the pipeline.
 
         - ID: Enter a recognizable ID for later use.
 
@@ -264,24 +264,24 @@ The token named and created after the step below.
 
      From the dashboard menu on the left side, click on the new item
 
-     ![The Image shows the first build on the Jenkins](mage/images/my-first-job.png)  
+     ![Screenshot showing the first build on the Jenkins](mage/images/my-first-job.png)  
 
 ### Connecting Jenkins To Our Source Code Management
 
 Now that I have created my first project on Jenkins , let me connect Jenkins with github.
 
 
-![The Image shows the connection of Jenkins to GitHub](image/images/connect-jenkins-with-github.png)
+![Screenshot showing the connection of Jenkins to GitHub](image/images/connect-jenkins-with-github.png)
 
 Save the configuration and "build now" to connect jenkins to my repository.
 
-![The Image shows the result of the first job in Jenkins build and connect to GitHub](image/images/build-connect-jenkins-github-repo1.png)
+![Screenshot showing Jenkins job build result after connecting the GitHub repository](image/images/build-connect-jenkins-github-repo1.png)
 
 
-![The Image shows the result of the first job in Jenkins build and connect to GitHub](image/images/build-connect-jenkins-github-repo2.png)
+![Screenshot showing Jenkins job build result after connecting the GitHub repository](image/images/build-connect-jenkins-github-repo2.png)
 
 
-![The Image shows the result of the first job in Jenkins build and connect to GitHub](image/images/build-connect-jenkins-github-repo3.png)
+![Screenshot showing Jenkins job build result after connecting the GitHub repository](image/images/build-connect-jenkins-github-repo3.png)
  
 
 ### Configure webhooks for automatic triggering of Jenkins builds.
@@ -302,13 +302,13 @@ i. Click "Configure" my job and add this configurations
 
 ii. Click on build trigger to configure triggering the job from GitHub webhook.
 
-![The Image shows the creation Jenkins build trigger](image/images/build-trigger.png)
+![Screenshot showing the creation Jenkins build trigger](image/images/build-trigger.png)
 
 
 iii. Create a github webhook using jenkins ip address and port
 
 
-![The Image shows the github webhook connect with jenkins ip](image/images/github-webhook-connect-with-jenkins-ip.png)
+![Screenshot showing GitHub webhook configuration for Jenkins](image/images/github-webhook-connect-with-jenkins-ip.png)
 
 
 **Instructions for Jenkins:**
@@ -334,12 +334,12 @@ iii. Create a github webhook using jenkins ip address and port
 
 i. From the dashboard menu on the left side, click on new item
 
-![The Image shows the creating Freestyle Project](image/images/creating-freestyle-project.png)
+![Screenshot showing Jenkins Freestyle project configuration](image/images/creating-freestyle-project.png)
 
 
 ii. Create a freestyle project and name it "my-second-job"
 
-![The Image shows the creating Freestyle Project](image/images/freestyle-project.png)
+![Screenshot showing Jenkins Freestyle project configuration](image/images/freestyle-project.png)
 
  **Instructions for Jenkins:**
 
@@ -482,18 +482,18 @@ Steps:
 
 -       Jenkins installed and running
 
-![The Image shows the step of the pipeline job](image/images/my-pipeline-first-new-job.png)
+![Screenshot showing the step of the pipeline job](image/images/my-pipeline-first-new-job.png)
 
  
-![The image shows the github hook trigger selected](image/images/configure-trigger.png)
+![Screenshot showing the GitHub hook trigger selected](image/images/configure-trigger.png)
 
 
-![The image shows the pipeline script](image/images/pipeline-script.png)
+![Screenshot showing the pipeline script](image/images/pipeline-script.png)
 
 
 -       Docker installed on the Jenkins Server
 
-![The image shows the docker running on the jenkins server](image/images/view-docker-installation.png)
+![Screenshot showing the Docker running on the Jenkins server](image/images/view-docker-installation.png)
 
 -       Jenkins user has permission to run Docker commands
 
@@ -511,7 +511,7 @@ To verify `Jenkins` can run Docker.
 
 `sudo -u jenkins docker ps`
 
-![The image shows the Jenkins user permissions to run docker](image/images/jenkins-user-permissions-to-run-docker.png)
+![Screenshot showing the Jenkins user permissions to run Docker](image/images/jenkins-user-permissions-to-run-docker.png)
 
 
 -       Required Plugins installed (git, Pipeline, and Docker Pipeline)
@@ -544,7 +544,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin 
 sudo systemctl status docker
 ```
 
-![The image shows the dockerfile script](image/images/dockersh-file.png)
+![Screenshot showing the dockerfile script](image/images/dockersh-file.png)
 
 iii. Save and clone the file
 
@@ -569,44 +569,44 @@ How to access the web application on my web browser after the installation of th
 
 Now that I have docker installed on the same instance with jenkins, I need to create a `dockerfile` and also index.html file before I can run pipeline script. As I know, I cannot build a docker image without a dockerfile.
 
-![The Image shows the dockerfile](image/images/dockerfile.png)
+![Screenshot showing dockerfile configuration](image/images/dockerfile.png)
 
-The Image below show the index.html file for a sample of web application.
+The screenshot below shows the `index.html` file for the sample web application.
 
 
-![The Image shows the index.html file](image/images/index.htmlfile.png)
+![Screenshot showing HTML index file](image/images/index.htmlfile.png)
 
 
 The created files both `Dockerfile` and `index.html` file on a local source code management(scm) platform.
 
-![The Image shows the index.html file](image/images/dockerfile&htmlfile.png)
+![Screenshot showing HTML index file](image/images/dockerfile&htmlfile.png)
 
 After pushing the files `Dockerfile` and `index.html` will trigger jenkins to automatically run new build for the Pipeline
 
 Below is the build and the build output by clicking Console Output in a Jenkins Console.
 
-![The Image shows the build trigger](image/images/final-build1.png)
+![Screenshot showing the build trigger](image/images/final-build1.png)
 
 
-![The Image shows the build output on a Jenkins console](image/images/build-console-output1.png)
+![Screenshot showing Jenkins console build output](image/images/build-console-output1.png)
 
 
-![The Image shows the build output on a Jenkins console](image/images/build-console-output2.png)
+![Screenshot showing Jenkins console build output](image/images/build-console-output2.png)
 
 
-![The Image shows the build output on a Jenkins console](image/images/build-console-output3.png)
-
-
-
-![The Image shows the build output on a Jenkins console](image/images/build-console-output4.png)
+![Screenshot showing Jenkins console build output](image/images/build-console-output3.png)
 
 
 
-![The Image shows the build output on a Jenkins console](image/images/pipeline-overview.png)
+![Screenshot showing Jenkins console build output](image/images/build-console-output4.png)
+
+
+
+![Screenshot showing Jenkins console build output](image/images/pipeline-overview.png)
 
 # 4. Push Docker Images to a container registry.
 
-To access the content of `index.html` on my web browser, I need to first edit inbound rules and open the port I mapped my container to (8081). form the security group.
+To preview the sample page, allow the mapped application port in the EC2 security group from a trusted source CIDR. Avoid opening management or application ports to all IPv4 addresses unless the exercise explicitly requires a temporary public demo.
 
 I can now access the content of index.html on my web browser.
 
@@ -615,7 +615,7 @@ http://jenkins-ip-address:8081
 ```
 
 
-![The Image shows the build output on a Jenkins console](image/images/web-application.png)
+![Screenshot showing Jenkins console build output](image/images/web-application.png)
 
 
 # Instruction for Jenkins:

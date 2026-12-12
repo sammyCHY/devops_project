@@ -12,11 +12,11 @@ Let's create our first build job
 
 i. From the dashboard menu on the left side, click on new item.
 
-![The Image shows the jenkins console](image/images/jenkins-console.png)
+![Screenshot showing the Jenkins console](image/images/jenkins-console.png)
 
 ii. Create a freestyle project and name it "my-first-job"
 
-![The Image shows the creation of a "freestyle project"](image/images/jenkins-dashboard1.png)
+![Screenshot showing the creation of a "freestyle project"](image/images/jenkins-dashboard1.png)
 
 
 
@@ -29,12 +29,12 @@ i. Creating a new github repository called jenkins-scm with a README.md file
 
 
 
-![The Image shows the connection of jenkins to jenkins-scm in the github source code management console](image/images/jenkins-to-jenkins-scm.png)
+![Screenshot showing the connection of Jenkins to Jenkins-scm in the GitHub source code management console](image/images/jenkins-to-jenkins-scm.png)
 
 
 iii. Save configuration and run "build now" to connect jenkins to our repository
 
-![The Image shows the connection of jenkins to repository](image/images/connect-jenkins-to-repository.png)
+![Screenshot showing the connection of Jenkins to repository](image/images/connect-jenkins-to-repository.png)
 
 I have successfully connected jenkins with my github repository (jenkins-scm)
 
@@ -50,13 +50,13 @@ i. Click "Configure" my job and add this configurations
 ii. Click on build trigger to configure triggering the job from GitHub webhook.  
 
 
-![The Image shows the configure jenkins build trigger](image/images/jenkins-configure-build-trigger.png)
+![Screenshot showing the configure Jenkins build trigger](image/images/jenkins-configure-build-trigger.png)
 
 
 iii. Create a github webhook using jenkins ip address and port
 
 
-![The Image shows the configure webhook using jenkins ip address and port](image/images/jenkins-webhook.png)
+![Screenshot showing the configure webhook using Jenkins IP address and port](image/images/jenkins-webhook.png)
 
 
 Now, go ahead and make some changes in any file in my GitHub repository (e.g. README.MD file) and push the changes to the master branch.

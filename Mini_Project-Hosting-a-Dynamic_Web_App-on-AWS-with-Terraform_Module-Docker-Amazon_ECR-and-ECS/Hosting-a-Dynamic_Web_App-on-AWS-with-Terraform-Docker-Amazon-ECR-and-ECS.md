@@ -57,13 +57,13 @@ Try to update your system eg ubuntu, redhat, centos.
 
     `sudo systemctl status docker`
 
-![The Image process here shows the docker installation procedures](image/images/docker-installation1.png)
+![Screenshot showing Docker installation process](image/images/docker-installation1.png)
 
 
-![The Image process here shows the docker installation procedures](image/images/docker-installation2.png)
+![Screenshot showing Docker installation process](image/images/docker-installation2.png)
 
 
-![The Image process here shows the docker installation procedures](image/images/docker-installation3.png)
+![Screenshot showing Docker installation process](image/images/docker-installation3.png)
 
 
 - After launching your server, you have to install a docker in other to containerize the image app.
@@ -86,16 +86,16 @@ Belows are the process to follow in other achieve that:
 Before trying to start this project, you have to create IAM user in other to activate "aws" access via my "CLI" or alternatively, It can be scripted in a module along in the  working directory.
 Bellow are the image description of the whole process.
 
-![The Image shows the creation account user via IAM](image/images/terraform-hosting-Iam-user.png)
+![Screenshot showing IAM user creation](image/images/terraform-hosting-Iam-user.png)
 
 
-![The Image shows the creation account user via IAM](image/images/terraform-hosting-Iam-user2.png)
+![Screenshot showing IAM user creation](image/images/terraform-hosting-Iam-user2.png)
 
 
 After creation of the "IAM" user, then create "aws-accesskey" to activate on the "CLI"
 Below is the image of generated aws accesskey been configured on the "CLI"
 
-![The Image shows the aws configure on the "CLI"](image/images/aws-configure.png)
+![Screenshot showing the AWS configure on the "CLI"](image/images/aws-configure.png)
 
 **Project Tasks:**
 
@@ -109,26 +109,26 @@ From this step, If you haven't already, download and install Node.js: [Click her
 - `node -v`
 - `npm -v`
 
-![The Image shows the Installation of Node.js](image/images/node.js-npm-v.png)
+![Screenshot showing the Installation of Node.js](image/images/node.js-npm-v.png)
 
  **Create project folder**
 - `mkdir my-webapp`
 - `cd my-webapp`
 
-![The Image shows the webapp-folder for node.js installation](image/images/my-webapp-folder.png)
+![Screenshot showing the webapp-folder for Node.js installation](image/images/my-webapp-folder.png)
 
 **Initialize Node.js project**
 
 - `npm init -y`  this will create a **package.json** file.
 
-![The image shows the activation of "npm init -y"](image/images/npm-init-y.png)
+![Screenshot showing the activation of "npm init -y"](image/images/npm-init-y.png)
 
 
 **Install Express.js (Web Server Framework)**
 
 `npm install express`
 
-![The Image shows the installation express js for server](image/images/npm-install-express.png)
+![Screenshot showing the installation express js for server](image/images/npm-install-express.png)
 
 
 **Create Main Application File**
@@ -193,16 +193,16 @@ CMD ["node", "app.js"]
 
 `docker build -t node-webapp .`
 
-![The Image shows the building the web app into docker image](image/images/docker-image-build.png)
+![Screenshot showing the building the web app into Docker image](image/images/docker-image-build.png)
 
 
 **Testing Docker Image locally**
 
-![The Image shows the testing docker image locally](image/images/docker-image-locally.png)
+![Screenshot showing the testing Docker image locally](image/images/docker-image-locally.png)
 
 3. Test the Docker image locally to ensure the web app runs successfully within a container.
 
-![The Image shows the testing docker image locally on the web](image/images/testing-the-docker-image-locally.png)
+![Screenshot showing the testing Docker image locally on the web](image/images/testing-the-docker-image-locally.png)
 
 **Task 2: Terraform Module for Amazon ECR**
 
@@ -249,16 +249,16 @@ CMD ["node", "app.js"]
 
 1. Create a new directory for your Terraform project using a terminal (`mkdir terraform-ecs-webapp`).
 
-![The Image shows the directory of my terraform project](image/images/terraform-ecs-webapp.png)
+![Screenshot showing the directory of my Terraform project](image/images/terraform-ecs-webapp.png)
 
 2. Change into the project directory (`cd terraform-ecs-webapp`).
 
-![The Image shows the change into directory of my terraform project](image/images/cd-terraform-ecs-webapp.png)
+![Screenshot showing the change into directory of my Terraform project](image/images/cd-terraform-ecs-webapp.png)
 
 
 3. Create directories for the ECR and ECS modules (`mkdir -p modules/ecr` and `mkdir -p modules/ecs`).
 
-![The Image shows the creation of directories for the ECR and ECS modules](image/images/mkdir-p-modules-ecr-ecs.png)
+![Screenshot showing the creation of directories for the ECR and ECS modules](image/images/mkdir-p-modules-ecr-ecs.png)
 
 4. Write the ECR module configuration (`nano modules/ecr/main.tf`) to create an ECR repository.
 
@@ -308,7 +308,7 @@ output "repository_url" {
 }
 ```
 
-![The Image shows all the scripted created for "ECR" directory](image/images/ecr-script.png)
+![Screenshot showing all the scripted created for "ECR" directory](image/images/ecr-script.png)
 
 5. Write the ECS module configuration (`nano modules/ecs.main.tf`) to provision an ECS cluster and deploy the Dockerized web app.
 
@@ -504,28 +504,28 @@ module "ecs" {
 8. Run `terraform init` and `terraform apply` to deploy the ECS cluster and the web app.
 
 
-![The Image shows the terraform init command to initialize ](image/images/terraform-init.png)
+![Screenshot showing the Terraform init command to initialize](image/images/terraform-init.png)
 
 
-![The Image shows the terraform validate command to validate the configuration ](image/images/terraform-validate.png)
+![Screenshot showing the Terraform validate command to validate the configuration](image/images/terraform-validate.png)
 
 
 The next step is terraform plan.
 
 
-![The Image shows the terraform plan formation](image/images/terraform-plan1.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan1.png)
 
 
-![The Image shows the terraform plan formation](image/images/terraform-plan2.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan2.png)
 
 
-![The Image shows the terraform plan formation](image/images/terraform-plan3.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan3.png)
 
 
-![The Image shows the terraform plan formation](image/images/terraform-plan4.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan4.png)
 
 
-![The Image shows the terraform plan formation](image/images/terraform-plan5.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan5.png)
 
 
 In this process of configuration and deployment, always remember to **IAM User Permissions**
@@ -544,22 +544,22 @@ Service                                 Policy
 - EC2 SG/Subnets                      `AmazonEC2FullAccess`
 
 
-![The Image shows the IAM User created and the attached policies](image/images/IAM-user-and-attached-policies.png)
+![Screenshot showing the IAM User created and the attached policies](image/images/IAM-user-and-attached-policies.png)
 
 
 
 The next is Terraform apply to finalize the configurations
 
 
-![The image shows the terraform apply result after the whole configuration ](image/images/terraform-apply1.png)
+![Screenshot showing Terraform apply result for the completed configuration](image/images/terraform-apply1.png)
 
 
-![The image shows the terraform apply result after the whole configuration ](image/images/terraform-apply2.png)
+![Screenshot showing Terraform apply result for the completed configuration](image/images/terraform-apply2.png)
 
 
 9. Access the web app through the public IP or DNS of the ECS service.
 
-![The Image shows the access of the web app via ECS Public IP](image/images/web-app-accessed-via-public-IP.png)
+![Screenshot showing sample web application accessed through the ECS service public address](image/images/web-app-accessed-via-public-IP.png)
 
 
 10. Document your observation and any challenges faced during the project.

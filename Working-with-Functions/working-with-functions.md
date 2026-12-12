@@ -2,7 +2,7 @@
 
 In this mini-project, I will focus on some other essential concepts in shell scripting.
 
-The overall goal is to develope a shell script for one of ***DataWise Solutions's*** clients, that automates the setup of EC2instances and S3 buckets. Part of the critical elements we will be focusing on in this project is Functions.
+This lab uses Bash functions to organize reusable AWS CLI operations for EC2 instances and S3 buckets. The fictional client scenario is a learning prompt; the write-up documents practice rather than work performed for a commercial client.
 
 ## Functions
 
@@ -27,7 +27,7 @@ function_name() \{
 \}
 ```
 
-![The image shows the function structure](image/images/function_name1.png)
+![Screenshot showing the function structure](image/images/function_name1.png)
 
 Here's a breakdown of the syntax:
 
@@ -68,7 +68,7 @@ else
 fi
 ```
 
-![The image shows the code without the function](image/images/check_num_args.png)
+![Screenshot showing the code without the function](image/images/check_num_args.png)
 
 ```
 #!/bin/bash

@@ -1,10 +1,10 @@
 # Implementing Loadbalancer with Nginx.
 
-- This project entails the discovering the art of *load balancing with Nginx* in this project. Learn how to distribute traffic efficiently across multiple servers, optimize performance, and ensure high availability for your web applications.
+This lab configures Nginx as a reverse proxy and load balancer for two Apache web servers on Ubuntu EC2 instances. It demonstrates backend health checks and request distribution in a small test environment.
 
 # Setting up a Basic Load Balancer:
 
-- In this project, I am going to be provisioning two **EC2** instances running *Ubuntu 22.04* and install apache webserver in them. We will open port 8000 to allow traffic from anywhere, and finally update the default page of the webservers to display their public IP address.
+- The exercise provisions two Ubuntu EC2 instances, installs Apache, and serves a test page on port 8000. Allow backend traffic on port 8000 only from the load balancer's security group; avoid exposing backend instances directly to the internet.
 
 - Next provision another EC2 instance running **Ubuntu 22.04**, this time, I will install *Nginx* and configure it to act as a load balancer distributing traffic across the webservers.
 
@@ -16,21 +16,21 @@ Console
 
 - Under Name, provide a unique name for each webservers:
 
-![The image shows the lauch server](image/images/launch-instance.png)
+![Screenshot showing EC2 instance launch form](image/images/launch-instance.png)
 
 - Under key pair. click on create a new key pair, although, I already have a key pair which I will use for all the instances created for this lesson:
 
 ### Step 2 Open Port 8000:
-I will be running my webserver on port 8000 while the load balancers runs on port 80. I will need to open port 8000 to allow traffic from anywhere. To do this we need to add a rule to the security group of each of the webservers created.
+The Apache backends listen on port 8000, while Nginx accepts client HTTP traffic on port 80. Configure the backend security groups to allow port 8000 only from the Nginx load balancer, not from `0.0.0.0/0`.
 The prompt below is steps to attain the result.
 
 - Click on the instance ID to get the details of the EC2 instance.
 
-![The image shows the instance ID](image/images/id_webserver.png)
+![Screenshot showing the instance ID](image/images/id_webserver.png)
 
 - On the same page, scroll down and click on security:
 
-![The image shows the server security group](image/images/security-rule.png)
+![Screenshot showing the server security group](image/images/security-rule.png)
 
 - Click on security group:
 
@@ -47,7 +47,7 @@ After provisioning both of our servers and have opened the necessary ports, Its 
 
 - Connecting to the webserver: T o connect to the webserver,click on the instance Id, at the top of the page click on connect.
 
-![The image shows the instance ID](image/images/id_webserver.png)
+![Screenshot showing the instance ID](image/images/id_webserver.png)
 
 - Next copy the ssh command below:
 
@@ -55,29 +55,29 @@ After provisioning both of our servers and have opened the necessary ports, Its 
 
 - Open a terminal in the local machine, cd into the Downloads folder. Paste the copied ssh command in the previous step.
 
-![The image shows the ssh client connect](image/images/ssh-client-connect.png)
+![Screenshot showing the ssh client connect](image/images/ssh-client-connect.png)
 
 
 - Click on enter and type yes when prompt display. After that, I have to be connected to a terminal on my instance.
 
 
-![The image shows the ssh server terminal connect](image/images/ssh-server.png)
+![Screenshot showing the ssh server terminal connect](image/images/ssh-server.png)
 
 - Next install apache with the command below:
 
 `sudo apt update -y && sudo apt install apache2 -y`
 
-![The image shows the update and install apache](image/images/sudo-apt-update&sudo-apt-install-apache1.png)
+![Screenshot showing the update and install apache](image/images/sudo-apt-update&sudo-apt-install-apache1.png)
 
 
-![The image shows the update and install apache](image/images/sudo-apt-update&sudo-apt-install-apache2.png)
+![Screenshot showing the update and install apache](image/images/sudo-apt-update&sudo-apt-install-apache2.png)
 
 
 - Verify That the apache is running using the command below:
 
 `sudo systemctl status apache2`
 
-![The image shows the apache status](image/images/sudo-systemctl-status-apache2.png)
+![Screenshot showing the apache status](image/images/sudo-systemctl-status-apache2.png)
 
 
 ### Step 4: Configure Apache to server a page showing its public IP:
@@ -94,14 +94,14 @@ However, I have to start by configuring **Apache** webserver to serve content on
 
  - 2. Add a new Listen directive for port 8000: First type **i** to switch the editor to insert mode. Then add the listen directive. Then save the file.
 
- ![The image shows the apache file config](image/images/sudo-apache2-port-config.png) 
+ ![Screenshot showing the apache file config](image/images/sudo-apache2-port-config.png) 
 
 
  - 3. Next open the file /etc/apache2/sites-available/000-default.confi and change port 80 on the virtualhost to 8000 like the screenshot below:
 
  `sudo vi /etc/apache2/sites-available/000-default.conf`
 
- ![The image shows the virtualhost port config](image/images/sudo-apache2-default-config.png)
+ ![Screenshot showing the virtualhost port config](image/images/sudo-apache2-default-config.png)
 
 
 - 4. Close the file by first pressing the **esc** key on the keyboard then the command below:
@@ -118,9 +118,9 @@ However, I have to start by configuring **Apache** webserver to serve content on
 
 `sudo vi index.html`
 
-- 2. Switch vi editor to insert mode and paste the html file below. Before pasting the html file, get the public IP of the EC2 instance  from AWS Management Console and replace the placeholder text for IP address in the html file. 
+- 2. Open the file in `vi`, switch to insert mode, and add the HTML below. Replace `<BACKEND_PUBLIC_IP>` with the public IPv4 address of this EC2 instance, then save the file. Do not include an address belonging to another host. 
 
-![The image shows the html IP replace](image/images/html-ip-replace.png)
+![Screenshot showing the HTML IP replace](image/images/html-ip-replace.png)
 
 
 - 3. Change file ownership of the index.html file with the command below:
@@ -138,16 +138,16 @@ However, I have to start by configuring **Apache** webserver to serve content on
 `sudo systemctl restart apache2`
 
 
-![The image shows the comand to restart apache](image/images/sudo-systemctl-restart-apache2.png)
+![Screenshot showing the comand to restart apache](image/images/sudo-systemctl-restart-apache2.png)
 
 - 3. Exactly the page below suppose to display on the browser.
 
-![The image shows the webserver configuration display](image/images/welcome-ec2-instance.png)
+![Screenshot showing backend web server instances configuration display](image/images/welcome-ec2-instance.png)
 
 
 ## Step 5:  Configuring Nginx
  
- - Provisioning a new EC2 instance running ubuntu 22.04. Make sure port 80 is opened to accept traffic from anywhere. 
+ - Provision an Ubuntu EC2 instance for Nginx. Allow HTTP on port 80 from the intended client range and restrict SSH to a trusted source CIDR. Keep administrative ports private. 
 
  - Next ssh into the instance. Again refer to the previous steps to accomplish this project.
 
@@ -158,17 +158,17 @@ However, I have to start by configuring **Apache** webserver to serve content on
  - Verify that the Nginx is installed with the command below:
 
 
- ![The image shows the installation and update of nginx](image/images/sudo-apt-update&sudo-apt-install-nginx1.png)
+ ![Screenshot showing Nginx package installation and update](image/images/sudo-apt-update&sudo-apt-install-nginx1.png)
 
 
 
- ![The image shows the installation and update of nginx](image/images/sudo-apt-update&sudo-apt-install-nginx2.png)
+ ![Screenshot showing Nginx package installation and update](image/images/sudo-apt-update&sudo-apt-install-nginx2.png)
 
  To verify that Nginx is installed with the command below:
 
  `sudo systemctl status nginx` 
 
- ![The image shows the status of the installed nginx](image/images/sudo-systemctl-status-nginx.png)
+ ![Screenshot showing the status of the installed Nginx](image/images/sudo-systemctl-status-nginx.png)
 
 
  - Open Nginx configuration file with the command below:
@@ -178,7 +178,7 @@ However, I have to start by configuring **Apache** webserver to serve content on
 - Paste the configuration file below to configure nginx to act like a load balancer. A screenshot of an example config file is shown below: I have to edit the file and provide necessary information like the server IP address etc.
 
 
-![The image shows the load balancer configuration](image/images/nginx-configuration-loadbalancer.png)
+![Screenshot showing the load balancer configuration](image/images/nginx-configuration-loadbalancer.png)
 
 
 **Upstream backend_servers** defines a group of backend servers. The **server** lines inside the upstream block list the addresses and ports of the backend servers. **Proxy_pass** inside the **location** block sets up the load balancing, passing the requests to the backend servers. The **proxy_set_header** lines pass necessary headers to the backend servers to correctly handle the requests.
@@ -187,17 +187,17 @@ However, I have to start by configuring **Apache** webserver to serve content on
 
 `sudo nginx -t`
 
-![The image shows the nginx loadbalancer config](image/images/sudo-nginx-t.png)
+![Screenshot showing the Nginx loadbalancer config](image/images/sudo-nginx-t.png)
 
 
 - If there are no errors, restart Nginx to load the new configuration with the command below:
 
 `sudo systemctl restart ngix`
 
-![The image shows the command to restart nginx](image/images/sudo-systemctl-restart-nginx.png)
+![Screenshot showing the command to restart Nginx](image/images/sudo-systemctl-restart-nginx.png)
 
 
-- Paste the public IP address of Nginx load balancer, thesame webpages served by the webservers suppose to display.
+- Paste the public IP address of Nginx load balancer, the same webpages served by the webservers suppose to display.
 
 
-![The image shows the webpages displays](image/images/nginx-loadbalancer-webpage.png)
+![Screenshot showing the webpages displays](image/images/nginx-loadbalancer-webpage.png)

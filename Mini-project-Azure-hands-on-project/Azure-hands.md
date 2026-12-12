@@ -48,7 +48,7 @@
 
 - After completing these steps, you can start deploying and managing services through the Azure portal.
  
-![The image shows account creation on microsoft-Azures](image/images/microsoft-azure.png).
+![Screenshot showing account creation on microsoft-Azures](image/images/microsoft-azure.png).
 
 
 # 2.  Access Azure Portal
@@ -87,16 +87,16 @@ After Creation:
 
 - Resource groups are crucial for organizing resources and applying policies, permissions, and cost management.
 
-![The image shows the creation of resource group](image/images/resource-group.png).
+![Screenshot showing Azure resource group creation](image/images/resource-group.png).
 
 
-![The image shows the creation of resource group](image/images/Create-resource-group.png).
+![Screenshot showing Azure resource group creation](image/images/Create-resource-group.png).
 
 
-![The image shows the creation of resource group](image/images/resource-group-passed.png).
+![Screenshot showing Azure resource group creation](image/images/resource-group-passed.png).
 
 
-![The image shows the creation of resource group](image/images/resource-group-created.png).
+![Screenshot showing Azure resource group creation](image/images/resource-group-created.png).
 
 
 Type in a **Resource Group** in a search box in a azure platform.
@@ -153,21 +153,21 @@ If everything is correct,
 - After a few minutes, your VM will be created. You can manage it through the Azure portal by starting, stopping, or configuring settings.
 
 
-![The image shows the creation of virtual machine VMs](image/images/virtual-machine-created.png).
+![Screenshot showing Azure virtual machine creation](image/images/virtual-machine-created.png).
 
 
 
-![The image shows the creation of virtual machine VMs](image/images/Virtual-machine-running.png).
+![Screenshot showing Azure virtual machine creation](image/images/Virtual-machine-running.png).
 
 
 # 5. Connect to VM
 
 - Use Remote Desktop Protocol (RDP) for Windows VM or SSH for Linux VM to connect remotely.
 
-![The image shows the ssh linux vm to connect remotely](image/images/ssh-i-azure.png).
+![Screenshot showing SSH connection to the Linux virtual machine](image/images/ssh-i-azure.png).
 
 
-![The image shows the ssh linux vm to connect remotely](image/images/ssh-i-azure1.png).
+![Screenshot showing SSH connection to the Linux virtual machine](image/images/ssh-i-azure1.png).
 
 
 # Part 3: VM management.
@@ -176,7 +176,7 @@ If everything is correct,
 
 - Practice starting and stopping the VM through the Azure Portal.
 
-![The image shows the virtual machine management ](image/images/virtual-machine-management.png).
+![Screenshot showing the virtual machine management](image/images/virtual-machine-management.png).
 
 8. **Resize VM**
 
@@ -219,8 +219,8 @@ If everything is correct,
 - Cost: Changing to a larger VM size might increase your costs, so ensure that the new size aligns with your budget and performance needs.
 
 
-![The image shows the resize of virtual machine](image/images/virtual-machine-resize.png).
+![Screenshot showing Azure virtual machine resize settings](image/images/virtual-machine-resize.png).
 
 
 
-![The image shows the resize of virtual machine](image/images/virtual-machine-resize2.png).
+![Screenshot showing Azure virtual machine resize settings](image/images/virtual-machine-resize2.png).

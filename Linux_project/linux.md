@@ -1,8 +1,8 @@
 # 1. Linux
 ## Introduction to Linux
-Linux is a free and open-source operating system kernel initially created by Linus Torvalds in 1991. It is widely used in various computing devices, from servers and supercomputers to smartphones and embedded systems. Linux is known for its stability, security, and flexibility, making it a popular choice for both individual users and enterprises.
+Linux is an open-source operating system kernel first released by Linus Torvalds in 1991. Linux-based distributions are used on servers, desktops, mobile devices, and embedded systems. This guide introduces common concepts and command-line tools used to work with Linux.
 
-### Here are some of the brief introduction to what ***Linux*** is all about.
+### Core Linux concepts
 
 ### Open Source Nature: 
 Linux is distributed under the GNU General Public License (GPL), which means its source code is freely available to anyone. This fosters a community-driven development model where developers worldwide can contribute to its improvement.
@@ -40,10 +40,10 @@ One of Linux's greatest strengths is its flexibility and customizability. Users 
 The **sudo** command in Linux allows a permitted user to execute a command as the superuser or another user, as specified in the sudoers configuration file. The word "**sudo**" stands for "superuser do."
 
 The commands on the images below are for **sudo**
-![the image below is a screenshot of sudo command](images/apt-get.png)
+![Terminal output from the sudo command](images/apt-get.png)
 
 The second command is an option on how to use **sudo**
-![the image below is a screenshot of sudo command](images/image/sudoo.png)
+![Terminal output from the sudo command](images/image/sudoo.png)
 
 ## 2. pwd:
 pwd stands for **"print working directory."** When you run the pwd command, it displays the current working directory, which is the directory in the file system where you are currently located or "working."
@@ -52,9 +52,9 @@ Here's how you use it:
 
 /home/ubuntu/
 
-![The image below shows the pwd command](images/image/pwd1.png)
+![Screenshot showing the pwd command](images/image/pwd1.png)
 
-![The image below shows the pwd command](images/image/pwd.png)
+![Screenshot showing the pwd command](images/image/pwd.png)
 
 
 ## 3. cd command: 
@@ -66,7 +66,7 @@ cd [directory]
 For example, to change to a directory named "Documents," you would type:
 **cd Documents**
 
-![here's is the image indicating cd command](images/image/cd.png)
+![Screenshot showing here's is the image indicating cd command](images/image/cd.png)
 
 
 ## 4. ls command:
@@ -76,9 +76,9 @@ Here's the basic syntax:
 
 ls [options] [directory]     ls /path/to/directory
 
-![The image below show ls command](images/image/ls.png)
+![Screenshot showing ls command](images/image/ls.png)
 
-![The image below show ls command](images/image/ls_flags.png)
+![Screenshot showing ls command](images/image/ls_flags.png)
 
 
 ## 5. cat command:
@@ -88,7 +88,7 @@ Here's the basic syntax:
 
 cat [options] [file(s)]  or   cat file1.txt file2.txt
 
-![The image below show cat command](images/image/cat.png)
+![Screenshot showing cat command](images/image/cat.png)
 
 ## 6. cp command:
 The **"cp command"** is used to copy files and directories. It stands for "copy."
@@ -107,7 +107,7 @@ If you're copying multiple files, you can specify them one after the other, foll
 
 cp file1.txt file2.txt file3.txt backup/
 
-![The image below show cp command](images/image/cp.png)
+![Screenshot showing cp command](images/image/cp.png)
 
 
 ## 7. mv command:
@@ -126,7 +126,7 @@ mv file1.txt backup/
 If you're moving multiple files, you can specify them one after the other, followed by the destination directory. For example:
 
 
-![The image below show mv command](images/image/mv.png)
+![Screenshot showing mv command](images/image/mv.png)
 
 ## 8. mkdir command:
 The **mkdir command** is used to create directories (folders). It stands for "make directory."
@@ -135,7 +135,7 @@ The **mkdir command** is used to create directories (folders). It stands for "ma
 
 - mkdir [options] directory_name
 
-![The image below show mkdir command](images/image/mkdir.png)
+![Screenshot showing mkdir command](images/image/mkdir.png)
 
 ## 9. rmdir command:
 The **rmdir command** is used to remove empty directories (folders). It stands for "remove directory."
@@ -144,7 +144,7 @@ The **rmdir command** is used to remove empty directories (folders). It stands f
 
 - rmdir [options] directory_name
   
-![The image below show rmdir command](images/image/rmdir.png)
+![Screenshot showing rmdir command](images/image/rmdir.png)
 
 
 ## 10. rm command:
@@ -154,7 +154,7 @@ Here's the basic syntax:
 
 rm [options] file(s) or directory(s)
 
-![The image below show rm command](images/image/rm.png)
+![Screenshot showing rm command](images/image/rm.png)
 
 
 ## 11. touch command:
@@ -163,7 +163,7 @@ The **touch command** is used to create empty files and update the timestamps of
 Here's the basic syntax:
 touch [options] file(s)
 
-![The image below show touch command](images/image/touch.png)
+![Screenshot showing touch command](images/image/touch.png)
 
 
 ## 12. locate command:
@@ -172,7 +172,7 @@ The **locate command** is used to quickly search for files and directories in th
 Here's the basic syntax:
 locate [options] pattern
 
-![The image below show locate command](images/image/locate.png)
+![Screenshot showing locate command](images/image/locate.png)
 
 
 ## 13. find command:
@@ -185,9 +185,9 @@ Copy code
 find [options] [starting_directory] [expression]
 
 
-![The image below show find command](images/image/find.png)
+![Screenshot showing find command](images/image/find.png)
 
-![The image below show find command](images/image/find1.png)
+![Screenshot showing find command](images/image/find1.png)
 
 
 ## 14. grep command:
@@ -196,9 +196,9 @@ The **grep command** in Linux and Unix-like operating systems is a powerful tool
 Here's the basic syntax:
 grep [options] pattern [file(s)]
 
-![The image below show grep command](images/image/grep.png)
+![Screenshot showing grep command](images/image/grep.png)
 
-![The image below show grep command](images/image/grep1.png)
+![Screenshot showing grep command](images/image/grep1.png)
 
 
 ## 15. df command:
@@ -207,9 +207,9 @@ The **df command** is used to display disk space usage statistics for file syste
 Here's the basic syntax:
 df [options] [file_system(s)]
 
-![The image below show df command](images/image/df.png)
+![Screenshot showing df command](images/image/df.png)
 
-![The image below show df command](images/image/df1.png)
+![Screenshot showing df command](images/image/df1.png)
 
 
 ## 16. du command:
@@ -219,7 +219,7 @@ Here's the basic syntax:
 
 - du [options] [file(s) or directory(s)]
 
-![The image below show du command](images/image/du.png)
+![Screenshot showing du command](images/image/du.png)
 
 
 ## 17. head command:
@@ -228,7 +228,7 @@ The **head command** is used to display the beginning lines of a file or files. 
 Here's the basic syntax:
 - head [options] [file(s)]
 
-![The image below show head command](images/image/head.png)
+![Screenshot showing head command](images/image/head.png)
 
 
 ## 18. tail command:
@@ -238,7 +238,7 @@ Here's the basic syntax:
 
 - tail [options] [file(s)]
 
-![The image below show tail command](images/image/tail.png)
+![Screenshot showing tail command](images/image/tail.png)
 
 
 ## 19. diff command:
@@ -247,7 +247,7 @@ The **diff command** is used to compare the content of two files line by line an
 Here's the basic syntax: 
 - diff [options] file1 file2
 
-![The image below show diff command](images/image/diff.png)
+![Screenshot showing diff command](images/image/diff.png)
 
 ## 20. tar command:
 The **tar command** is used for creating, viewing, extracting, and manipulating tar archives. A tar archive is a collection of files bundled together, typically used for creating backups or distributing files.
@@ -255,9 +255,9 @@ The **tar command** is used for creating, viewing, extracting, and manipulating 
 Here's the basic syntax:
 tar [options] [archive_filename] [file(s) or directory(s)]
 
-![The image below show tar command](images/image/tar.png)
+![Screenshot showing tar command](images/image/tar.png)
 
-![The image below show tar command](images/image/tar1.png)
+![Screenshot showing tar command](images/image/tar1.png)
 
 
 # FILE PERMISSIONS AND OWNERSHIP
@@ -268,9 +268,9 @@ The **chmod command** is used to change the permissions of files and directories
 Here's the basic syntax:
 - chmod [options] mode file(s) or directory(s)
 
-![The image below show chmod command](images/image/chmod.png)
+![Screenshot showing chmod command](images/image/chmod.png)
 
-![The image below show chmod command](images/image/chmod1.png)
+![Screenshot showing chmod command](images/image/chmod1.png)
 
 
 ## 22. chown command:
@@ -279,7 +279,7 @@ The **chown command** is used to change the ownership of files and directories. 
 Here's the basic syntax:
 chown [options] new_owner[:new_group] file(s) or directory(s)
 
-![The image below show chown command](images/image/chown.png)
+![Screenshot showing chown command](images/image/chown.png)
 
  
 ## 23. jobs command:
@@ -288,7 +288,7 @@ In Unix-like operating systems, the **jobs command** is used to display the stat
 Here's how you can use the jobs command:
 jobs [options]
 
-![The image below show jobs command](images/image/jobs.png)
+![Screenshot showing jobs command](images/image/jobs.png)
 
 
 ## 24. kill command:
@@ -297,7 +297,7 @@ The **kill command** is used to terminate processes by sending signals to them. 
 Here's the basic syntax:
 - kill [options] PID(s)
 
-![The image below show kill command](images/image/kill.png)
+![Screenshot showing kill command](images/image/kill.png)
 
 
 ## 25. ping command:
@@ -307,7 +307,7 @@ Here's the basic syntax:
 - ping [options] destination
 
 
-![The image below show ping command](images/image/ping.png)
+![Screenshot showing ping command](images/image/ping.png)
 
 
 ## 26. wget command:
@@ -317,7 +317,7 @@ Here's the basic syntax:
 wget [options] [URL(s)]
 
 
-![The image below show wget command](images/image/wget.png)
+![Screenshot showing wget command](images/image/wget.png)
 
 
 
@@ -327,7 +327,7 @@ The **uname command** in Unix-like operating systems is used to print system inf
 Here's the basic syntax:
 uname [options]
 
-![The image below show uname command](images/image/uname.png)
+![Screenshot showing uname command](images/image/uname.png)
 
 
 ## 28. top command:
@@ -356,7 +356,7 @@ Here's how you can use the history command:
 
 - history [options]
 
-![The image below show History command](images/image/History.png)
+![Screenshot showing history command](images/image/History.png)
 
 
 
@@ -367,14 +367,14 @@ Here's how you can use the man command:
 
 man [options] [command]
 
-![The image below show man command](images/image/man.png)
+![Screenshot showing man command](images/image/man.png)
 
 
 
 ## 31. echo command:
 The **echo command** in Unix-like operating systems is used to display a line of text or a string of characters on the terminal.
 
-![The image below show echo command](images/image/echo.png)
+![Screenshot showing echo command](images/image/echo.png)
 
 
 ## 32. zip, unzip command:
@@ -384,10 +384,10 @@ Here's the basic syntax:
 zip [options] zipfile.zip file(s) or directory(s)
 
 
-![The image below show zip command](images/image/zip.png)
+![Screenshot showing zip command](images/image/zip.png)
 
 
-![The image below show unzip1 command](images/image/unzip1.png)
+![Screenshot showing unzip1 command](images/image/unzip1.png)
 
 
 
@@ -399,7 +399,7 @@ Here's how you can use the hostname command:
 To display the current hostname:
 - hostname
 
-![The image below show hostname command](images/image/hostname.png)
+![Screenshot showing hostname command](images/image/hostname.png)
 
 
 
@@ -415,7 +415,7 @@ For example, to create a new user account with the username sammylin6525, you wo
 sudo useradd sammylin6525
 By default, the useradd command creates a new user account with minimal settings. However, you can customize the behavior and settings using various options.
 
-![The image below show useradd command](images/image/useradd.png)
+![Screenshot showing useradd command](images/image/useradd.png)
 
 
 ## 35. apt-get command:
@@ -454,7 +454,7 @@ This command first updates the package lists and then upgrades the installed pac
 The apt-get command is a powerful package management tool in Debian-based Linux distributions, and it offers many more options and features. You can explore additional functionalities by checking its manual page (man apt-get) or using the --help option (apt-get --help).
 
 
-![The image below show apt-get command](images/image/apt-get.png)
+![Screenshot showing apt-get command](images/image/apt-get.png)
 
 
 ## 36. nano, vi, jed command:
@@ -465,7 +465,7 @@ The **vi command** is a powerful and widely used text editor for the command-lin
 The **jed command** is a lightweight text editor that is part of the "JED" (Joe's Editor) family of text editors. JED is designed to be simple and easy to use, while still providing features commonly found in more advanced text editors.
 
  
-![The image below show vim_vi command](images/image/vim_vi.png)
+![Screenshot showing vim_vi command](images/image/vim_vi.png)
 
 
 ## 37. alias, unalias command:
@@ -479,17 +479,17 @@ Here's the basic syntax for the su command:
 su [options] [username]
 [username]: Specifies the username of the user to switch to. If no username is provided, su will attempt to switch to the root user (superuser).
 
-![The image below show su command](images/image/su.png)
+![Screenshot showing su command](images/image/su.png)
 
 
-![The image below show su command](images/image/su1.png)
+![Screenshot showing su command](images/image/su1.png)
 
 
 
 ## 39. htop command:
 When you run htop, it launches an interactive terminal application that displays a color-coded list of running processes, along with information about CPU and memory usage, process IDs (PIDs), user names, and more. The interface provides various navigation and management options, making it easier to monitor and control processes.
 
-![The image below show htop command](images/image/htop.png)
+![Screenshot showing htop command](images/image/htop.png)
 
 
 
@@ -500,7 +500,7 @@ Here's the basic syntax for the ps command:
 ps [options]
 
 
-![The image below show ps command](images/image/ps.png)
+![Screenshot showing ps command](images/image/ps.png)
 
 
 

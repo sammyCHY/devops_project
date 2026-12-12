@@ -36,27 +36,27 @@
 
 1. In this console navigation, select elastic IP and click on allocate elastic IP in the top right.
 
-![The image shows the EC2 console navigation](Image/images/associate-elastic-ip.png)
+![Screenshot showing the EC2 console navigation](Image/images/associate-elastic-ip.png)
 
 2. Select the highlighted part in the image below
 
-![The image shows the allocate elastic IP address](Image/images/allocate-elastic-ip.png)
+![Screenshot showing the allocate elastic IP address](Image/images/allocate-elastic-ip.png)
 
 
-![The image shows the allocate elastic IP address](Image/images/allocate-elastic-ip2.png)
+![Screenshot showing the allocate elastic IP address](Image/images/allocate-elastic-ip2.png)
 
 3. Click on Allocate
 
 4. Select the highlighted parts and click on associate elastic ip
 
 
-![The image shows the associate elastic IP address](Image/images/associate-elastic-ip.png)
+![Screenshot showing the associate elastic IP address](Image/images/associate-elastic-ip.png)
 
 
 5. Select the resources type, the instance to alocate the elastic ip address and the private ip of the elastic ip.
 
 
-![The image shows the allocate elastic IP and the private ip of the elastic ip address](Image/images/allocate-ip.png)
+![Screenshot showing the allocate elastic IP and the private IP of the elastic IP address](Image/images/allocate-ip.png)
 
 
 Creating S3 Bucket
@@ -65,7 +65,7 @@ Creating S3 Bucket
 
 2. Create a new bucket and give it a name of your choice.
 
-![The image shows the new bucket created](Image/images/allocate-elastic-ip2.png)
+![Screenshot showing the new bucket created](Image/images/allocate-elastic-ip2.png)
 
 3. Create a new object inside the bucket.index.html file containing a simple content should be uploaded.
 
@@ -73,7 +73,7 @@ On the computer, I have to create an ***index.html*** file with the content ***W
 
 Upload the ***index.html*** on S3 bucket as shown in the image below;
 
-![The image shows the index.html on the bucket](Image/images/index.html.png)
+![Screenshot showing `index.html` uploaded to the Amazon S3 bucket](Image/images/index.html.png)
 
 
 **Configuring S3 Bucket for Web Hosting**
@@ -84,29 +84,29 @@ Upload the ***index.html*** on S3 bucket as shown in the image below;
 
 2. Click on the properties tab and scroll down
 
-![The image shows the bucket configuration](Image/images/configuring-s3-bucket1.png)
+![Screenshot showing Amazon S3 bucket configuration](Image/images/configuring-s3-bucket1.png)
 
 3. Click on the edit as shown in the image below.
 
 4. Select the part highlighted in the image below. You can ignore the optional part
 
-![The image shows the static web site hosting in the bucket](Image/images/enable-website-hosting.png)
+![Screenshot showing Amazon S3 static website hosting settings](Image/images/enable-website-hosting.png)
 
 5. I have successfully enabled website hosting for the bucket.
 
 **Configuring a Web Server as a Reverse Proxy**
 
-Now that the I have successsfully assigned an elastic ip to the instance, let's install nginx on it. But what is nginx? Nginx is a popular open-source web server, reverse proxy server, load balancer, and HTTP cache. It's known for its high performance, stability, simple configuration, and low resources consumption. Originally created to solve the "C10k problem" ( handling 10,000 simultaneous connections), Nginx has since gained widespread adoption and is used by many large-scale websites and web applications.
+After attaching an Elastic IP to the test instance, this lab installs Nginx as a web server and reverse proxy. Nginx can also perform load balancing and caching when configured for those roles; this exercise uses it to serve the sample site.
 
 1. On your EC2 instance, Install Nginx web server
 
 `sudo apt update -y && sudo apt install nginx -y`
 
 
-![The image shows the installation of nginx webserver](Image/images/sudo-apt-update-y&&sudo-apt-install-nginx-y1.png)
+![Screenshot showing Nginx web server installation output](Image/images/sudo-apt-update-y&&sudo-apt-install-nginx-y1.png)
 
 
-![The image shows the installation of nginx webserver](Image/images/sudo-apt-update-y&&sudo-apt-install-nginx-y2.png)
+![Screenshot showing Nginx web server installation output](Image/images/sudo-apt-update-y&&sudo-apt-install-nginx-y2.png)
 
 2. Configure the web server: Configure the web server to the s3 app directly and to forward request to the S3 bucket. Follow the steps below to configure the nginx
 
@@ -116,7 +116,7 @@ Now that the I have successsfully assigned an elastic ip to the instance, let's 
 
 - Paste the configuration code snippet below in the file and replace the highlighted part with the S3 link
 
-![The image shows mybucket configuration](Image/images/configuration-snippet.png)
+![Screenshot showing mybucket configuration](Image/images/configuration-snippet.png)
 
 Save and close the file.
 
@@ -128,25 +128,25 @@ Save and close the file.
 
 `sudo ln -s /etc/nginx/site-available/mybucket /etc/nginx/sites-enabled`
 
-![The image shows the nginx configuration](Image/images/sudo-ln-s.png)
+![Screenshot showing the Nginx configuration](Image/images/sudo-ln-s.png)
 
 Remove the default configuration file in site-enabled using the command below
 
 `sudo rm /etc/nginx/sites-enabled/default`
 
-![The image shows the remove of the default page of nginx](Image/images/sudo-rm-default.png)
+![Screenshot showing the remove of the default page of Nginx](Image/images/sudo-rm-default.png)
 
 - Reload nginx using the command below.
 
 `sudo systemctl reload nginx`
 
-![The image shows the reload of nginx](Image/images/sudo-systemctl-reload-nginx.png)
+![Screenshot showing the reload of Nginx](Image/images/sudo-systemctl-reload-nginx.png)
 
 4. Make the index.html file public
 
 - Navigate to the **index.html** file, click on **Actions** and then click on **Make public using ACL**
 
-![The image shows index.html make public](Image/images/html-public.png)
+![Screenshot showing `index.html` make public](Image/images/html-public.png)
 
 
 ### Testing and Validation
@@ -161,4 +161,4 @@ After setting up your EC2 instance, configuring the S3 bucket, and establishing 
 
 - Verify that the application responds to requests and functions correctly without any reverse proxy interference.
 
-![The image shows the running html hosted application](Image/images/welcome-amazon.png)
+![Screenshot showing the running HTML hosted application](Image/images/welcome-amazon.png)

@@ -16,7 +16,7 @@ This repository is a learning archive. Each folder represents a separate lab or 
 | Git and GitHub | [Git guide](Git/git.md) · [GitHub Actions course project](GitHub-Actions-and-CICD-Course-Project-YAML/GitHub-Actions-CICD.md) |
 | Linux and shell scripting | [Linux administration capstone](Capstone-Project-Linux-Administration-and-Shell-Scripting/linux-admin-and-shell-scripting.md) · [Shell error handling](Error-Handling-in-Shell-Scripting/error-handling-shell-scripting.md) |
 | Kubernetes packaging | [Helm web application guide](Introduction-to-Helm-Chart/Deployment-a-Web-Application-Using-Helm-in-Kubernetes.md) |
-| Web infrastructure | [Automated WordPress on AWS](Automated-WordPress-Development-on-AWS/automated-wordpress-development-on-aws.md) |
+| Web infrastructure | [WordPress on AWS capstone](wordpress-site-on-AWS-capstone-project/wordpress-site-on-aws.md) |
 
 Use each project guide as the source of truth for its prerequisites, commands, and screenshots.
 

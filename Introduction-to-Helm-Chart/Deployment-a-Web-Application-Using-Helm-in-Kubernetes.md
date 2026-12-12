@@ -73,7 +73,7 @@ For Linux and macOS Users
     - Run you vscode as an administrator
     - Access your CLI by opening the Terminal.
 
-![The Image shows the cli terminal administrator ](image/images/cli-terminal.png)
+![Screenshot showing the CLI terminal administrator](image/images/cli-terminal.png)
 
 
 2. Download Helm:
@@ -131,7 +131,7 @@ For Windows Users
     - Run you vscode as an administrator
     - Access your CLI by opening the Terminal.
 
-![the Image shows CLI terminal](image/images/cli-terminal.png)
+![Screenshot showing cLI terminal](image/images/cli-terminal.png)
 
 
 2. Install Helm:
@@ -141,7 +141,7 @@ For Windows Users
     ```
     choco install kubernetes-helm
     ```
-![The image shows installation of kubernetes-helm](image/images/install-kubernetes-helm.png)
+![Screenshot showing installation of Kubernetes-helm](image/images/install-kubernetes-helm.png)
 
 
 Note: If you don't have [chocolatey](https://chocolatey.org/). installed, follow the  [official documentation](https://chocolatey.org/) to install it.
@@ -156,7 +156,7 @@ Note: If you don't have [chocolatey](https://chocolatey.org/). installed, follow
     helm version
     ```
 
-![The Image shows the helm version installation](image/images/helm-version.png)
+![Screenshot showing the helm version installation](image/images/helm-version.png)
 
 # Step 2: Create a New Helm Chart
 
@@ -177,7 +177,7 @@ Now that we have helm installed on our environment, let's create a helm chart.
     helm create webapp
     ```
 
-![The Image shows the creation of helm web app](image/images/create-helm-webapp.png)
+![Screenshot showing the creation of helm web app](image/images/create-helm-webapp.png)
 
 3. Initialize a Git Repository
 

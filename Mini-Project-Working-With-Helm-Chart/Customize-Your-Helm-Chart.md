@@ -15,7 +15,7 @@ Why Helm Charts Are Needed:
 
 What are Charts, Values and Templates:
 
-   - Charts: A Helm chart is a directory with a predefined structure. It contains think of it as a recipe with instructions on how to create and run a Kubernetes application.
+   - Charts: A Helm chart is a directory containing metadata, default values, and templates for Kubernetes resources. Helm renders the templates into manifests for installation.
 
    - Values: The `values.yaml` file inside a chart provides configuration values for a chart's templates. These values can be overridden during chart installation or upgrades, allowing for flexibility and customization without altering the chart's core logic.
 
@@ -84,7 +84,7 @@ What are Charts, Values and Templates:
 
 1. Deploy with Helm: Navigate to the root of your project directory `helm-web-app`
 
-   Deploy the the application on Kubernetes using the below command:
+   Install the application into the current Kubernetes context with the command below:
    
    ```
    helm install my-webapp ./webapp

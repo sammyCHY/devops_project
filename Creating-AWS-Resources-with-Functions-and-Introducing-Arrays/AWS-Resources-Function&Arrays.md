@@ -1,12 +1,6 @@
-# Creating AWS Resources With Functions & Indroducing Arrays
+# Creating AWS Resources with Bash Functions and Arrays
 
-I will begin this project by creating two functions:
-
-1. One for provisioning EC2 instances and
-
-2. Another for setting up S3 buckets.
-
-These functions will streamline the process of resources creation and enable us to automate tasks effectively.
+This lab uses Bash functions to organize reusable AWS CLI operations: one function provisions EC2 instances and another creates S3 buckets. Review the inputs, permissions, and planned resources before running the examples in an AWS account.
 
 ### Function to Provision EC2 instances
 
@@ -15,14 +9,14 @@ To programmatically create EC2 instances, you must use the [official documentati
 From the Available Commands, I will be able to interact with AWS Programmatically.
 
 
-![The image shows how to create instance via AWS CLI](image/images/AWS-CLI-command.png)
+![Screenshot showing EC2 instance creation using the AWS CLI](image/images/AWS-CLI-command.png)
 
 If you search for **run-instances** on the page with **Control F** on the key board, click on it and it will take you to the detailed documentation on the sub-command to create EC2 instances.
 
-![The image shows the create instance via AWS CLI](image/images/run-instances.png)
+![Screenshot showing EC2 instance creation using the AWS CLI](image/images/run-instances.png)
 
 
-![The image shows the create instance via AWS CLI](image/images/run-instances-final.png)
+![Screenshot showing EC2 instance creation using the AWS CLI](image/images/run-instances-final.png)
 
 Here is an example of how I would create EC2 instances using the command line.
 
@@ -35,19 +29,19 @@ Here is an example of how I would create EC2 instances using the command line.
         --region eu-west-2
 ```
 
-Note: I have to make sure to have a key pair created in my aws console. Then I can replace the `mykeypair` with my key pair name.
+Before running the command, create or select a key pair in your AWS account and replace `mykeypair` with its exact name. Keep the private key file outside the repository and restrict its file permissions.
 
 On the same page, if you search for one of the arguments, you will be able to read more about how to pass different arguments to the cli.
 
-![The image shows how key pair is created](image/images/mykeypair.png)
+![Screenshot showing the EC2 key-pair creation form](image/images/mykeypair.png)
 
 For the command to work: A keypair must already exist. You must create a keypair from the console. To create a new key pair.
 
 1. Navigate to the AWS EC2 console
 
-2. Follow the image below to create a key pair
+2. The screenshot below shows the AWS console settings for creating the EC2 key pair.
 
-![ the video shows the creation of the key pair](image/images/chrome_tgH90UZGmO.gif)
+![Animation showing The creation of the key pair](image/images/chrome_tgH90UZGmO.gif)
 
 Now, lets update the shell script and create a function that will be responsible for creating EC2 instances.
 

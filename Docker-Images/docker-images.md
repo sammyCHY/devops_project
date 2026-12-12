@@ -18,7 +18,7 @@ docker search ubuntu
 
 This command allows me to discover and explore various images hosted on Docker Hub by providing relevant search results. In this case, the output will be similar to this:
 
-![The Image shows the docker search ubuntu](image/images/sudo-docker-search-ubuntu.png)
+![Screenshot showing the Docker search Ubuntu](image/images/sudo-docker-search-ubuntu.png)
 
 In the "OFFICIAL" column, the "OK" designation signifies that an image has been constructed and is officially supported by the organization responsible for the project. Once you have Identified the desired image, you can retrieve it to your local machine using the "pull" subcommand.
 
@@ -29,7 +29,7 @@ docker pull ubuntu
 ```
 Executing this command will fetch the official Ubuntu image from Docker Hub and store it locally on my machine, making it ready for use in creating containers.
 
-![The Image shows the docker pull ubuntu](image/images/sudo-docker-pull-ubuntu.png)
+![Screenshot showing the Docker pull Ubuntu](image/images/sudo-docker-pull-ubuntu.png)
 
 Once an image has been successfully downloaded, you can proceed to run a container using that downloaded image by employing the "run" subcommand. Similar to the hello-world example, if an image is not present locally when the `docker run` subcommand is invoked, Docker will automatically download the required image before initiating the container.
 
@@ -40,7 +40,7 @@ docker images
 ```
 Executing this command provides a comprehensive list of all the images stored locally, allowing you to verify the presence of the downloaded image and gather information about its size, version, and other relevant details.
 
-![The Image shows the docker pull ubuntu](image/images/sudo-docker-images.png)
+![Screenshot showing the Docker pull Ubuntu](image/images/sudo-docker-images.png)
 
 As we move in this course, I will get to know the images to work with containers.
 
@@ -57,15 +57,15 @@ To create a Dockerfile, use a text editor of your choice, such as vim or nano. S
 Here's a simple example of a Dockerfile for a html file: Let's create an image with using a dockerfile. Paste the code snippet below in a file named `dockerfile` This example assumes you have a basic HTML file named `index.html` in the same directory as my Dockerfile.
 
 
-![The Image shows the Dockerfile](image/images/mkdir-docker-file.png)
+![Screenshot showing dockerfile configuration](image/images/mkdir-docker-file.png)
 
-![The Image shows the index.html file](image/images/index-htmlfile1.png)
+![Screenshot showing HTML index file](image/images/index-htmlfile1.png)
 
-![The Image shows the index.html file](image/images/index-htmlfile2.png)
+![Screenshot showing HTML index file](image/images/index-htmlfile2.png)
 
-![The Image shows the dockerfile](image/images/sudo-nano-dockerfile1.png)
+![Screenshot showing dockerfile configuration](image/images/sudo-nano-dockerfile1.png)
 
-![The Image shows the dockerfile](image/images/sudo-nano-dockerfile2.png)
+![Screenshot showing dockerfile configuration](image/images/sudo-nano-dockerfile2.png)
 
 
 ```
@@ -99,12 +99,12 @@ working directory in the container.
 
 HTML file named `index.html`in the same directory as your dockerfile.
 
-![The Image shows the HTML file named index.html in the same directory](image/images/dockerfile&index-html-directory.png)
+![Screenshot showing the HTML file named `index.html` in the same directory](image/images/dockerfile&index-html-directory.png)
 
 ```
 echo "Welcome to Darey.io" >> index.html
 ```
-![The Image shows the index.html](image/images/echo-index-html.png)
+![Screenshot showing the `index.html`](image/images/echo-index-html.png)
 
 To build an image from this Dockerfile, navigate to the directory containing the file and run:
 
@@ -112,9 +112,9 @@ To build an image from this Dockerfile, navigate to the directory containing the
 docker build -t dockerfile .
 ```
 
-![The Image shows the docker build -t dockerfile](image/images/sudo-docker-build-dockerfile.png)
+![Screenshot showing the Docker build -t dockerfile](image/images/sudo-docker-build-dockerfile.png)
 
-![The Image shows the docker images](image/images/docker-images.png)
+![Screenshot showing Docker images available on the local machine](image/images/docker-images.png)
 
 To run a container based on the custom NGINX image we created with a dockerfile, run the command.
 
@@ -122,7 +122,7 @@ To run a container based on the custom NGINX image we created with a dockerfile,
 docker run -p 8080:80 dockerfile
 ```
 
-![The Image shows the docker file](image/images/sudo-run-dockerfile.png)
+![Screenshot showing dockerfile configuration](image/images/sudo-run-dockerfile.png)
 
 Running the command above will create a container that listens on port 8080 using the nginx image I have created earlier.So I need to create a new rule in security group of EC2 instance.
 
@@ -130,17 +130,17 @@ Let's recall the hands-on project I did in the advanced Techops curriculum. Now 
 
 i. On the EC2 instance, click on the security tab
 
-![The Image shows the EC2 Instance security](image/images/ec2-instance-security-tab.png)
+![Screenshot showing the EC2 Instance security](image/images/ec2-instance-security-tab.png)
 
 
 ii. Click on edit inbound rules to add new rules. This will allow incoming traffic to instance associated with the security group. Our aim is to allow incoming traffic on port 8080
 
-![The Image shows the EC2 Instance security](image/images/inbound-rule-security-group.png)
+![Screenshot showing the EC2 Instance security](image/images/inbound-rule-security-group.png)
 
 
 iii. Click on `Add rule`to add a new rule.
 
-![The Image shows the add rule on security group](image/images/security-group-add-rule.png)
+![Screenshot showing the add rule on security group](image/images/security-group-add-rule.png)
 
 Let see the list of available containers.
 
@@ -148,7 +148,7 @@ Let see the list of available containers.
 docker ps -a
 ```
 
-![The Image shows the list of available containers](image/images/docker-ps-a.png)
+![Screenshot showing the list of available containers](image/images/docker-ps-a.png)
 
 The image above show our container is not running yet. I can start it with the command below
 
@@ -156,9 +156,9 @@ The image above show our container is not running yet. I can start it with the c
 docker start CONTAINER_ID
 ```
 
- ![The Image shows the start of container](image/images/docker-start-container_id1.png)
+ ![Screenshot showing the start of container](image/images/docker-start-container_id1.png)
 
- ![The Image shows the start of container](image/images/docker-ps-a1.png)
+ ![Screenshot showing the start of container](image/images/docker-ps-a1.png)
 
 
 Now that I have started my container, I will access the content on our web browser with
@@ -166,7 +166,7 @@ Now that I have started my container, I will access the content on our web brows
 http://publicip_address:8080
 
 
-![The Image shows the start of container via web browser](image/images/start-container-web-browser.png)
+![Screenshot showing the start of container via web browser](image/images/start-container-web-browser.png)
 
 
 **Pushing Docker Images To Docker Hub**
@@ -177,10 +177,10 @@ i. Create an account on [Docker Hub](https://hub.docker.com/) incase none is cre
 
 ii. Create a repository on docker hub
 
-![The Image shows the created repository on a docker hub](image/images/my-docker-account1.png)
+![Screenshot showing the sample image in a Docker Hub repository](image/images/my-docker-account1.png)
 
 
-![The Image shows the created repository on a docker hub](image/images/my-docker-account2.png)
+![Screenshot showing the sample image in a Docker Hub repository](image/images/my-docker-account2.png)
 
 
 iii. Tag Your Docker Image Before Pushing, ensure that my Docker image is appropriately tagged. I typically tag my Image with my Docker Hub username and the repository name. 
@@ -189,7 +189,7 @@ iii. Tag Your Docker Image Before Pushing, ensure that my Docker image is approp
 docker tag <your-image-name> <your-dockerhub-username>/<your-repository-name>:<tag>
 ```
 
-![The Image shows the docker tag](image/images/docker-tag.png)
+![Screenshot showing the Docker image tag used for publishing](image/images/docker-tag.png)
 
 
 iv. Login to Docker hub.
@@ -200,7 +200,7 @@ docker login -u <your-docker-hub-username>
 
 Running the command above will prompt you for a password. Authenticate using your docker hub password.
 
-![The Image shows the docker login via CLI](image/images/docker-login.png)
+![Screenshot showing the Docker login via CLI](image/images/docker-login.png)
 
 v. Push my image to docker hub
 
@@ -208,12 +208,12 @@ v. Push my image to docker hub
 docker push <your-dockerhub-username>/<your-repository-name>:<tag>
 ```
 
-![The Image shows the docker push](image/images/docker-push.png)
+![Screenshot showing the Docker push](image/images/docker-push.png)
 
 
 vi. Verify the image is in my docker hub repository
 
-![The Image shows the docker hub repository tag](image/images/docker-hub-repository-tag.png)
+![Screenshot showing the Docker hub repository tag](image/images/docker-hub-repository-tag.png)
 
 Now anyone can make use of the image I have on my docker rub repository
 

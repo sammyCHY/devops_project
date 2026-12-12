@@ -1,9 +1,8 @@
 # Security Groups and NACLs Overview
 
-During this project, I will explore the core concept of Amazon
-Web Services (AWS), specifically focusing on Security Groups and Network Access Control Lists (NACLs). Our objective is to understand this these fundamental components of AWS infrastructure, including how Security Groups control inbound and outbound traffic to EC2 instances, and how NACLs act as subnet-level firewalls, regulating traffic entering and exiting subnets. Through practical demonstrations and interactive exercises, I will navigate the AWS management console to deploy and manage these critical components effectively.
+This lab compares AWS security groups with network access control lists (network ACLs). It demonstrates security-group filtering at the resource network interface and network ACL filtering at the subnet boundary, including the difference between stateful and stateless rules.
 
-Before I proceed with setting up Security Groups and NACLs, it's essential to ensure a solid understanding of cloud networking basics. If terms like "Security Groups" and "NACLs".
+Before configuring these controls, review CIDR notation, protocols, ports, and the route tables used by the VPC.
 
 
 # Project Goals:
@@ -54,25 +53,15 @@ CIDR Block: Specifies a range of IP addresses in CIDR notation (e.g.,10.0.0.0/24
 
 **Default security Group:** Every VPC comes with a default security group that allows all outbound traffic and denies all inbound traffic by default.
 
-- **Default NACL:** Every subnet within a VPC is associated with a default NACL that allows all inbound and outbound traffic by default.
+- **Default network ACL:** The default network ACL allows all inbound and outbound traffic. Custom network ACLs deny traffic unless matching numbered rules allow it.
 
 # What is Security Group?
 
-- AWS security groups are like bouncer at the door of a party. They decide who gets to come in (inbound traffic) and who gets kicked out (outbound traffic). Each security group is like a set of rules that tells the bouncers what's allowed and what's not.
-
-- For example, I can create a security group for my web server that only allows traffic on port 80 (the standard port for web traffic) from the internet. This means only web traffic can get through, keeping my server safe from other kinds of attacks.
-
-- Similarly, I can have another security group for database server that only allows traffic from my web server. This way, my database is protected, and only my web server can access it, like a VIP area at my party.
-
-- In simple terms, security groups act as barriers that controls who can access my AWS resources and what they can do once they're in. They're like digital bouncers that keep my party (or my cloud) safe and secure.
+- **Security groups** are stateful, allow-only virtual firewalls attached to resources such as EC2 network interfaces. A response to an allowed inbound connection is permitted automatically. For a web tier, allow HTTP/HTTPS only from the intended client range; for a database tier, allow the database port only from the application tier's security group.
 
 # What is NACL?
 
-- NACL stands for Network Access Control List.Think of it like a security checkpoint for my entire neighborhood in the AWS cloud. Imagine my AWS resources are houses in a neighborhood,and I want to control who can come in and out. That's where NACLS come in handy.
-
-- NACLs are like neighborhood security guards. They sit at the entrance and check every person (or packet of data) that wants to enter or leave the neighborhood.
-
-- But here's the thing: NACL work at the subnet level, not the individual resource level like security groups. So instead of controlling access for each house (or AWS resources), they control access for the entire neighborhood (or subnet) 
+- **Network ACLs** are stateless filters associated with subnets. They evaluate inbound and outbound traffic separately using numbered allow and deny rules, so return traffic must also be permitted. Use them as an additional subnet-level control alongside security groups.
 
 - I can set rules in my NACL to allow or deny traffic based on things like IP addressess, protocols, and ports like FTP or SSH.
 
@@ -127,31 +116,31 @@ Just a quick reminder about the subnets we configured in our VPC in the [Previou
 
 - So this EC2 instances host our website.
 
-![The image shows the ec2 instance for hosting website](image/images/ec2-instance.png)
+![Screenshot showing EC2 instance hosting the website](image/images/ec2-instance.png)
 
 
-![The image shows the ec2 instance for hosting website](image/images/ec2-instance2.png)
+![Screenshot showing EC2 instance hosting the website](image/images/ec2-instance2.png)
 
 Here's the security group configuration for the instance. In the inbound rules, only IPv4 SSH traffic on port 22 is permitted to access this instance.
 
-![The image shows the security group configuration](image/images/security-group-id.png)
+![Screenshot showing the security group configuration](image/images/security-group-id.png)
 
 
-![The image shows the inbound rule](image/images/inbound-rule.png)
+![Screenshot showing the inbound rule](image/images/inbound-rule.png)
 
 For the outbound rule, I will notice that all IPv4 traffic with any protocol on any port number is allowed, meaning this instance has unrestricted access to anywhere on the internet.
 
-![The image shows the outbound rule](image/images/outbound-rules.png)
+![Screenshot showing the outbound rule](image/images/outbound-rules.png)
 
 Now, let's test accessibility to the website using the public IP address assigned to this instance.
 
 Here, let's retrieve the public IP address.
 
-![The image shows the retrieve of public ip](image/images/retrieve-public-ip.png)
+![Screenshot showing the retrieve of public IP](image/images/retrieve-public-ip.png)
 
 If you enter "http:// 18.226.159.99" into my chrome browser, and hit enter, I will notice that the page doesn't load; it keeps attempting to connect. And finally it will show this page. After some time, I will likely see a page indicating that the site can't be reached. 
 
-![The image shows the httd chrome browser](image/images/http-chrome-site.png)
+![Screenshot showing the httd chrome browser](image/images/http-chrome-site.png)
 
 This is because of the security group, because we haven't defined HTTP Protocol in the security group so whenever the outside world is trying to go inside my instance and trying to get the data, security group is restricting it and that's why we are unable to see the data.
 
@@ -162,7 +151,7 @@ To resolve this issue, we can create a new security group that allows HTTP (Port
 a) Then click on "Create Security Group".
 
 
-![The image shows the creation of security group](image/images/create-security-group.png)
+![Screenshot showing the creation of security group](image/images/create-security-group.png)
 
 
 2. Provide a name and description for the new security group.
@@ -170,39 +159,39 @@ a) Then click on "Create Security Group".
 a) I have to ensure to select my VPC during the creation process.
 
 
-![The image shows the creation of security group](image/images/create-security-group1.png)
+![Screenshot showing the creation of security group](image/images/create-security-group1.png)
 
 b) Click on add rule.
 
 
-![The image shows the "add rule"](image/images/add-rule.png)
+![Screenshot showing the "add rule"](image/images/add-rule.png)
 
 
 c) Now, select "HTTP" as the type.
 
 
-![The image shows the selection of http](image/images/add-http.jpg)
+![Screenshot showing the selection of http](image/images/add-http.jpg)
 
-d) Use 0.0.0.0/0 as the CIDR Block. (Here I'm allowing every CIDR block by using this CIDR).
+d) For the temporary public HTTP demonstration only, set the source CIDR to `0.0.0.0/0`. Use the narrowest client CIDR possible and never apply this source to SSH, RDP, database ports, or other management traffic.
 
 Now, the rule have been created.
 
-![The image shows the inbound rule created](image/images/inbound-rule-created.png)
+![Screenshot showing the inbound rule created](image/images/inbound-rule-created.png)
 
 e) Keep outbound rules as it is
 
-![The image shows the outbound rules created](image/images/outbound-rules-created.png)
+![Screenshot showing the outbound rules created](image/images/outbound-rules-created.png)
 
 f) Now, click on create security group
 
 
-![The image shows the creation of security group](image/images/final-create-security-group.png)
+![Screenshot showing the creation of security group](image/images/final-create-security-group.png)
 
 
 Now, It's been created successfully.
 
 
-![The image shows the security group created successfully](image/images/security-group-created-successfully.png)
+![Screenshot showing the security group created successfully](image/images/security-group-created-successfully.png)
 
 Let's attach this security group to our instance.
 
@@ -215,35 +204,35 @@ b) Click on "Action"
 c) Choose "security".
 
 
-![The image shows the security group attached](image/images/security-group-attach.png)
+![Screenshot showing the security group attached](image/images/security-group-attach.png)
 
 
 d) Click, on "Change group security"
 
-![The image shows the change in security group](image/images/change-group-security.png)
+![Screenshot showing the change in security group](image/images/change-group-security.png)
 
 
 4. Choose the security group created.
 
-![The image shows the choose the security group created](image/images/security-group-associated.jpg)
+![Screenshot showing the choose the security group created](image/images/security-group-associated.jpg)
 
 a) Click, on add security group.
 
-![The image shows the add on security group](image/images/add-security-group&save.png)
+![Screenshot showing the add on security group](image/images/add-security-group&save.png)
 
 b) I can see that the security is being added, Click on "Save".
 
 **Note -** The security group named "Launch Wizard" I see is the default security group automatically attached when creating the instance. I can also edit this security group if needed.
 
 
-![The image shows the add on security group](image/images/add-security-group&save.png)
+![Screenshot showing the add on security group](image/images/add-security-group&save.png)
 
 5. Now, it is being attached successfully,
 
 a) If I again copy the public IP address,
 
 
-![The image shows the copy of the public IP address](image/images/public-ip-address.png)
+![Screenshot showing the copy of the public IP address](image/images/public-ip-address.png)
 
 
 b) And write http://3.149.23.98 in chrome, I will be able to see the data of my website. 
@@ -256,12 +245,12 @@ Currently, let's take a look at how my inbound and outbound rules are configured
 This setup allows the HTTP and SSH protocols to access the instance.
 
 
-![The image shows the ssh, http protocol access instance](image/images/ssh-http-protocols-access-instance.png)
+![Screenshot showing the ssh, http protocol access instance](image/images/ssh-http-protocols-access-instance.png)
 
 
 The outbound rule permits all traffic to exit the instance.
 
-![The image shows the outbound permit](image/images/outbound-permit.png)
+![Screenshot showing the outbound permit](image/images/outbound-permit.png)
 
 
 Through this rule, we're able to access the website.
@@ -277,7 +266,7 @@ a) Go to outbound tab.
 b) Click on "edit outbound rules".
 
 
-![The image shows the edit of outbound rules](image/images/edit-outbound.png)
+![Screenshot showing the edit of outbound rules](image/images/edit-outbound.png)
 
 
 c) Click on "Delete."
@@ -285,11 +274,11 @@ c) Click on "Delete."
 d) Click on "Save rules."
 
 
-![The image shows the edit of outbound rules](image/images/edit-outbound-rule.png)
+![Screenshot showing the edit of outbound rules](image/images/edit-outbound-rule.png)
 
 Now that I ve removed the outbound rule, let's take a look at how it appears in the configuration.
 
-![The image shows the edit of outbound rules delete](image/images/oubound-rule-delete.png)
+![Screenshot showing the edit of outbound rules delete](image/images/oubound-rule-delete.png)
 
 
 After making this change, let's test whether we can still access the website.
@@ -303,7 +292,7 @@ Secure groups are stateful, which means they automatically allow return traffic 
 
 Let's explore the scenario,
 
-If I delete both the inbound and outbound rules, essentially, I will be closing all access to and from the instance. This means no traffic can come into the instance, and the instance cannot send any traffic out. So, If I attempt to access the website from a browser or any other client, it will fail because there are no rules permitting traffic to reach the instance. Similarly, the instance won't be able to communicate with any external services or websites because all outboud traffic is also blocked.
+Removing all inbound and outbound security-group rules blocks the instance's network communication through that group. Before changing rules on a live system, confirm that another approved access path exists so you do not lock out administrators or required services.
 
 
 7. I will be able to delete the inbound rule in the same way I have deleted the outbound rule.
@@ -313,23 +302,23 @@ a) Go to outbound tab.
 b) Click on edit inboud rule
 
 
-![The image shows the edit of inbound rules](image/images/edit-inbound-rule.png)
+![Screenshot showing the edit of inbound rules](image/images/edit-inbound-rule.png)
 
 
 c) Click on delete,
 
 d) Click on "Save rule".
 
-![The image shows the edit of inbound rules delete](image/images/edit-inbound-rule-delete.png)
+![Screenshot showing the edit of inbound rules delete](image/images/edit-inbound-rule-delete.png)
 
 
 Currently, let's have a look at how our inbound and outbound rules are configured.
 
 
-![The image shows the edit of inbound rules saved](image/images/edit-inbound-rule-saved.png)
+![Screenshot showing the edit of inbound rules saved](image/images/edit-inbound-rule-saved.png)
 
 
-![The image shows the edit of outbound rules saved](image/images/edit-outbound-rule-saved.png)
+![Screenshot showing the edit of outbound rules saved](image/images/edit-outbound-rule-saved.png)
 
 
 Now, as both the inbound and outbound rules deleted, there's no way for traffic to enter or leave the instance. This means that any attempt to access the website from a browser or any other client will fail because there are no rules permitting traffic to reach the instance, In this state, the instance is essentially isolated from both incoming and outgoing traffic.
@@ -337,7 +326,7 @@ Now, as both the inbound and outbound rules deleted, there's no way for traffic 
 So I can't access the website now.
 
 
-![The image shows the no access website](image/images/no-access-website.png)
+![Screenshot showing the no access website](image/images/no-access-website.png)
 
 
 In the next scenario,
@@ -347,7 +336,7 @@ I will add a rule specifically allowing HTTP tarffic in the outbound rules. This
 8. Click on edit outbound rule in the outbound tab,
 
 
-![The image shows the outbound tab](image/images/outbound-tab.png)
+![Screenshot showing the outbound tab](image/images/outbound-tab.png)
 
 
 a) Click on "add rule"
@@ -361,18 +350,18 @@ d) Choose CIDR.
 e) click on "save rules"
 
 
-![The image shows the edit outbound rule add](image/images/edit-outbound-rule-add.png)
+![Screenshot showing the edit outbound rule add](image/images/edit-outbound-rule-add.png)
 
 
-![The image shows the edit outbound rule add](image/images/edit-outbound-rule-add1.png)
+![Screenshot showing the edit outbound rule add](image/images/edit-outbound-rule-add1.png)
 
 
-![The image shows the edit outbound rule add](image/images/inbound-rule1.png)
+![Screenshot showing the edit outbound rule add](image/images/inbound-rule1.png)
 
 
 Now, let's see if we can access the website,
 
-![The image shows the website access](image/images/access-website.png)
+![Screenshot showing the website access](image/images/access-website.png)
 
 
 So, we are able to see it.
@@ -380,7 +369,7 @@ So, we are able to see it.
 But if you look here, you will be able to go to the outside world from the instance. I 'm using here.
 
 
-![The image shows the aws](image/images/aws.png)
+![Screenshot showing the AWS](image/images/aws.png)
 
 
 **Note-** curl is a command-line tool that fetches data from a URL.
@@ -396,7 +385,7 @@ Let's come to NACL,
 a) Then click on VPC.
 
 
-![The image shows the vpc](image/images/vpc.png)
+![Screenshot showing the vpc](image/images/vpc.png)
 
 
 2. Navigate to the Network ACLs in the left sidebar.
@@ -404,7 +393,7 @@ a) Then click on VPC.
 a) Click on "Create Network ACLs".
 
 
-![The image shows the Network ACLs](image/images/create-network-ACLs.png)
+![Screenshot showing the Network ACLS](image/images/create-network-ACLs.png)
 
 
 3. Now, I have to provide a name for my Network ACL,
@@ -413,7 +402,7 @@ a) Choose the VPC I have created in the [Previous session](./AWS VPC mini projec
 
 b) Then click on "Create network ACL."
 
-![The image shows the Network ACLs](image/images/create-network-ACL.png)
+![Screenshot showing the Network ACLS](image/images/create-network-ACL.png)
 
 4. After selecting the network I have created,
 
@@ -421,7 +410,7 @@ a) navigate to the "Inbound" tab
 
 By default, you will notice that it's denying all traffic from all ports.
 
-![The image shows the Network ACLs](image/images/network-ACLS-outbound-rule.png)
+![Screenshot showing the Network ACLS](image/images/network-ACLS-outbound-rule.png)
 
 Similarly, If you look at the outbound rules, you will observe that it's denying all outbound traffic on all ports by default.
 
@@ -429,7 +418,7 @@ b) Select the NACL.
 
 c) And navigate to the "Outbound" tab
 
-![The image shows the edit inbound rule tab](image/images/network-ACL-outbound.png)
+![Screenshot showing security group inbound rule configuration](image/images/network-ACL-outbound.png)
 
 
 5. To make changes.
@@ -441,12 +430,12 @@ b) Go to the "Inbound" tab
 c) And click on "Edit inbound rules".
 
 
-![The image shows the edit inbound rule tab](image/images/network-ACL-inbound.png)
+![Screenshot showing security group inbound rule configuration](image/images/network-ACL-inbound.png)
 
 
 6. Now, click on add new rule.
 
-![The image shows the add new rule](image/images/NACL-add-new-rule.png)
+![Screenshot showing the add new rule](image/images/NACL-add-new-rule.png)
 
 7. Now, choose the rule number.
 
@@ -459,12 +448,12 @@ c) And determine whether to allow or deny the traffic.
 d) Then click on "Save changes."
 
 
-![The image shows the edit inbound rule ACL](image/images/edit-inbound-rule-ACL.png)
+![Screenshot showing the edit inbound rule ACL](image/images/edit-inbound-rule-ACL.png)
 
 
 Currently, this NACL is not associated with any of the subnets in the VPC
 
-![The image shows the  NACL not associated with subnets](image/images/NACL-non-associated-subnets.png)
+![Screenshot showing the NACL not associated with subnets](image/images/NACL-non-associated-subnets.png)
 
 
 8. Let's associate it.
@@ -475,12 +464,12 @@ b) Click on "Actions."
 
 c) Choose "Edit subnet association"
 
-![The image shows the  association of NACLs subnets](image/images/edit-subnet-association-ACL.png)
+![Screenshot showing the association of NACLs subnets](image/images/edit-subnet-association-ACL.png)
 
 d) Then select my public subnet, as my instance resides in the public subnet.
 
 
-![The image shows the  association of NACLs subnets](image/images/edit-subnet-association-ACL1.png)
+![Screenshot showing the association of NACLs subnets](image/images/edit-subnet-association-ACL1.png)
 
 
 Once selected, you'll see it listed under "Selected subnets"
@@ -489,17 +478,17 @@ e) Finally, click on "Save changes".
 
 
 
-![The image shows the  association of NACLs subnets](image/images/edit-subnet-association-ACL2.png)
+![Screenshot showing the association of NACLs subnets](image/images/edit-subnet-association-ACL2.png)
 
 I have successfully associated my public subnet to this NACL
 
 
-![The image shows the first NACL created](image/images/my-first-NACL-created.png)
+![Screenshot showing the first NACL created](image/images/my-first-NACL-created.png)
 
 
 As soon as I have attached this NACL to my public subnet, and then I will try to access the website again by typing the URL http://3.147.69.181/, I have noticed that I'm unable to see the website.
 
-![The image shows the website http creation](image/images/website-http.png)
+![Screenshot showing the website http creation](image/images/website-http.png)
 
 
 Although I ve been permitted all traffic in the inbound rule of my NACL, I'm still unable to access the website. This raises the question: why isn't the website visible despite these permissions?
@@ -512,13 +501,13 @@ Even though the inbound rule allows all traffic into the subnet, the outbound ru
 
 You can see.
 
-![The image shows the network ACLs of inbound](image/images/Network-ACLs-inbound-rules.png)
+![Screenshot showing the network ACLS of inbound](image/images/Network-ACLs-inbound-rules.png)
 
 
-![The image shows the network ACLs of outbound](image/images/Network-ACLs-outbound-rules.png)
+![Screenshot showing the network ACLS of outbound](image/images/Network-ACLs-outbound-rules.png)
 
 
-![The image shows the aws vpc diagram](image/images/aws-vpc-diagram.png)
+![The AWS vpc diagram](image/images/aws-vpc-diagram.png)
 
 Not able to see website because I'm able to go inside of the subnet because of the inbound rule (allow all) but any traffic from subnet is not allowed to go outside due to the outbound rule (deny all).
 
@@ -531,24 +520,24 @@ b) Go to outbound tab.
 c) Click on "Edit outbound rules."
 
 
-![The image shows the aws network acls edit outbound](image/images/network-acls-edit-outbound.png)
+![Screenshot showing the AWS network ACLS edit outbound](image/images/network-acls-edit-outbound.png)
 
 d) click on "Add rule"
 
 
-![The image shows the network acl add rule](image/images/network-acl-add-rule.png)
+![Screenshot showing the network ACL add rule](image/images/network-acl-add-rule.png)
 
 
 e) Duplicate the process I followed for creating the inbound rules to establish the outbound rules in a sismilar manner.
 
 
-![The image shows the edit outbound rule duplicate](image/images/edit-outbound-rule-dulicate.png)
+![Screenshot showing the edit outbound rule duplicate](image/images/edit-outbound-rule-dulicate.png)
 
 
 You have successfully created the rules.
 
 
-![The image shows the network acl inbound-rule-created](image/images/network-acl-add-rule-created.png)
+![Screenshot showing the network ACL inbound-rule-created](image/images/network-acl-add-rule-created.png)
 
 
 Upon revisiting the website,I should now be able to access it without any issues.
@@ -568,16 +557,16 @@ Network ACL: Denies all inbound traffic. Let's observe the outcome of this confi
 Configuring it,
 
 
-![The image shows the edit inbound rule save rule](image/images/edit-inbound-rule-save-rule.png)
+![Screenshot showing the edit inbound rule save rule](image/images/edit-inbound-rule-save-rule.png)
 
 
-![The image shows the my first security group](image/images/my-first-security-group.png)
+![Screenshot showing the my first security group](image/images/my-first-security-group.png)
 
 
-![The image shows the edit outbound rule ](image/images/edit-outbound-rule-final.png)
+![Screenshot showing security group outbound rule configuration](image/images/edit-outbound-rule-final.png)
 
 
-![The image shows the edit outbound rule ](image/images/my-first-security-group-outbound.png)
+![Screenshot showing security group outbound rule configuration](image/images/my-first-security-group-outbound.png)
 
 
 **NACL,**
@@ -585,27 +574,27 @@ Configuring it,
 Let's remove it so by default it be denied all traffic.
 
 
-![The image shows the removal of NACL default](image/images/NACL-remove-default.png)
+![Screenshot showing the removal of NACL default](image/images/NACL-remove-default.png)
 
 
 
-![The image shows the removal of NACL default successfull](image/images/NACL-remove-default-successful.png)
+![Screenshot showing the removal of NACL default successfull](image/images/NACL-remove-default-successful.png)
 
 
 Additionally, the outbound rule will be removed, defaulting to deny all traffic by default.
 
 
-![The image shows the removal of NACL default outbound](image/images/NACL-remove-default-outbound.png)
+![Screenshot showing the removal of NACL default outbound](image/images/NACL-remove-default-outbound.png)
 
 
 
-![The image shows the removal of NACL default outbound](image/images/NACL-remove-default-successful-outbound.png)
+![Screenshot showing the removal of NACL default outbound](image/images/NACL-remove-default-successful-outbound.png)
 
 
 Now, let's try to access the website,
 
 
-![The image shows the removal of NACL default outbound](image/images/NACL-remove-default-successful-outbound.png)
+![Screenshot showing the removal of NACL default outbound](image/images/NACL-remove-default-successful-outbound.png)
 
 
 So, I was unable to access the website. why? Even if I have allowed inbound traffic for HTTP in security group.

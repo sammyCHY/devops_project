@@ -78,7 +78,7 @@ subtotal: 100 Points
 
 ### Project Scanario
 
-A small to medium-sized digital marketing agency, "DigitalBoost", wants to enhance its online presence by creating a high-performance **Wordpress-based** website for their clients. The agency nedds a scalable, secure, and cost-effective solution that can handle increasing traffic and seamlessly integrated with their existing infrastructure. My task as an AWS Solutions Architect is to design and implement a wordpress solution using various AWS services, such as Networking, compute, Object Storage, and Databases.
+A small to medium-sized digital marketing agency, "DigitalBoost", wants to enhance its online presence by creating a high-performance **Wordpress-based** website for their clients. The agency needs a scalable, secure, and cost-effective solution that can handle increasing traffic and seamlessly integrated with their existing infrastructure. My task as an AWS Solutions Architect is to design and implement a wordpress solution using various AWS services, such as Networking, compute, Object Storage, and Databases.
 
 ## Pre-requisite
 
@@ -86,7 +86,7 @@ A small to medium-sized digital marketing agency, "DigitalBoost", wants to enhan
 
 - Completion of Core 2 Courses and Mini projects
 
-The project overview with necessary architecture have been provided as my help "DigitalBoost" with her wordpress-Based website. Kindly follow the instructions below to complete this Capstone Project. Also, necessary scripts have been provided here [here]
+The architecture diagram and lab requirements below describe the sample deployment. Review each step before provisioning resources, and replace example names and addresses with values from a disposable AWS account.
 
 (https://github.com/dareyio/script-2)
 
@@ -102,7 +102,7 @@ The project overview with necessary architecture have been provided as my help "
 
   - Showcase auto-scaling by simulating increased traffic.
 
-![The image shows the project overview](image/images/project-overview.png)
+![Screenshot showing the project overview](image/images/project-overview.png)
 
 ### Objective:
 
@@ -130,23 +130,23 @@ I have to create a Virtual Private Cloud (VPC) to isolate and secure the wordpre
 - AWS allows VPC CIDR blocks ranging from /16 to /28.
 - Assign the CIDR Block:
 
-During VPC creation in the AWS Management Console assign a CIDR block (e.g., 12.0.0.0/16). whichis exactly what I assign for my VPC
+When creating the VPC, choose a non-overlapping private CIDR block such as `10.20.0.0/16`. Avoid public or overlapping address ranges, and select a range that fits the planned subnet layout.
 
-![The image shows the search for vpc in aws console](image/images/search-vpc-wordpress.png)
+![Screenshot showing VPC service search in the AWS console](image/images/search-vpc-wordpress.png)
 
  
- ![The image shows the select VPC](image/images/select-vpc.png)
+ ![Screenshot showing VPC selection for the WordPress deployment](image/images/select-vpc.png)
 
 
-![The image shows the create VPC](image/images/create-vpc.png)
+![Screenshot showing VPC creation form](image/images/create-vpc.png)
 
 
-![The image shows the create VPC](image/images/create-vpc1.png)
+![Screenshot showing VPC creation form](image/images/create-vpc1.png)
 
 
-![The image shows the creation of the VPC wordpress created](image/images/my-vpc-wordpress-created.png)
+![Screenshot showing VPC configuration for the WordPress deployment](image/images/my-vpc-wordpress-created.png)
 
-![The image shows the creation of the VPC wordpress created](image/images/my-vpc-wordpress-created1.png)
+![Screenshot showing VPC configuration for the WordPress deployment](image/images/my-vpc-wordpress-created1.png)
 
 
  - Create VPC with public and private subnets.
@@ -164,16 +164,16 @@ During VPC creation in the AWS Management Console assign a CIDR block (e.g., 12.
 - Availability Zone: Choose one (e.g., us-east-2a)
 - IPv4 CIDR block: 12.0.2.0/24
 
-![The image shows the subnets creation](image/images/subnets.png)
+![Screenshot showing subnet configuration](image/images/subnets.png)
 
 
-![The image shows the subnets creation](image/images/public&private-subnet1.png)
+![Screenshot showing subnet configuration](image/images/public&private-subnet1.png)
 
 
-![The image shows the subnets creation](image/images/public&private-subnet2.png)
+![Screenshot showing subnet configuration](image/images/public&private-subnet2.png)
 
 
-![The image shows the subnets creation](image/images/public&private-subnets-created.png)
+![Screenshot showing subnet configuration](image/images/public&private-subnets-created.png)
 
 ## Before Creating the public and private subnets, I have to first create Internet gateway and attach to my vpc.
 
@@ -182,14 +182,14 @@ During VPC creation in the AWS Management Console assign a CIDR block (e.g., 12.
 - Click Create Internet Gateway.
 - Name it MyIGW and attach it to the VPC (MyVPC).
 
-![The image shows the internet gateway](image/images/internet-gateway.png)
+![Screenshot showing VPC Internet Gateway configuration](image/images/internet-gateway.png)
 
 
-![The image shows the internet gateway](image/images/create-internet-gateway.png)
+![Screenshot showing VPC Internet Gateway configuration](image/images/create-internet-gateway.png)
 
 
 
-![The image shows the internet gateway](image/images/internet-gateway-created&attached.png)
+![Screenshot showing VPC Internet Gateway configuration](image/images/internet-gateway-created&attached.png)
 
 # Configure route tables for each subnets.
 
@@ -197,7 +197,7 @@ During VPC creation in the AWS Management Console assign a CIDR block (e.g., 12.
 
 Create a Public Route Table:
 
-![The image shows the creation of route tables](image/images/route-tables.png)
+![Screenshot showing the creation of route tables](image/images/route-tables.png)
 
 - Go to the VPC Dashboard.
 - Select Route Tables.
@@ -206,13 +206,13 @@ Create a Public Route Table:
 - VPC: Select your VPC (MyVPC).
 - Click Create.
 
-![The image shows the creation of public route tables](image/images/public-rt-created.png)
+![Screenshot showing the creation of public route tables](image/images/public-rt-created.png)
 
 - Add a Route for Internet Access:
 - Select the newly created PublicRouteTable.
 - Click Routes and then Edit Routes.
 
-![The image shows the edit of public route tables](image/images/edit-rt-routs.png)
+![Screenshot showing the edit of public route tables](image/images/edit-rt-routs.png)
 
 - Add a route:
 - Destination: 0.0.0.0/0 (matches all IPv4 traffic).
@@ -223,10 +223,10 @@ Create a Public Route Table:
 - Click Edit Subnet Associations.
 - Select the public subnet (PublicSubnet) and save.
 
-![The image shows the edit of public route tables subnets association](image/images/public-rt-subnets-association.png)
+![Screenshot showing the edit of public route tables subnets association](image/images/public-rt-subnets-association.png)
 
 
-![The image shows the edit of public route tables subnets association](image/images/public-rt-subnets-association2.png)
+![Screenshot showing the edit of public route tables subnets association](image/images/public-rt-subnets-association2.png)
 
 ### 2. Configure the Route Table for the Private Subnet
   Create a Private Route Table:
@@ -234,7 +234,7 @@ Create a Public Route Table:
 - Click Create Route Table.
 - Name: PrivateRouteTable.
 
-![The image shows the creation of private route table](image/images/create-private-rt.png)
+![Screenshot showing the creation of private route table](image/images/create-private-rt.png)
 
 - VPC: Select your VPC (MyVPC).
 - Click Create.
@@ -243,7 +243,7 @@ Create a Public Route Table:
 - Click Routes and then Edit Routes.
 - Add a route:
 
-![The image shows the edit of route table to nat gateway](image/images/edit-private-rt-nat-gateway.png)
+![Screenshot showing the edit of route table to nat gateway](image/images/edit-private-rt-nat-gateway.png)
 
 - Destination: 0.0.0.0/0 (matches all IPv4 traffic).
 - Target: Select the NAT Gateway (MyNATGateway) created earlier.
@@ -253,21 +253,21 @@ Create a Public Route Table:
 
 - Click Subnet Associations in the PrivateRouteTable settings.
 
-![The image shows the edit of route table to nat gateway](image/images/private-rt-created&association.png)
+![Screenshot showing the edit of route table to nat gateway](image/images/private-rt-created&association.png)
 
 - Click Edit Subnet Associations.
 - Select the private subnet (PrivateSubnet) and save.
 
-![The image shows the edit of route table to nat gateway](image/images/private-rt-subnet-association.png)
+![Screenshot showing the edit of route table to nat gateway](image/images/private-rt-subnet-association.png)
 
 
-![The image shows the edit of route table to nat gateway](image/images/public&private-rt-created.png)
+![Screenshot showing the edit of route table to nat gateway](image/images/public&private-rt-created.png)
 
 # 2. Public and Private Subnet with NAT Gateway
 
 **NAT GATEWAY ARCHITECTURE**
 
-![The image shows the nat gateway architecure](image/images/nat-gateway-architecture.png)
+![The nat gateway architecure](image/images/nat-gateway-architecture.png)
 
 
 # Objective:
@@ -283,13 +283,13 @@ Implement a secure network architecture with public and private subnets. Use a N
 
  - Configure a NAT Gateway for private subnet internet access.
 
- ![The image shows the nat gateway created](image/images/nat-gateway-created.png)
+ ![Screenshot showing the nat gateway created](image/images/nat-gateway-created.png)
 
  3. AWS MySQL RDS Setup
 
  SECURITY GROUP ARCHITECTURE
 
- ![The image shows the security group architecture](image/images/security-group-architecure.png)
+ ![The security group architecture](image/images/security-group-architecure.png)
 
 ### Objective:
 Deploy a managed MySQL database using Amazon RDS for wordpress data storage
@@ -298,20 +298,20 @@ Deploy a managed MySQL database using Amazon RDS for wordpress data storage
 
 - Create an Amazon RDS instance with Mysql engine.
 
- ![The image shows the rdb wordpress created](image/images/rdb-wordpress-created1.png) 
+ ![Screenshot showing the rdb wordpress created](image/images/rdb-wordpress-created1.png) 
 
- ![The image shows the RDB instance with MySQL engine](image/images/rdb-wordpress-created2.png)
+ ![Screenshot showing the RDB instance with MySQL engine](image/images/rdb-wordpress-created2.png)
 
 - Configure security groups for RDS instance.
 
 
- ![The image shows the RDS instance security group](image/images/rds-security-group.png)
+ ![Screenshot showing the RDS instance security group](image/images/rds-security-group.png)
 
 
- ![The image shows the RDS instance security group](image/images/rds-security-group-created.png)
+ ![Screenshot showing the RDS instance security group](image/images/rds-security-group-created.png)
 
 
- ![The image shows the RDS instance security group](image/images/rds-security-group-created2.png)
+ ![Screenshot showing the RDS instance security group](image/images/rds-security-group-created2.png)
 
 - Connect Wordpress to the RDS database.
 
@@ -340,14 +340,14 @@ Provide the following details:
 Name (optional): Assign a name to the file system for easy identification.
 VPC: Select the Virtual Private Cloud (VPC) where you want to create the file system.
 
-![The image shows the availability zone of the EFS](image/images/my-efs-file-system1.png)
+![Screenshot showing the availability zone of the EFS](image/images/my-efs-file-system1.png)
 
 - Step 3: Configure Network Settings
 Availability and Durability:
 
 Regional: Ensures that the file system is available in all Availability Zones (AZs) within the region.
 
-![The image shows the availability zone of the EFS](image/images/my-efs-file-system2.png)
+![Screenshot showing the availability zone of the EFS](image/images/my-efs-file-system2.png)
 
 
 ### Mount Targets:
@@ -366,7 +366,7 @@ Configure policies to transition infrequently accessed files to the Infrequent A
 Review your settings and click Create.
 The new file system will be created and listed in the EFS dashboard.
 
-![The image shows the creation of the EFS](image/images/amazon-efs.png)
+![Screenshot showing the creation of the EFS](image/images/amazon-efs.png)
 
 - Step 6: Mount the EFS File System to EC2 Instances
 Install NFS Utilities on your EC2 instances:
@@ -406,7 +406,7 @@ Steps:
 
 - Create an Application Load Balancer.
 
-![The image shows the creation of application loadbalancer](image/images/loadbalancer-created.png)
+![Screenshot showing the creation of application loadbalancer](image/images/loadbalancer-created.png)
 
 
 - Configure listener rules for routing traffic to instances.
@@ -414,10 +414,10 @@ Steps:
 
 - Integrate Load Balancer with Auto Scaling group.
 
-![The image shows the auto scaling group](image/images/auto-scaling-group.png)
+![Screenshot showing auto Scaling group configuration](image/images/auto-scaling-group.png)
 
 
-![The image shows the auto scaling group](image/images/auto-scaling-group2.png)
+![Screenshot showing auto Scaling group configuration](image/images/auto-scaling-group2.png)
 
 
 6. Auto Scaling Group
@@ -431,10 +431,10 @@ Steps:
 - Create an Auto Scaling group.
 
 
-![The image shows the auto scaling group](image/images/aws-auto-scaling.png)
+![Screenshot showing auto Scaling group configuration](image/images/aws-auto-scaling.png)
 
 
-![The image shows the auto scaling group](image/images/aws-auto-scaling1.png)
+![Screenshot showing auto Scaling group configuration](image/images/aws-auto-scaling1.png)
 
 
 - Define Scaling policies based on matrics like CPU utilization.
@@ -443,7 +443,7 @@ Steps:
 - Configure launch configurations for instances.
 
 
-![The image shows the auto scaling group](image/images/auto-scaling-working.png)
+![Screenshot showing auto Scaling group configuration](image/images/auto-scaling-working.png)
 
 
 # 6. Amazon RDS Setup
@@ -463,9 +463,9 @@ Launch the MySQL RDS Instance with appropriate configuration, such as storage an
 Steps:
 Rename the default wp-config-sample.php to wp-config.php.
 
-![The image shows the auto scaling group](image/images/php-config2.png)
+![Screenshot showing auto Scaling group configuration](image/images/php-config2.png)
 
-Edit the wp-config.php file with the database details from the RDS instance (DB name, username, password, and host).
+Configure `wp-config.php` with the database name, user, endpoint, and password. Store credentials in a managed secret store or protected environment configuration; do not commit them to Git.
 
 Save the file and restart the web service.
 
@@ -474,13 +474,13 @@ Save the file and restart the web service.
 After the whole configuration, I have to copy the DNS of my created loadbalancer to the web-browser to access the user page of the wordpress.
 
 
-![The image shows the user page of the wordpress](image/images/wordpress11.png)
+![Screenshot showing the user page of the wordpress](image/images/wordpress11.png)
 
 
-![The image shows the user page of the wordpress](image/images/wordpress-final.png)
+![Screenshot showing the user page of the wordpress](image/images/wordpress-final.png)
 
 
-![The image shows the user page of the wordpress](image/images/wordpress-final2.png)
+![Screenshot showing the user page of the wordpress](image/images/wordpress-final2.png)
 
 
-![The image shows the user page of the wordpress](image/images/wordpress-final3.png)
+![Screenshot showing the user page of the wordpress](image/images/wordpress-final3.png)

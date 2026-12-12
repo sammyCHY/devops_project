@@ -2,7 +2,7 @@
 
 ### Kubernetes Nodes
 
-Now that I have my minikube cluster setup, let's dive into nodes in kubernetes.
+This guide uses Minikube commands to list and inspect Kubernetes nodes. Minikube is a local learning cluster; its single-node setup does not represent a production cluster's control-plane and worker-node design.
 
 ## What Is a Node
 
@@ -35,7 +35,7 @@ Delete the Minikube Kubernetes cluster and its associated resources.
 ```
 kubectl get nodes
 ```
-![the image shows list of all the nodes in the kub cluster](image/images/kubectl-get-nodes.png)
+![Screenshot showing list of all the nodes in the kub cluster](image/images/kubectl-get-nodes.png)
 
 List all the nodes in the Kubernetes cluster along with their current status.
 
@@ -46,12 +46,12 @@ kubectl describe node <node-name>
 ```
 Provides detailed information about a specific node, including its capacity, allocated resources, and status.
 
-![the image shows kubectl node minikube](image/images/kubectl-describe-node-minikube.png)
+![Screenshot showing kubectl node Minikube](image/images/kubectl-describe-node-minikube.png)
 
-![the image shows kubectl node minikube](image/images/kubectl-describe-node-minikube1.png)
+![Screenshot showing kubectl node Minikube](image/images/kubectl-describe-node-minikube1.png)
 
 
-![the image shows kubectl node minikube](image/images/kubectl-describe-node-minikube2.png)
+![Screenshot showing kubectl node Minikube](image/images/kubectl-describe-node-minikube2.png)
 
 Node Scaling and Maintenance:
 

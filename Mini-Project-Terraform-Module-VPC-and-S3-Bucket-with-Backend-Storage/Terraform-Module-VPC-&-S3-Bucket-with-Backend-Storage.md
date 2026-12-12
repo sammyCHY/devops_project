@@ -40,7 +40,7 @@
  mkdir terraform-modules-vpc-s3
  ```
  
- ![The Image shows the directory for Terraform project](image/images/mkdir-terraform-modules-vpc-s3.png)
+ ![Screenshot showing the directory for Terraform project](image/images/mkdir-terraform-modules-vpc-s3.png)
  
  2. Inside the project directory, create a directory for the VPC module (e.g., `modules/vpc`).
     a. In this case, you have to change directory into the project directory.
@@ -49,13 +49,13 @@
  cd terraform-modules-modules-vpc-s3
  ```
  
- ![The Image shows the change of directory to Terraform project](image/images/cd-terraform-modules-vpc-s3.png)
+ ![Screenshot showing the change of directory to Terraform project](image/images/cd-terraform-modules-vpc-s3.png)
  
  ```
  mkdir -p modules/vpc
  ```
  
- ![The Image shows the change of directory to Terraform project](image/images/mkdir-p-modules-vpc-s3.png)
+ ![Screenshot showing the change of directory to Terraform project](image/images/mkdir-p-modules-vpc-s3.png)
  
  3. Write a Terraform modules (`modules/vpc/main.tf`) for creating a VPC with customizable configurations such as CIDR block, subnets, etc.
  
@@ -258,7 +258,7 @@
  
  1. Inside the project directory, create a directory for the S3 bucket module (e.g., `modules/s3`).
  
- ![The Image shows the creation of directory to Terraform project](image/images/mkdir-p-modules-vpc-s3.png)
+ ![Screenshot showing the creation of directory to Terraform project](image/images/mkdir-p-modules-vpc-s3.png)
  
  
  2. Write a Terraform module (`modules/s3/main.tf`) for creating an S3 bucket with customizable configurations such as bucket name, ACL, etc.
@@ -320,7 +320,7 @@
  
  3. Modify the main Terraform configuration file (`main.tf`) to use the S3 module and create an S3 bucket.
  
- In this paragraph I have to use module in my main configuration. In the root main.tf, you have to use the script below.
+ In the root `main.tf`, call the local VPC and S3 modules and pass the required input variables. The following example shows how the root configuration connects to the module outputs.
  
  
  ```
@@ -423,7 +423,7 @@
  }
  ```
  
- I have to create s3 Bucket Manually, create an S3 Buckets in Amazon Management Console.
+ Create the backend bucket once, either manually in the AWS console or with a separate bootstrap configuration. Do not configure a backend to create the same bucket that Terraform needs before initialization.
  
  Steps
  
@@ -433,30 +433,30 @@
     - Enter the Lockid
  
 
-    ![The Image below the represents s3 bucket (dynamoDB creation and the process)](image/images/terraform-bucket1.png)
+    ![Screenshot showing S3 backend bucket and DynamoDB state-locking setup](image/images/terraform-bucket1.png)
  
  
-    ![The Image below the represents s3 bucket (dynamoDB creation and the process)](image/images/terraform-bucket2.png) 
+    ![Screenshot showing S3 backend bucket and DynamoDB state-locking setup](image/images/terraform-bucket2.png) 
  
  
-After the process above, the amazon s3 bucket has to be created manually.
+Create the backend bucket before initializing this Terraform configuration, then verify its name, Region, versioning, encryption, and access controls.
 The Image below shows the creation of the s3 bucket via amazon console.
 
-![The Image below shows the creation of s3 bucket manually)](image/images/amazon-s3-bucket-creation1.png)
+![Screenshot showing the creation of S3 bucket manually)](image/images/amazon-s3-bucket-creation1.png)
 
-![The Image below shows the creation of s3 bucket manually)](image/images/amazon-s3-bucket-creation2.png)
+![Screenshot showing the creation of S3 bucket manually)](image/images/amazon-s3-bucket-creation2.png)
 
 
 Remember before creating a policy that will be attached to the IAM User policy, the json file has to be edited.
 
-![The Image below the represents the json file policy edition)](image/images/terraform-plan-dynamoDB-lock.png)
+![Screenshot showing the represents the JSON file policy edition)](image/images/terraform-plan-dynamoDB-lock.png)
 
  The Image below shows the creation of the policies.
 
- ![The Image below the represents policy creation)](image/images/policy-terraform-dynamodb-lock-created1.png)
+ ![Screenshot showing IAM policy creation](image/images/policy-terraform-dynamodb-lock-created1.png)
 
 
-  ![The Image below the represents policy creation)](image/images/policy-terraform-dynamodb-lock-created2.png)
+  ![Screenshot showing IAM policy creation](image/images/policy-terraform-dynamodb-lock-created2.png)
   
 
  6. Create the backend configuration file (`nano backend.tf`) to specify the backend storage.
@@ -465,7 +465,7 @@ Remember before creating a policy that will be attached to the IAM User policy, 
  When "backend.ft" file is created.
 
 
-![The Image below the terraform backend file created)](image/images/touch-backend.png)
+![Screenshot showing the Terraform backend file created)](image/images/touch-backend.png)
 
  
  ```
@@ -490,48 +490,48 @@ Remember before creating a policy that will be attached to the IAM User policy, 
  7. Initialize the Terraform project using `terraform init`.
 
 
- ![The Image shows the terraform init on the cli](image/images/terraform-init.png)
+ ![Screenshot showing the Terraform init on the CLI](image/images/terraform-init.png)
 
 
- ![The Image shows the terraform init on the cli](image/images/terraform-init-final.png)
+ ![Screenshot showing the Terraform init on the CLI](image/images/terraform-init-final.png)
 
 
 Then terraform validate.
 
-![The Image shows the terraform validate](image/images/terraform-validate.png)
+![Screenshot showing Terraform validation output](image/images/terraform-validate.png)
 
-![The Image shows the terraform validate](image/images/terraform-validate-final.png)
+![Screenshot showing Terraform validation output](image/images/terraform-validate-final.png)
 
 
  After the terraform init then the next stage is "terraform plan" to actually ascertain the alignment of the project.
 
 
-![The Image shows the terraform plan process](image/images/terraform-plan1.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan1.png)
 
-![The Image shows the terraform plan process](image/images/terraform-plan2.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan2.png)
 
-![The Image shows the terraform plan process](image/images/terraform-plan3.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan3.png)
 
-![The Image shows the terraform plan process](image/images/terraform-plan4.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan4.png)
 
-![The Image shows the terraform plan process](image/images/terraform-plan5.png)
+![Screenshot showing Terraform plan output](image/images/terraform-plan5.png)
 
  
  8. Apply the Terraform configuration using `terraform apply` and confirm the creation of the VPC and S3 bucket.
  
  After which the project has been finalized, the next is to run terraform apply.
 
-![The Image shows the terraform apply process](image/images/terraform-apply1.png)
+![Screenshot showing Terraform apply output](image/images/terraform-apply1.png)
 
-![The Image shows the terraform apply process](image/images/terraform-apply2.png)
+![Screenshot showing Terraform apply output](image/images/terraform-apply2.png)
 
-![The Image shows the terraform apply process](image/images/terraform-apply3.png)
+![Screenshot showing Terraform apply output](image/images/terraform-apply3.png)
 
-![The Image shows the terraform apply process](image/images/terraform-apply4.png)
+![Screenshot showing Terraform apply output](image/images/terraform-apply4.png)
 
-![The Image shows the terraform apply process](image/images/terraform-apply5.png)
+![Screenshot showing Terraform apply output](image/images/terraform-apply5.png)
 
-![The Image shows the terraform apply process](image/images/terraform-apply-final.png)
+![Screenshot showing Terraform apply output](image/images/terraform-apply-final.png)
 
 
  9. Document your observations and any challenges faced during the project.
@@ -540,7 +540,7 @@ Then terraform validate.
   
  - Ensure you have the AWS CLI installed and configured with appropriate credentials.
  - Modify variables and configurations in the modules based on your specific requirements.
- - Replace placeholder values in the main and backend configuration files with actual values.
+ - Set the S3 backend bucket name, state key, and AWS Region to values you control. Update module inputs such as CIDR blocks and resource names for your lab. Keep credentials and Terraform state out of Git, then review `terraform plan` before applying.
  - This is a learning exercise; use it to gain hands-on experience with Terraform modules and backend storage.
  
  

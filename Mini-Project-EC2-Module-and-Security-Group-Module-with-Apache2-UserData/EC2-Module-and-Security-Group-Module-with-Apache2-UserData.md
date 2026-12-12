@@ -77,13 +77,13 @@ Task 5: Deployment
 
    1. Create a new directory for your terraform project using a terminal (`mkdir terraform-ec2-apache`).
 
-    ![The Image shows the creation of terraform project directory ](image/images/terraform-ec2-apache.png)
+    ![Screenshot showing the creation of Terraform project directory](image/images/terraform-ec2-apache.png)
 
    2. Change into the Project directory (`cd terraform-ec2-apache`).
 
    3. Create directories for the EC2 and Security Group modules (`mkdir -p modules/ec2` and `mkdir -p modules/security_group`).
 
-   ![The Image shows the module directories for the ec2 and security_group](image/images/mkdir-p-modules-ec2-security_group.png)
+   ![Screenshot showing the module directories for the EC2 and security_group](image/images/mkdir-p-modules-ec2-security_group.png)
 
    4. Write the EC2 module configuration (nano modules/ec2/main.tf) to create an EC2 instance.
 
@@ -182,6 +182,8 @@ output "public_ip" {
 
 ### Create the Security Group Module Directory
 
+Restrict SSH ingress to a trusted administrator address. Supply `admin_cidr` as a `/32` or other appropriately narrow CIDR. HTTP/HTTPS are open to IPv4 clients in this sample; restrict them to a client CIDR if the site should not be public.
+
 `mkdir -p modules/security_group`
 
 
@@ -196,7 +198,7 @@ resource "aws_security_group" "this" {
   vpc_id      = var.vpc_id
 
   ingress {
-    description = "Allow HTTP"
+    description = "Allow HTTP for the sample web site"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
@@ -212,11 +214,11 @@ resource "aws_security_group" "this" {
   }
 
   ingress {
-    description = "Allow SSH"
+    description = "Allow SSH only from the configured administrator CIDR"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.admin_cidr]
   }
 
   egress {
@@ -248,6 +250,11 @@ variable "description" {
 
 variable "vpc_id" {
   description = "VPC ID"
+  type        = string
+}
+
+variable "admin_cidr" {
+  description = "Trusted administrator source CIDR for SSH access"
   type        = string
 }
 
@@ -323,7 +330,7 @@ EOF
 
 7. Make the UserData script executable (`chmod +x apache_userdata.sh`).
 
-![The image shows the executable script of userdata "apache_userdata.sh"](image/images/apache_userdata.png)
+![Screenshot showing the executable script of userdata "apache_userdata.sh"](image/images/apache_userdata.png)
 
 8. Create the main Terraform configuration file (`nano main.tf`) and use the EC2 and Security Group modules.
 
@@ -336,10 +343,16 @@ module "ec2_instance" {"\n  source          = \"./modules/ec2\"\n  security_grou
 Below is the properly formate version of the script.
 
 ```
-module "security_group" {
-  source = "./modules/security_group"
+variable "admin_cidr" {
+  description = "Trusted source CIDR allowed to use SSH"
+  type        = string
+}
 
-  # Add variables for customizing the Security Group if needed
+module "security_group" {
+  source     = "./modules/security_group"
+  admin_cidr = var.admin_cidr
+
+  # Keep HTTP/HTTPS public only when the sample site is intended for public access.
 }
 
 module "ec2_instance" {
@@ -361,46 +374,46 @@ terraform plan
 terraform apply
 ```
 
-![The Image shows the terraform init](image/images/terraform-init.png)
+![Screenshot showing Terraform initialization output](image/images/terraform-init.png)
 
 
 The Next is **Terraform Validate**
 
-![This Image shows the terraform validate deployment](image/images/terraform-validate.png)
+![Screenshot showing the Terraform validate deployment](image/images/terraform-validate.png)
 
 
 The Next is **Terraform Plan**
 
-![This Image shows the terraform plan deployment](image/images/terraform-plan1.png)
+![Screenshot showing the Terraform plan deployment](image/images/terraform-plan1.png)
 
-![This Image shows the terraform plan deployment](image/images/terraform-plan2.png)
+![Screenshot showing the Terraform plan deployment](image/images/terraform-plan2.png)
 
-![This Image shows the terraform plan deployment](image/images/terraform-plan3.png)
+![Screenshot showing the Terraform plan deployment](image/images/terraform-plan3.png)
 
-![This Image shows the terraform plan deployment](image/images/terraform-plan4.png)
+![Screenshot showing the Terraform plan deployment](image/images/terraform-plan4.png)
 
 
 The Next Is **Terraform Apply**
 
-![The Image show the Terraform Apply deployment](image/images/terraform-apply1.png)
+![Screenshot showing the Terraform Apply deployment](image/images/terraform-apply1.png)
 
-![The Image show the Terraform Apply deployment](image/images/terraform-apply2.png)
+![Screenshot showing the Terraform Apply deployment](image/images/terraform-apply2.png)
 
 
-![The Image show the Terraform Apply deployment](image/images/terraform-apply3.png)
+![Screenshot showing the Terraform Apply deployment](image/images/terraform-apply3.png)
 
-![The Image show the Terraform Apply deployment](image/images/terraform-apply4.png)
+![Screenshot showing the Terraform Apply deployment](image/images/terraform-apply4.png)
 
-![The Image show the Terraform Apply deployment](image/images/terraform-apply5.png)
+![Screenshot showing the Terraform Apply deployment](image/images/terraform-apply5.png)
 
 
 The Image below show the deployment of the **EC2 and Security_group Infrastructure** Via Terraform apply.
 
-![The Image shows the running server Infrastructure](image/images/ec2-infrastructure-running.png)
+![Screenshot showing the running server Infrastructure](image/images/ec2-infrastructure-running.png)
 
 10. Access the EC2 instance using its Public IP and verify that Apache2 is installed and running.
 
-![The Image below shows the EC2 instance Public IP and shows the Apache2 installed and running](image/images/ec2-public-ip-apache2-installed.png)
+![Screenshot showing the EC2 instance Public IP and shows the Apache2 installed and running](image/images/ec2-public-ip-apache2-installed.png)
 
 11. Document your observations and any challenges faced during the project.
 

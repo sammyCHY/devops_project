@@ -1,6 +1,6 @@
 # Understanding Environment Variables $ Infrastructure Environments: Key Differences
 
-As we delve deeper into the world of technology and its building blocks, two essential concepts often come to the forefront: "Infrastructure Environments" and "Environment Variables." Despite both terms featuring "Environment," they play distinct roles in the realm of scripting and software development. This common terminology can lead to confusion, making it crucial to distinguish and understand each concept from the outset.
+This guide distinguishes infrastructure environments—such as development, test, and production—from environment variables, which provide runtime configuration such as endpoints and feature flags. It uses a sample application scenario to show why configuration and credentials should be isolated between environments.
 
 ### Infrastructure Environments
 
@@ -16,7 +16,7 @@ Lets say I'm working with a development team to build a FinTech product. They ha
 
 Each setup is considered as an ***Infrastructure Environment.***
 
-On the other hand, environment variables are key-value pairs used in scripts or computer code to manage configuration values and control software behavoir dynamically.
+Environment variables are key-value settings read by processes at runtime. They can separate environment-specific configuration from application code; secrets should be stored in a dedicated secret manager rather than committed to source control.
 
 ### Environment Variables
 
@@ -106,10 +106,10 @@ fi
 
 
 
-![The image shows the representation of local environment](image/images/script.png)
+![Local development environment diagram](image/images/script.png)
 
 
-![The image shows the representation of local environment](image/images/no-environment-specified.png)
+![Local development environment diagram](image/images/no-environment-specified.png)
 
 - Give it the relevant permission to execute on my local terminal
 
@@ -131,7 +131,7 @@ Then run the script again. You should get an output that says;
 ```
 Running script for Production Environment...
 ```
-![The image shows the representation of local environment](image/images/no-environment-specified.png)
+![Local development environment diagram](image/images/no-environment-specified.png)
  
 Now, I can see how environment variables can be usd to dynamically apply logic in the script based on the requirement I'm trying to satisfy.
 
@@ -206,7 +206,7 @@ In the case of
 ```
 We have two positional parameters.
 
-![The image shows the two positional parameters](image/images/parameters.png)
+![Screenshot showing the two positional parameters](image/images/parameters.png)
 
 
 Notice that the script itself is in position "0"
@@ -265,17 +265,17 @@ else
   exit 2
 fi
 ```
-![The image shows the checking number of argument](image/images/environment-script.png)
+![Screenshot showing the checking number of argument](image/images/environment-script.png)
 
 
-![The image shows the checking number of argument](image/images/environment-cli.png)
+![Screenshot showing the checking number of argument](image/images/environment-cli.png)
 
 
-![The image shows the checking number of argument](image/images/variable-testing.png)
+![Screenshot showing the checking number of argument](image/images/variable-testing.png)
 
-![The image shows the checking number of argument](image/images/variable-testing2.png)
+![Screenshot showing the checking number of argument](image/images/variable-testing2.png)
 
-![The image shows the checking number of argument](image/images/final-testing.png)
+![Screenshot showing the checking number of argument](image/images/final-testing.png)
 
 ### My task
 

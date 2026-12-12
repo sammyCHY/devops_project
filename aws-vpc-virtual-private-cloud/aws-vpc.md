@@ -1,7 +1,7 @@
 
 # AWS VPC- Virtual Private Cloud
 
-I will explore the core concept of Amazon Web Services (AWS), focusing specifically on Virtually Private Clouds (VPCs). my objective is to understand the fundamental components of VPC infrastructure, including subnets, gateways, and routing tables. Through practical demonstrations and interactive exercises, I will navigate the AWS management console to deploy and manage these critical components effectively.
+This guide explains AWS Virtual Private Clouds (VPCs), IPv4/CIDR addressing, subnets, route tables, internet and NAT gateways, and VPC peering. Console-based exercises show how these components fit together in a training environment.
 
 # Project Goals:
 
@@ -23,38 +23,36 @@ I will explore the core concept of Amazon Web Services (AWS), focusing specifica
 
 - Learned how to set up routing tables to enable internet connectivity and outbound internet access securely.
 
-- Gained understanding of vpc peering and its significance in connecting multiple VPCs within the same od different regions.
+- Explain VPC peering and its use in connecting non-overlapping VPC CIDR ranges.
 
 - Enhanced understanding of network security principles and best practices for cloud environments.
 
 # What is VPC, Subnets, Internet Gateway and NAT Gateway?
 
-Virtual Private Cloud (VPCS) Here's is an example:  Think of a site like GatoGrowFast.com office building. Inside, there are different departments like HR, Finance, and IT. Each departments has its own area with specific access rules. Similarly, in a VPC, GatoGrowFast.com can create different sections, called subnets, for different parts of the business.
+An AWS VPC is a logically isolated network in an AWS Region. Subnets divide its address range into smaller ranges within individual Availability Zones, and route tables determine where traffic is sent.
 
-- Now, let's say GatoGrowFast.com wants to connect its office to the internet. They'd use a router to control the flow of data in and out of the building. In a VPC, GatoGrowFast.com has something similar called an internet Gateway. It lets their VPC communicate with the internet securely.
+- An internet gateway can provide a route between a VPC and the internet for resources with public addressing and suitable security rules. It does not by itself make a subnet or instance secure.
 
-- NAT (Network Address Translation) Gateway as a secret agent between GatoGrowFast.com's computers and the internet. When a computer inside their virtual office wants to talk to the internet, the NAT Gateway steps in. It translates the computer's message and sends it out, but it hides who send it. It's like sending a letter without your return address. This way, the internet only sees the NAT Gateway's address, keeping GatoGrowFast.com's computers safe and anonymous online.
+- A NAT gateway lets resources in a private subnet initiate IPv4 connections to external services without accepting unsolicited inbound connections through that gateway. It performs address translation; it is not an anonymity service or a replacement for security groups, network ACLs, or patching.
 
-- **Note-** A router is a device that directs data packets between computer networks. Think of it as a traffic cop for the internet. When data is sent from one device to another across a network, it's broken down into smaller packets. These packets need to find their way to the correct destination, and that's where the router comes in.
-
-- A router knows how to send data packets from my device to the right destination on the internet. Routers use routing tables, which are like maps of the internet, to determine the best path for data packets to take. They analyze information in the packets, such as destination IP addresses, to make these decisions. Once the packets reach their destination, the router ensures they're delivered to the correct device.
+- A router forwards packets between networks according to its routing table. The table maps destination prefixes to next-hop targets or interfaces, allowing the router to select where each packet should be sent.
 
 # What is an IP address?
 
-- An IP address is like a phone number for my computer. It's a unique set of numbers that helps computers find and talk to each other on a network, like the internet.
+- An IP address identifies a network interface within an IP network and is used as the source or destination address in network communication. IPv4 addresses use 32 bits; IPv6 addresses use 128 bits.
 
 - There are two main types of IP addresses: Public IP addresses and private IP addresses. However, each type has different versions, with IPv4 and IPv6 being the most common.
 
-***Public IP Address:*** This is like a home address. It's unique and helps other computers on the internet find mine. Just like how people send letters to someone's house using the house address, data packets are sent to my computer using its public IP address.
+**Public IP address:** A globally routable address that can be reached over the internet when routes, firewall rules, and service configuration permit it. Public addressing alone does not grant access.
 
 
-- A public IP address is globally unique and is assigned by the Internet Service Provider (ISP) to a device connected to the internet.
+- A public IPv4 address is globally routable and is allocated by a provider or cloud platform. In AWS, an internet gateway route and suitable public addressing are also required for direct internet connectivity.
 
 - It allows devices to communicate with other devices across the internet.
 
 - Public IP addresses can be either dynamic or static. Dynamic IPs change periodically, often each time a device reconnects to the internet, while static IPs remain constant. Static IPs are typically used for servers, remote access, or services that require consistent connectivity.
 
-***Private IP Address:*** Think of this like an internal extension number in a big office building. It's used for communucation within a specific network, like my home Wi-Fi network or an office network. Devices within the same network can talk to each other using their private IP addresses, but these addresses aren't visible to the outside world.
+**Private IP address:** An address used within a private network. Private IPv4 ranges are not routed across the public internet and can be reused in separate networks, provided connected networks do not have overlapping address ranges.
 
 - Private IP addresses are typically assigned by a router or a DHCP (Dynamic Host Configuration Protocol) server within the network.
 
@@ -70,9 +68,9 @@ IPv4 Address:
 
 - They are 32-bit numeric addresses written in decimal format, separated by periods (e.g., 192.168.0.1).
 
-- IPv4 addresses are divided into five classes: A, B, C, D and E, with classes A, B, and C being used for addressing hosts on networks.
+- Modern IPv4 networks are planned with CIDR prefixes rather than the historical class A/B/C system. CIDR allows network sizes to be selected by prefix length.
 
-- Each octet in an IPv4 address can have a value between 0 and 255. This is because each octet is made up of eight bits, and the maximiun value that can be represented with eight bits is 255 (which is 11111111 in binary).
+- Each octet in an IPv4 address can have a value between 0 and 255. This is because each octet is made up of eight bits, and the maximum value that can be represented with eight bits is 255 (which is 11111111 in binary).
 
 # IPv6 Address:
 
@@ -84,13 +82,9 @@ IPv4 Address:
 
 # What is CIDR?
 
-- CIDR, or Classless Inter-Domain Routing, makes it easier to talk about groups of IP addresses on the internet. Instead of naming each address one by one, CIDR uses a simple shortcut. It's like saying "All the houses on Main Street" instead of listing each house separately.
+- CIDR notation represents a network as an address followed by a prefix length. For example, `192.168.1.0/24` contains 256 IPv4 addresses, from `192.168.1.0` through `192.168.1.255`. In AWS, five IPv4 addresses in each subnet are reserved by the platform. It's like having a shorthand for talking about big groups of addresses.
 
-- For example, let's say I have the IP address 192.168.1.0. With CIDR notation, I might write it like this: 192.168.1.0/24. The "/24" part tells us that we're talking about all the houses on that street from 192.168.1.0 to 192.168.1.255.
-
-so, CIDR helps us manage and organize IP addresses on the internet in a way that's easy to understand and work with. It's like having a shorthand for talking about big groups of addresses.
-
-- Determining the number of available IP addresses in a CIDR block to determine the number of available IP addresses in a CIDR block, I will calculate it using the formula:
+- For a conventional IPv4 subnet, the number of addresses is `2^(32 - prefix length)`. Usable host counts depend on the platform and subnet size; AWS reserves five IPv4 addresses in every subnet.
 
 `2^(32 - CIDR notation) - 2`
 
@@ -110,11 +104,9 @@ Let's say we have a CIDR block of "192.168.1.0/24" Using the formula, I calculat
 
 # What is gateway?
 
-Gateways are like doorways between different networks. They help data travel between the local network and other networks, like the internet. Just like a gate that  will lets me go from my backyard to the neighborhood park, a gateway that will let my data go from my computer to the internet and back again. It's like the traffic cop of the internet, directing my data where it needs to go.
+A gateway connects networks or provides a specific network path. In AWS, an internet gateway connects a VPC to the internet, while a NAT gateway enables outbound IPv4 access from private subnets. Route tables direct traffic to the appropriate target.
 
-- For example - Imagine I live in a city with different neighborhoods, each with its own set of houses. I am in one neighborhood, let's call it Neighborhood A, and I want to visit a friend who lives in a different neighborhood, Neighborhood B. To get from my neighborhood to my friend's neighborhood, I need to go through a gateway-a special gate that connects the two neighborhoods. This gateway act as a bridge between the two areas, allowing people and things to pass back and forth.
-
-- So, when I leave my house in  Neighborhood A, I will walk to the gateway, pass through it, and then find my friend's house in neighborhood B. The gateway helps me navigate from one neighborhood to another, just like how a network gateway helps data travel between different networks.
+Route tables use destinations and targets to direct traffic. In AWS, an internet gateway supports internet routing for a VPC, a NAT gateway supports outbound IPv4 connectivity from a private subnet, and a VPC peering connection routes traffic between non-overlapping VPC CIDR ranges.
 
 
 # What is a Route table?
@@ -123,9 +115,7 @@ A route table is like a map that helps data find its way around a network. Just 
 
 - In simple terms, a route table lists different destinations and the paths ( or "routes") to reach them. When a devices receives data that it needs to send somewhere, it consults the route table to figure out where to send it.
 
-- For example, if my computer wants to send data to a website, it looks at it's route table to find out which gateway to use to reach the internet. The route table might say, "To reach the internet, send data to the router." Then, the router knows how to forward the data to the next stop on its journey, eventually reaching its destination.
-
-- Think of a route tables as the navigation system from data on a network, helping it find the fastest and most efficient paths to where it needs to go.
+- A route table maps destination CIDR blocks to targets such as a local route, internet gateway, NAT gateway, or peering connection. The most specific matching route is selected for each destination.
 
 ### Connection between Gateway and Route table.
 
@@ -135,13 +125,13 @@ Gateways:
 
 - They connect networks with different IP address ranges, such as my local network and the internet.
 
-- Gateways recieve incoming data packets and determine where the send them next based on routing information.
+- Gateways receive incoming data packets and determine where the send them next based on routing information.
 
 Route Tables:
 
 - Route tables are tables maintained by networking devices (like routers or switches) that contain information about how to route data packets to their destinations.
 
-- Each entry in a toute table specifies a destination network and the next hop (gateway) to each that network.
+- Each entry in a route table specifies a destination network and the next hop (gateway) to each that network.
 
 - Devices consult the route table to determine the best path for forwarding data packets based on their destination IP addresses.
 
@@ -154,7 +144,7 @@ Route Tables:
 
 - The device then forwards the data packet to the specified gateway, which continues the process until the packet reaches its final destination.
 
-In summary, gateways and route tables works together to facilitate the routing of network traffic between different networks. Gateways serve as the entry and exit points between networks, while route tables provide the necessary routing informating to determine how data packets should be forwarded to their destinations.
+In summary, gateways and route tables works together to facilitate the routing of network traffic between different networks. Gateways serve as the entry and exit points between networks, while route tables provide the necessary routing information to determine how data packets should be forwarded to their destinations.
 
 Now let's come to the practical part,
 
@@ -178,21 +168,21 @@ Now let's come to the practical part,
 
 a) Enter "VPC" Upon locating the relevant result, proceed to click on it, directing me to the Virtual Private Cloud (VPC) page.
 
-![The image shows the virtual private cloud](image/images/vpc-page.png)
+![Screenshot showing the virtual private cloud](image/images/vpc-page.png)
 
 2. Please navigate to the "Create VPC" option and click on it.
 
-![The image shows the create VPC](image/images/create-vpc.png)
+![Screenshot showing VPC creation form](image/images/create-vpc.png)
 
 3. Please select the "VPC only" option, specify the IPv4 CIDR block, and proceed by clicking on the "Create VPC" button.
 
-![The image shows the VPC only](image/images/vpc-only.png)
+![Screenshot showing VPC-only network configuration](image/images/vpc-only.png)
 
 **Note-** If you encounter an error message stating that the CIDR block size must be between "/16" and "/28" when creating a VPC, it indicates that your provided CIDR block falls outside of this recommended range. Adjusting the CIDR block to fall within the specified range should resolve the issue.
 
 This is the VPC I have created.
 
-![The image shows the VPC created](image/images/vpc-created3c.png)
+![Screenshot showing the VPC after creation](image/images/vpc-created3c.png)
 
 I am done with part 1 now, Let's move to part2 which is Configuring Subnets within the VPC,
 
@@ -204,11 +194,11 @@ a) Upon clicking, I will be directed to the "Subnets" page.
 
 b) From there,proceed to click on the "Create subnet" button.
 
-![The image shows the creation of subnets](image/images/subnets.png)
+![Screenshot showing the creation of subnets](image/images/subnets.png)
 
 2. Please, select the ID of the VPC that I have created in the previous step (part1)
 
-![The image shows the creation of vpc ip previous](image/images/vpc-ip-previous.png)
+![Screenshot showing the creation of vpc IP previous](image/images/vpc-ip-previous.png)
 
 3. Now enter the subnet name, and specify the IPV4 CIDR for the subnet.
 
@@ -218,7 +208,7 @@ b) And specify the IPV4 for the subnet.
 
 c) To create another subnet, click on the "Add subnet" button
 
-![The image shows the IPV4 CIDR subnet ](image/images/subnet-name.png)
+![Screenshot showing iPv4 CIDR block configuration for the subnet](image/images/subnet-name.png)
 
 d) Repeat the same steps for the secound subnet
 
@@ -228,14 +218,14 @@ f) Once completed, click on the "Create" button to create the subnet.
 
 To maintain consistency with our intention of creating both a public and a private subnet, ensure that the naming convention reflects this distincton appropriately.
 
-![The image shows the IPV4 CIDR subnet ](image/images/subnet-name2.png)
+![Screenshot showing iPv4 CIDR block configuration for the subnet](image/images/subnet-name2.png)
 
 
-![The image shows the AWS VPC Internet diagram](image/images/aws-vpc-internet.png)
+![AWS VPC internet connectivity diagram](image/images/aws-vpc-internet.png)
 
-Here, the subnets is being created.
+The following screenshot shows the public and private subnets created for this VPC.
 
-![The image shows the public private subnet created](image/images/public-private-subnet-created.png)
+![Screenshot showing the public private subnet created](image/images/public-private-subnet-created.png)
 
 - With the creation of subnets, the second part of the task is now completed. Let's proceed to the next part, which involves creating on Internet Gateway and attaching it to VPC.
 
@@ -247,38 +237,38 @@ a) Upon clicking, then, you will be directed to the Internet Gateway Page.
 
 b) From there, proceed to click on the "Create Internet Gateway" button.
 
-![The image shows the creation of internet gateway](image/images/internet-geteways.png)
+![Screenshot showing the creation of internet gateway](image/images/internet-geteways.png)
 
 2. Specify the name of the Internet Gateway
 
 a) proceed by clicking on the "Create Internet Gateway" button.
 
-![The image shows the "create internet gateway"](image/images/create-internet-gateway.png)
+![Screenshot showing internet Gateway creation form](image/images/create-internet-gateway.png)
 
 Now, the Internet gateway is been created successfully.
 
 
-![The image shows the "create internet gateway"](image/images/internet-gateway-created-successfully.png)
+![Screenshot showing internet Gateway creation form](image/images/internet-gateway-created-successfully.png)
 
 
 Now, you will notice that it is currently detached, indicating that it is not associated with any VPC. To enable internet connectivity, I have to attach the internet Gateway to the VPC I have previously created.
 
 
-![The image shows the create internet gateway currently detached](image/images/internet-gateway-detached.png)
+![Screenshot showing detached VPC Internet Gateway](image/images/internet-gateway-detached.png)
 
 
-![The image shows the create internet gateway currently detached](image/images/internet-gateway-detached-vpc.png)
+![Screenshot showing detached VPC Internet Gateway](image/images/internet-gateway-detached-vpc.png)
 
 - Now, attach it to the VPC
 
 
-![The image shows the create attach vpc](image/images/attach-internet-gateway-igw.png)
+![Screenshot showing the creation of attach vpc](image/images/attach-internet-gateway-igw.png)
 
 
-![The image shows the internet gateway attached](image/images/vpc-gateway-attached.png)
+![Screenshot showing the internet gateway attached](image/images/vpc-gateway-attached.png)
 
 
-![The image shows the internet gateway diagram structure](image/images/aws-vpc-internate-gateway.png)
+![The internet gateway diagram structure](image/images/aws-vpc-internate-gateway.png)
 
 
 - Now, let's come to the next part which is Enabling Internet Connectivity with the Internet Gateway by setting up Routing tables.
@@ -289,50 +279,50 @@ Now, you will notice that it is currently detached, indicating that it is not as
 
 a) Once there, click on the "Create route table" button
 
-![The image shows the "create route table"](image/images/create-route-table.png)
+![Screenshot showing route table creation form](image/images/create-route-table.png)
 
 2. Enter the name of the route table and select the VPC you previously created.
 
 a) Finally, click on the "Create route table" button to proceed.
 
-![The image shows the "create route table"](image/images/create-route-table2.png)
+![Screenshot showing route table creation form](image/images/create-route-table2.png)
 
 
 b) Next, click on Subnet associations, "followed by "Edit subnet associations" to associate the subnet with the route table, I will associate the public subnet with this route table. 
 
-![The image shows the "subnets association"](image/images/edit-subnet-association2.png)
+![Screenshot showing the "subnets association"](image/images/edit-subnet-association2.png)
 
 
 3. Choose the public subnet and click on save association.
 
-![The image shows the public subnet association](image/images/edit-subnet-association.png)
+![Screenshot showing the public subnet association](image/images/edit-subnet-association.png)
 
 
 4. Navigate to "Routes and then click on "Edit routes".
 
-![The image shows the edit-routes](image/images/edit-route-final1.png)
+![Screenshot showing the edit-routes](image/images/edit-route-final1.png)
 
 
 5. Click on add route.
 
-![The image shows the add routes](image/images/add-routes.png)
+![Screenshot showing VPC route table routes](image/images/add-routes.png)
 
 
-6. Select "Destination" as "0.0.0.0/0," indicating that every IPV4 address can access this subnet.
+6. Add a route with destination `0.0.0.0/0` and the internet gateway as its target. This route sends matching outbound traffic to the internet gateway; it does not by itself allow inbound access.
 
 7. In the "Target" field, choose "Internet Gateway", and then select the Internet Gateway I have created. Finally, save the changes
 
 
-![The image shows the edit routes](image/images/edit-route2.png)
+![Screenshot showing the edit routes](image/images/edit-route2.png)
 
 
 The route table has now been configured to route traffic to the Internet Gateway,allowing connectivity to the Internet. Sice only the subnet named "my-public-subnet-1" is associated with the route table, only resources within that subnet can access the internet.
 
-![The image shows the route table configured](image/images/routes-destination.png)
+![Screenshot showing the route table configured](image/images/routes-destination.png)
 
 
 
-![The image shows the aws vpc internet gateway diagram](image/images/routes-destination.png)
+![The AWS vpc internet gateway diagram](image/images/routes-destination.png)
 
 
 - Now, let's come to the next part which is Enabling Outbound Internet Access through NAT Gateway,(bt attaching NAT Gateway to the subnet and attaching the route table).
@@ -342,30 +332,30 @@ The route table has now been configured to route traffic to the Internet Gateway
 1. Navigate to the "NAT Gateways" section, then click on "Create NAT Gateway"
 
 
-![The image shows the "create NAT Gateway"](image/images/NAT-gateway.png)
+![Screenshot showing nAT Gateway creation form](image/images/NAT-gateway.png)
 
 2. mention the name of the NAT Gateway.
 
-![The image shows the "create NAT Gateway"](image/images/NAT-gateway.png)
+![Screenshot showing nAT Gateway creation form](image/images/NAT-gateway.png)
 
 3. Now, choose the private subnet
 
-![The image shows the NAT Gateway private subnet](image/images/NAT-gateway-private-subnet.jpg)
+![Screenshot showing the NAT Gateway private subnet](image/images/NAT-gateway-private-subnet.jpg)
 
 4. Now select the connectivity type as private.
 
-![The image shows the  NAT Gateway private subnet connectivity"](image/images/nat-gateway-settings.png)
+![Screenshot showing the NAT Gateway private subnet connectivity"](image/images/nat-gateway-settings.png)
 
 
 5. Then click on Create NAT Gateway.
 
 
-![The image shows the "create  NAT Gateway"](image/images/nat-gateway-settings1.png)
+![Screenshot showing nAT Gateway creation form](image/images/nat-gateway-settings1.png)
 
 
-Your NAT Gateway is being created successfully.
+The screenshot below shows the NAT gateway after creation.
 
-![The image shows the creation of  NAT Gateway successfully"](image/images/nat-gateway-successfully-created.png)
+![Screenshot showing the creation of NAT Gateway successfully"](image/images/nat-gateway-successfully-created.png)
 
 6. select the NAT Gateway.
 
@@ -373,24 +363,24 @@ Your NAT Gateway is being created successfully.
 
 8. From there, locate the subnet ID and click on it.
 
-![The image shows the NAT Gateway subnet ID](image/images/nat-gateway-subnet-id.png)
+![Screenshot showing the NAT Gateway subnet ID](image/images/nat-gateway-subnet-id.png)
 
 9. In the subnet page, navigate to the "Route Table" section.
 
 10. Then, click on the "route table ID" -In our case - 1"rtb-************
 
-![The image shows the route table ID](image/images/route-table-id-private-subnet.png)
+![Screenshot showing the route table ID](image/images/route-table-id-private-subnet.png)
 
 11. Proceed to the "Routes" section, then click on "Edit routes"
 
 
-![The image shows the Routes "edit routes"](image/images/route-tables-edit-route.png)
+![Screenshot showing the Routes "edit routes"](image/images/route-tables-edit-route.png)
 
 
 12. Then click on "Add routes"
 
 
-![The image shows the add routes](image/images/add-routes.png)
+![Screenshot showing VPC route table routes](image/images/add-routes.png)
 
 a) Select Destination as 0.0.0.0/0
 
@@ -400,37 +390,34 @@ c) Then select the NAT Gateway already created.
 
 d) Finally, save the changes.
 
-![The image shows the choose the NAT gateway save changes](image/images/choose-nat-gateway-save-changes.png)
+![Screenshot showing the choose the NAT gateway save changes](image/images/choose-nat-gateway-save-changes.png)
 
 Now, 13. On the subnet association section, click on edit subnet association.
 
 
-![The image shows the edit subnet association](image/images/edit-subnet-association2.png)
+![Screenshot showing the edit subnet association](image/images/edit-subnet-association2.png)
 
 a) Choose the private subnet and click on "Save associations".
 
 
-![The image shows the private subnet and save changes](image/images/edit-subnet-save-association.png)
+![Screenshot showing the private subnet and save changes](image/images/edit-subnet-save-association.png)
 
 Now, the subnet has been successfully attached with the route table.
 
-![The image shows the subnet successfull attached with the route table](image/images/subnet-successfull-attached-to-route-table.png)
+![Screenshot showing the subnet successfull attached with the route table](image/images/subnet-successfull-attached-to-route-table.png)
 
 
-![The image shows the aws vpc nat gateway internet ](image/images/aws-nat-gateway-internet-diagram.png)
+![The AWS vpc nat gateway internet](image/images/aws-nat-gateway-internet-diagram.png)
 
 
-**Different between Internet Gateway and NAT Gateway Internet Gateway:**
+### Internet gateway and NAT gateway
 
-Think of it like a door to the internet for the subnet. When I attached the Internet Gateway to a subnet, it allows the resources in that subnet (like EC2 instances) to reach out to the internet and also allows internet traffic to reach those resources.It's like having a door both to enter and exit the subnet.
+An internet gateway is attached to a VPC. A subnet uses it for internet routing when its route table sends internet-bound traffic to the gateway and the workload has a public IPv4 address and suitable security rules. The gateway alone does not make an instance publicly reachable.
 
-
-**NAT Gateway:**
-
-Imagine it as a one-way street sign for the subnet's traffic. When attached a NAT Gateway to a subnet, it lets the resources in that subnet (like EC2 instances) access the internet, but it doesn't allow incoming traffic from the internet to reach those resources. It's like the resources can go out to the internet, but the internet traffic can't directly come in.
+A NAT gateway is placed in a public subnet. A private subnet can route outbound IPv4 traffic through it to reach external services. The NAT gateway does not accept unsolicited inbound connections, but security groups and network ACLs still govern traffic.
 
 
-![The image shows the aws vpc internet diagram](image/images/aws-vpc-internet-diagram.png)
+![AWS VPC internet connectivity diagram](image/images/aws-vpc-internet-diagram.png)
 
 
 Now, let's proceed further and come to our next part that involves Establishing VPC Peering Connections. For this let's first understand some terms-
@@ -470,9 +457,9 @@ Additionally, there are some key points that I should be aware of.
 Alternatively, I may choose a different region if needed.
 
 
-![The image shows the creation of two VPC](image/images/vpc-settings.png)
+![Screenshot showing two VPCs created for the peering exercise](image/images/vpc-settings.png)
 
-![The image shows the creation of two VPC](image/images/vpc-settings2.png)
+![Screenshot showing two VPCs created for the peering exercise](image/images/vpc-settings2.png)
 
 2. Navigate to the "Peering Connections" option on the left sidebar.
 
@@ -481,7 +468,7 @@ a) Upon clicking, You will be directed to the VPC Peering Page.
 b) From there, proceed to click on the "Create Peering Connection" button.
 
 
-![The image shows the creation of peering connection](image/images/create-peering-connection.png)
+![Screenshot showing the creation of peering connection](image/images/create-peering-connection.png)
 
 
 3. Now, provide a name for the VPC Peering connection.
@@ -497,11 +484,11 @@ d) Next, select the accepter VPC
 e) Proceed by clicking on the "Create Peering Connection" button.
 
 
-![The image shows the create peering connection](image/images/peering-connection-setting-accepter-requester.png)
+![Screenshot showing the creation of peering connection](image/images/peering-connection-setting-accepter-requester.png)
 
 Then you 'll see this,
 
-![The image shows the vpc peering](image/images/my-1st-vpc-peering.png)
+![Screenshot showing the vpc peering](image/images/my-1st-vpc-peering.png)
 
 
 4. In the peering Connection page, locate the "Actions" option on the right side.
@@ -509,17 +496,17 @@ Then you 'll see this,
 a) Click on it, then select "Accept Request"
 
 
-![The image shows the vpc peering accept request](image/images/my-1st-vpc-peering2.png)
+![Screenshot showing the vpc peering accept request](image/images/my-1st-vpc-peering2.png)
 
 
 b) Click on Accept request.
 
-![The image shows the accept vpc peering request](image/images/accept-vpc-connection-peering-request.png)
+![Screenshot showing the accept vpc peering request](image/images/accept-vpc-connection-peering-request.png)
 
 
 5. Now, click on Main route table ID of the accepter VPC
 
-![The image shows the accepter vpc peering request](image/images/accepter-vpc.png)
+![Screenshot showing the accepter vpc peering request](image/images/accepter-vpc.png)
 
 
 6. Choose the route table.
@@ -529,11 +516,11 @@ a) then navigate to the "Routes" section
 b) Click on "Edit route".
 
 
-![The image shows the Edit route](image/images/route-tables-edit-route.png)
+![Screenshot showing the Edit route](image/images/route-tables-edit-route.png)
 
 c) Click on add route.
 
-![The image shows the add route](image/images/edit-route.png)
+![Screenshot showing the add route](image/images/edit-route.png)
 
 7. Go to the VPC page
 
@@ -544,27 +531,27 @@ b) in the details tab, you'll find the IPV4 CIDR. (in this case-192.168.0.0./16)
 c) Copy this CIDR and paste it in the "Destination" field when adding a route.
 
 
-![The image shows the CIDR IPV4 destination](image/images/ipv4-cidr-destination.png)
+![Screenshot showing the CIDR IPv4 destination](image/images/ipv4-cidr-destination.png)
 
 d) In the target, choose VPC Peering and then choose the peering connection I have created. Click on save changes.
 
 
-![The image shows the vpc peering, edit routes](image/images/edit-route-peering-connection.png)
+![Screenshot showing the vpc peering, edit routes](image/images/edit-route-peering-connection.png)
 
 
 8. Now, copy the IPV4 CIDR of the accepter VPC (in this case-172.16.0.0/16)
 
-![The image shows the CIDR IPV4 accepter VPC](image/images/ipv4-cidr-accepter-vpc.png)
+![Screenshot showing the CIDR IPv4 accepter VPC](image/images/ipv4-cidr-accepter-vpc.png)
 
 9. Now, click on Main route table ID of the requester VPC.
 
-![The image shows the main route table ID of the requester VPC](image/images/main-route-table-id.png)
+![Screenshot showing the main route table ID of the requester VPC](image/images/main-route-table-id.png)
 
 
 10. Choose the route table, then navigate to the "Routes" section Click on "Edit route"
 
 
-![The image shows the route table "edit route"](image/images/routes-section-edit-route.png)
+![Screenshot showing the route table "edit route"](image/images/routes-section-edit-route.png)
 
 
 11. Click on add route.
@@ -579,7 +566,7 @@ c) Then choose the peering connection I have created.
 The connection has been successfully established. Now, resources in the accepter VPC can connect to resources in the requester VPC, and vice versa.
 
 
-![The image shows the vpc1 and vpc2](image/images/vpc1-vpc2.png)
+![Screenshot showing the vpc1 and vpc2](image/images/vpc1-vpc2.png)
 
 VPC Peering allows direct communication between two VPCs using private IP addresses. Region compatibility VPC peering can be set up between VPCs in the same AWS region or different regions and the same AWS account or different AWS accounts.
 
@@ -605,21 +592,21 @@ For more reference, then go through the [Create a VPC Peering connection](https:
 
 Now, let's understand some more terms,
 
-# What is VPC endpoint?
+# What is a VPC endpoint?
 
-Think of a VPC endpoint like a dedicated,secure tunnel between the house (VPC) and a library (AWS service). Instead of going through the bustling streets (Public internet), I have a direct pathway from the home to the library. This pathway ensures that only me and authorized users can access the library's resources, like books or documents, without exposing them to outside risks. It's a private, efficient way to access what I need, keeping your data safe from prying eyes on the internet.
+A VPC endpoint connects a VPC to supported AWS services or endpoint services without requiring the same public internet route. For Amazon S3, a gateway endpoint adds routes to selected route tables. Access is still controlled by IAM policies, endpoint policies, bucket policies, and encryption settings.
 
 Let's understand the problem I were facing,
 
-When I will backing up data from an EC2 instance to an S3 bucket, it usually goes over the internet, whether the instance is in a public or private subnet. But if the data is sensitive, that means it's risky because hackers could try to get it while it's traveling over the internet.
+When an EC2 instance accesses S3 without a VPC endpoint, its traffic follows the routes configured for that subnet; a private subnet may send it through a NAT gateway. An S3 gateway endpoint can route S3 traffic privately without requiring an internet gateway or NAT gateway.
 
 
-![The image shows the backing up data from EC2 to S3](image/images/problem-aws-cloud.png)
+![Screenshot showing the backing up data from EC2 to S3](image/images/problem-aws-cloud.png)
 
 
-To avoid this risk, I can use something called VPC endpoints. These endpoint make a private connection between the VPC and S3, so the data doesn't have to go over the internet. This way, even sensitive data stays safe from hackers and other threats.
+An S3 gateway endpoint keeps this service traffic on the AWS network path rather than routing it through the public internet. It does not replace TLS, IAM permissions, bucket policies, or other security controls; use those controls to protect data and restrict access.
 
-![The image shows the vpc endpoint to S3](image/images/vpc-endpoint.png)
+![Screenshot showing the vpc endpoint to S3](image/images/vpc-endpoint.png)
 
 **Project Reflection:**
 
@@ -631,7 +618,7 @@ To avoid this risk, I can use something called VPC endpoints. These endpoint mak
 
 - Developed a deeper understanding of network architecture and cloud networking concepts through hands-on experimentation.
 
-- Recognized the important of network security measures, such as NAT gateway and VPC end points, in ensuring secure communication within cloud environments.
+- Reviewed how route tables, security groups, network ACLs, NAT gateways, and VPC endpoints affect network access.
 
-- Overall, the project offered valuable perspectives on the fundamentals of cloud networking and practical experience in deploying VPC infrastructure on AWS.
+- Built foundational familiarity with AWS VPC design and console-based network configuration.
 

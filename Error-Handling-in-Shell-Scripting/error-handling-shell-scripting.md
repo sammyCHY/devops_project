@@ -1,22 +1,22 @@
 # Error Handling in Shell Scripting
 
-Error handling is a crucial aspect of scripting that involves anticipating and managing errors that may occur during script execution. These errors that may occur during script execution. These errors could arise from various factors such as incorrect user input, unexpected system behaviour, or resources unavailability. Proper error handling is essential for improving the reliability, robustness, and usability of shell scripts
+Error handling is a crucial aspect of scripting that involves anticipating and managing errors that may occur during script execution. These errors that may occur during script execution. These errors could arise from various factors such as incorrect user input, unexpected system behavior, or resources unavailability. Proper error handling is essential for improving the reliability, robustness, and usability of shell scripts
 
 ### Implementing Error Handling
 
 When implementing error handling in shell scripting, it's essential to consider various scenarios and develop strategies to handling them effectively. Here are some key steps to think through and implement error handling:
 
-- ***Identity Potential Error:*** Begin by identifying potential sources of errors in my script, such as user input validation, command execution, or file operations. Anticipate scenario where errors may occur and how they could impact script execution.
+- **Identify potential errors:** Consider invalid input, failed commands, unavailable services, and file-operation errors. Decide how the script should respond to each case.
 
 - ***Use Conditional Statements:*** Utilize conditional statements (if, elif, else) to check for error conditions and respond accordingly. Evaluate the exit status ($?) of commands to determine whether they executed successfully or encountered an error.
 
-**Provide Information Message:** when errors occur, provide descriptive error message that clearly indicate what went wrong and how users can resolve the issue.
+**Provide an informative message:** When a command fails, report what failed and, where possible, explain a safe recovery step.
 
 **Handling S3 Bucket Existence Error**
 
 In the context of our script to create S3 buckets, an error scenario could arise if the bucket already exists when attempting to create it. To handle this error, I can modify the script to check if the bucket exists before attempting to create it. If the bucket already exists, I can display a message indicating that the bucket is already present.
 
-If you try to run your script more than once, you will end up creating more EC2 instances than required, and S3 bucket creation will fail because the bucket would already exist.
+Make provisioning scripts safe to rerun: check whether a resource already exists, use idempotent operations where possible, and avoid creating duplicate EC2 instances.
 
 So, you can be as creative as you like, by thinking about the different errors that occur during script execution and then handle each one carefully.
 

@@ -2,12 +2,12 @@
 
 # Introduction To CI/CD
 
-Continuous Integration and Continuous Delivery (CI/CD) is a set of best practices and methodologies that revolutionize the software development lifecycle by enhancing efficiency, reliability, and speed. CI/CD represents a seamless integration of automation and collaboration throughout the development process, aiming to deliver high-quality software consistently and rapidly. In the realm of CI, developers regularly integrated their code changes into a shared repository, triggering automated builds and tests to detect integration issues early. On the other hand, CD encompasses both Continuous Delivery and Continuous Deployment, ensuring that software is always in a deployable state and automating the deployment process for swift and reliable releases. The CI/CD pipeline fosters a culture of continuous improvement, allowing development, allowing development teams to iterate quickly, reduce manual interventions, and deliver software with confidence.
+Continuous integration (CI) validates changes through frequent integration, automated builds, and tests. Continuous delivery keeps verified changes ready for release; continuous deployment automatically releases qualifying changes. Jenkins can orchestrate these stages through pipeline jobs.
 
 
 # What is Jenkins
 
-Jenkins is widely employed as a crucial CI/CD tool for automating software development process. Teams utilize Jenkins to automate building, testing and deploying applications, streamlining the development lifecycle. With Jenkins pipelines, developers can define, version, and execute entire workflows as code, ensuring consistent and reproducible builds. Integration with version control systems allows Jenkins to trigger builds automatically upon code changes, facilitating early detection of issues and enabling teams to deliver high-quality software at a faster pace. Jenkins' flexibility, extensibility through plugins, and support for various tools make it a preferred choice for organizations aiming to implement efficient and automated DevOPs practices.
+Jenkins is an automation server that runs jobs and pipelines defined in configuration or code. It can connect to source-control systems, build and test applications, and publish artifacts. Jenkins administrators are responsible for securing the controller, agents, plugins, credentials, and network access.
 
 # Project Pre-requisite
 
@@ -21,7 +21,7 @@ By the end of this Project, learners should have;
 
 - Acquired proficiency in using Jenkins by mastering installation,configuration, and navigation through the Jenkins user interface, and gain hands-on experience in creating and managing Jenkins jobs.
 
-- Learned the end-to-end process of automating software builds, runnings automated tests, and deploying applications using Jenkins, fostering a practices in CI/CD processes, including parameterized builds, integration with external tools, and leveraging containerization technologies like Docker.
+- Learned the basic workflow for automating builds, running tests, and deploying sample applications with Jenkins, including pipeline configuration, tool integration, and Docker-based build steps.
 
 
 # Project Highlight
@@ -65,10 +65,10 @@ Now that I have an idea what Jenkins, let's dive in to installing Jenkins
 ```
 sudo apt update
 ```
-![The Image shows the platform update by using sudo apt update](image/images/sudo-apt-update1.png)
+![Screenshot showing the platform update by using sudo apt update](image/images/sudo-apt-update1.png)
 
 
-![The Image shows the platform update by using sudo apt update](image/images/sudo-apt-update1.png)
+![Screenshot showing the platform update by using sudo apt update](image/images/sudo-apt-update1.png)
 
 Install JDK
 
@@ -77,7 +77,7 @@ Install JDK
 sudo apt install default-jdk-headless
 ```
 
-![The Image shows the default jdk headless](image/images/sudo-apt-install-default-jdk-headless1.png)
+![Screenshot showing the default jdk headless](image/images/sudo-apt-install-default-jdk-headless1.png)
 
 
 ### *Install Jenkins*
@@ -92,11 +92,11 @@ sudo apt-get update
 sudo apt-get install jenkins
 ```
 
-![The Image shows the Installation of Jenkins](image/images/wget1.png)
+![Screenshot showing Jenkins installation process](image/images/wget1.png)
 
-![The Image shows the Installation of Jenkins](image/images/wget2.png)
+![Screenshot showing Jenkins installation process](image/images/wget2.png)
 
-![The Image shows the Installation of Jenkins](image/images/wget3.png)
+![Screenshot showing Jenkins installation process](image/images/wget3.png)
 
 The command installs Jenkins. It involves importing the Jenkins GPG key for package verification, adding the Jenkins repository to the system's sources, updating packages lists, and finally, installing Jenkins through the package manager (apt-get).
 
@@ -105,13 +105,13 @@ The command installs Jenkins. It involves importing the Jenkins GPG key for pack
 ```
 sudo systemctl status jenkins
 ```
-![The Image shows the Installation status of the Jenkins](image/images/sudo-systemctl-status-jenkins.png)
+![Screenshot showing the Installation status of the Jenkins](image/images/sudo-systemctl-status-jenkins.png)
 
 **On my Jenkins instance, create ne inbound rules for port 8080 in the security group**
 
 By default, jenkins listens on port 8080, I will need create an inbound rule for this in the security group of my jenkins instance.
 
-![The Image shows the ](image/images/security-inbound-rule.png)
+![Screenshot showing the](image/images/security-inbound-rule.png)
 
 **Set up Jenkins On The Web Console**
 
@@ -121,34 +121,34 @@ http://public_ip_address:8080
 ii. On my Jenkins instance, check
 "/var/lib/jenkins/secrets/initialAdminPassword" to know my password.
 
-![The Image shows the Unlock Jenkins](image/images/unlock-jenkins.png)
+![Screenshot showing the Unlock Jenkins](image/images/unlock-jenkins.png)
 
 
-![The Image shows the Unlock Jenkins access](image/images/jenkins-log-access.png)
+![Screenshot showing the Unlock Jenkins access](image/images/jenkins-log-access.png)
 
 
 iii. Installed suggested plugins
 
 
-![The Image shows the installed Jenkins Plugins](image/images/install-plugins-jenkins.png)
+![Screenshot showing the installed Jenkins Plugins](image/images/install-plugins-jenkins.png)
 
 
 iv. Create a user account
 
 
-![The Image shows the installed Jenkins Plugins](image/images/jenkins-login-details.png)
+![Screenshot showing the installed Jenkins Plugins](image/images/jenkins-login-details.png)
 
 
-![The Image shows the installed Jenkins Plugins](image/images/jenkins-login-details1.png)
+![Screenshot showing the installed Jenkins Plugins](image/images/jenkins-login-details1.png)
 
 
-![The Image shows the installed Jenkins configuration](image/images/instance-configuration.png)
+![Screenshot showing the installed Jenkins configuration](image/images/instance-configuration.png)
 
 
-![The Image shows the Jenkins configuration is ready](image/images/jenkins-is-ready.png)
+![Screenshot showing the Jenkins configuration is ready](image/images/jenkins-is-ready.png)
 
 
 v. Log in to jenkins console.
 
 
-![The Image shows the Jenkins console](image/images/jenkins-console.png)
+![Screenshot showing the Jenkins console](image/images/jenkins-console.png)

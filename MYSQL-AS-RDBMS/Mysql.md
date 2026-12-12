@@ -98,16 +98,16 @@ The command below:
 
 In this example above, a machine that is trying to access a web site using web browser or simply `curl` command is a client and it sends HTTO requests to a web server (Apache,Nginx,IIs or any other) over the internet.
 
-If we extend this concept further and add a Database Server to our architecture, we can get some discription below.
+If we extend this concept further and add a Database Server to our architecture, we can get some description below.
 
 Client---Internet---Web_server---local_network---data_base (DB-Server)
 
 `$ curl -Iv www.google.com`
 
-![The image shows the response from remote server](Image/Images/CURL_IV.png)
+![Screenshot showing the response from remote server](Image/Images/CURL_IV.png)
 
 
-![The image shows the response from remote server](Image/Images/curl_iv2.png)
+![Screenshot showing the response from remote server](Image/Images/curl_iv2.png)
 
 
 
@@ -120,13 +120,13 @@ To demonstrate a basic client-server using MySQL RDBMS, the prompt below is the 
 - `server A name - MySQL Server`
 - `Server B name - MySQL Client`
 
-![The image shows the two virtual server](Image/Images/two-virtual-based-server.png)
+![Screenshot showing the two virtual server](Image/Images/two-virtual-based-server.png)
 
 
 By default both of the EC2 virtual servers are located in the same local virtual network, so they can communicate to each other using **local IP addresses**. I have to use `MySQL Server's` local IP address to connect from `MySQL Client`. *MySQL servers uses TCP port 3306 by default*, therefore, I have to open it by creating a new entry in **Inbound rules** in *MySQL server*  Security Groups. For extra security, I will not allow all IP addresses to reach *MySQL server* - allow access only to the specific local IP address of the *MySQL client*
 
 
-![The image shows the addition of IP the Inbound rule](Image/Images/inbound_rule.png)
+![Screenshot showing the addition of IP the Inbound rule](Image/Images/inbound_rule.png)
 
 
 To configure MySQL server to allow connections from remote hosts.
@@ -135,16 +135,16 @@ run the command below.
 
 `sudo vi /etc/mysql.conf.d/mysql.cnf`
 
-**Replace** `127.0.0.1` to `0.0.0.0` like the image below
+Set `bind-address` to `0.0.0.0` only when remote clients must connect, as shown below. This makes MySQL listen on all network interfaces, so restrict port 3306 in the host firewall and security group to the application server or another trusted source.
 
-![The image shows the MySQL server configuration](Image/Images/sudo_vi_config.png)
+![Screenshot showing the MySQL server configuration](Image/Images/sudo_vi_config.png)
 
 
 `Show databases`
 
 Image below shows the fully functionally Mysql Client-server set up.
 
-![The image shows the functional mysql-client-server](Image/Images/show_database1.png)
+![Screenshot showing the functional MySQL-client-server](Image/Images/show_database1.png)
 
 
 

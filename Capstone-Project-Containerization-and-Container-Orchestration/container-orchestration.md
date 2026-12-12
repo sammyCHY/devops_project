@@ -22,14 +22,14 @@ Task 1: Set up your project
 ```
 mkdir my-project
 ```
-![The Image shows the creation of project directory](image/images/my-project-directory.png)
+![Screenshot showing the project directory created for the containerization lab](image/images/my-project-directory.png)
 
 2. I have to move into the directory:
 
 ```
 cd my-project
 ```
-![The Image shows to move into the project directory](image/images/cd-my-project.png)
+![Screenshot showing terminal navigation into the project directory](image/images/cd-my-project.png)
 
 
 ## 2. Create the HTML File (index.html)
@@ -58,10 +58,10 @@ cd my-project
 </html>
 ```
 
-![The Image shows the creation of index.html file](image/images/index.html.png)
+![Screenshot showing the `index.html` source file](image/images/index.html.png)
 
 
-![The Image shows the creation of index.html file](image/images/index.html1.png)
+![Screenshot showing the `index.html` source file](image/images/index.html1.png)
 
 - Save the file.
 
@@ -93,10 +93,10 @@ p {
 }
 ```
 
-![The Image shows the creation of styles.css styles](image/images/styles-css.png)
+![Screenshot showing the `styles.css` stylesheet](image/images/styles-css.png)
 
 
-![The Image shows the creation of styles.css styles](image/images/styles-css1.png)
+![Screenshot showing the `styles.css` stylesheet](image/images/styles-css1.png)
 
 
 # Task 2: Initialize Git
@@ -128,11 +128,11 @@ EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 ```
 
-![The Image shows the creation of Dockerfile](image/images/dockerfile.png)
+![Screenshot showing the Dockerfile used to build the application image](image/images/dockerfile.png)
 
 - Copy your HTML and CSS files into the Nginx HTML directory. (Use ChatGPT to generate a basic HTML and CSS code for a simple web application)
 
-![The Image shows the creation of Dockerfile, index.html file, css file](image/images/ls-directory.png)
+![Screenshot showing the project directory with its Dockerfile, HTML, and CSS files](image/images/ls-directory.png)
 
 To build an image from this Dockerfile, navigate to the directory containing the file and run:
 
@@ -140,7 +140,7 @@ To build an image from this Dockerfile, navigate to the directory containing the
 docker build -t dockerfile .
 ```
 
-![The Image shows the docker build -t "Dockerfile"](image/images/my-project-sudo-docker-build-t-dockerfile.png)
+![Screenshot showing the Docker image build command and output](image/images/my-project-sudo-docker-build-t-dockerfile.png)
 
 
 # Task 5: Push to Docker Hub
@@ -153,11 +153,11 @@ Step 1: Create a Docker Hub Account
 
 1. Go to [Docker Hub](https://hub.docker.com/)
 
-![The Image shows the creation of Docker-hub account](image/images/docker-hub-account.png)
+![Screenshot showing the Docker Hub account setup page](image/images/docker-hub-account.png)
 
 - Push my Docker image to Docker Hub.
 
-![The Image shows the Docker images](image/images/docker-images.png)
+![Screenshot showing Docker images available on the local machine](image/images/docker-images.png)
 
 To run a container based on the custom NGINX image we created with a dockerfile, run the command.
 
@@ -165,15 +165,15 @@ To run a container based on the custom NGINX image we created with a dockerfile,
 docker run -p 8080:80 dockerfile
 ```
 
-![The Image shows the docker run -p 8080:80 dockerfile](image/images/docker-run-p.png)
+![Screenshot showing the Docker container running with host port 8080 mapped to container port 80](image/images/docker-run-p.png)
 
 
 - Create a repository in a "Docker Hub"
 
-![The Image shows the repository on a docker hub ](image/images/docker-hub-repository.png)
+![Screenshot showing the Docker Hub repository for the sample image](image/images/docker-hub-repository.png)
 
 
-![The Image shows the repository on a docker hub ](image/images/docker-hub-repository1.png)
+![Screenshot showing the Docker Hub repository for the sample image](image/images/docker-hub-repository1.png)
 
 - Tag Your Docker Image Before Pushing, ensure that my Docker image is appropriately tagged. I typically tag my Image with my Docker Hub username and the repository name.
 
@@ -181,12 +181,12 @@ docker run -p 8080:80 dockerfile
 docker tag <your-image-name> <your-dockerhub-username>/<your-repository-name>:<tag>
 ```
 
-![The Image shows the docker tag](image/images/docker-tag-dockerfile.png)
+![Screenshot showing the Docker image tag used for publishing](image/images/docker-tag-dockerfile.png)
  
 
 - Docker login
 
-![The Image shows the docker login](image/images/docker-login.png)
+![Screenshot showing the Docker login](image/images/docker-login.png)
 
 - Push my image to docker hub
 
@@ -195,7 +195,7 @@ docker tag <your-image-name> <your-dockerhub-username>/<your-repository-name>:<t
 docker push <your-dockerhub-username>/<your-repository-name>:<tag>
 ```
 
-![The Image shows the docker pushed images](image/images/docker-pushed-images.png)
+![Screenshot showing the Docker pushed images](image/images/docker-pushed-images.png)
 
 
 # Task 6: Set up a Kind Kubernetes Cluster
@@ -210,7 +210,7 @@ docker push <your-dockerhub-username>/<your-repository-name>:<tag>
    ```
    docker --version
    ```
-   ![The Image shows the docker version](image/images/docker-version.png)
+   ![Screenshot showing the Docker version](image/images/docker-version.png)
 
 2. Kubectl:
 
@@ -227,7 +227,7 @@ docker push <your-dockerhub-username>/<your-repository-name>:<tag>
   kubectl version --client
   ```
 
-![The Image shows the kubectl version client](image/images/kubectl-version-client.png)
+![Screenshot showing the kubectl version client](image/images/kubectl-version-client.png)
 
 
 ## Step 2: Install Kind (Kubernetes in Docker)
@@ -236,7 +236,7 @@ docker push <your-dockerhub-username>/<your-repository-name>:<tag>
   
    - Download kind:
 
-   ![The Image shows the install kind "Kubernetes in Docker"](image/images/download-kind.png)
+   ![Screenshot showing installation of kind, the Kubernetes cluster tool](image/images/download-kind.png)
 
 
    - Make it executable:
@@ -245,12 +245,12 @@ docker push <your-dockerhub-username>/<your-repository-name>:<tag>
    chmod +x ./kind
    ```
    
-   ![The Image shows the "kind" to be executable](image/images/chmod-kind.png)
+   ![Screenshot showing execute permissions set on the kind binary](image/images/chmod-kind.png)
 
 
 - Move it to a directory in my system Path:
 
-![The Image shows the move the kind to directory](image/images/sudo-mv-kind.png)
+![Screenshot showing the kind binary moved into the executable path](image/images/sudo-mv-kind.png)
 
 2. ## Install Using Package Manager
 
@@ -263,7 +263,7 @@ docker push <your-dockerhub-username>/<your-repository-name>:<tag>
 kind version
 ```
 
-![The Image shows the  kind --version](image/images/kind-version.png)
+![Screenshot showing the installed kind version](image/images/kind-version.png)
 
 
 - Create a Kind Cluster.
@@ -278,7 +278,7 @@ To create a basic Kubernetes cluster, run:
 kind create cluster --name my-kind-cluster
 ```
 
-![The Image shows the  basic kubernetes cluster](image/images/my-kind-cluster.png)
+![Screenshot showing the local Kubernetes cluster status](image/images/my-kind-cluster.png)
 
 
 # Task 7: Deploy to Kubernetes
@@ -296,7 +296,7 @@ kubectl version --client
 kubectl get nodes
 ```
 
-![The Image shows the kubectl get nodes](image/images/kubectl-get-nodes.png)
+![Screenshot showing the Kubernetes node list from `kubectl get nodes`](image/images/kubectl-get-nodes.png)
 
 - Create a Kubernetes Deployment YAML file specifying the image and desired replicas.
 
@@ -331,7 +331,7 @@ spec:
 ```
 
 
-![The Image shows the deployment configuration of the yaml file](image/images/deployment-yaml.png)
+![Screenshot showing the Kubernetes Deployment manifest](image/images/deployment-yaml.png)
 
 - Save the file as `deployment.yaml`
 
@@ -377,7 +377,7 @@ metadata: Contains metadata for the Deploment, including the name of the Deploym
 kubectl apply -f deployment.yaml
 ```
 
-![The Image shows the application of kubernetes cluster](image/images/kubectl-apply-deployment.png)
+![Screenshot showing Kubernetes resources applied to the cluster](image/images/kubectl-apply-deployment.png)
 
 
 - Verify that the deployment is created:
@@ -386,7 +386,7 @@ kubectl apply -f deployment.yaml
 kubectl get deployments
 ```
 
-![The Image shows to verify if the deployment is created ](image/images/kubectl-get-deployments.png)
+![Screenshot showing verification of the Deployment status](image/images/kubectl-get-deployments.png)
 
 - Check the pods created by the deployment:
 
@@ -394,7 +394,7 @@ kubectl get deployments
 kubectl get pods
 ```
 
-![The Image shows to the pods created by the deployment](image/images/kubectl-get-pods.png)
+![Screenshot showing Pods created by the Deployment](image/images/kubectl-get-pods.png)
 
 
 
@@ -431,10 +431,10 @@ spec:
 
 ```
 
-![The Image shows to the service.yaml configuration](image/images/nano-service-yaml1.png)
+![Screenshot showing Kubernetes Service manifest configuration](image/images/nano-service-yaml1.png)
 
 
-![The Image shows to the service.yaml configuration](image/images/service-yaml.png)
+![Screenshot showing Kubernetes Service manifest configuration](image/images/service-yaml.png)
 
 
 The provided YAML snippet defines a Kubernetes Service for exposing "my-project" application to the external world. Let's break down the key components:
@@ -475,14 +475,14 @@ The provided YAML snippet defines a Kubernetes Service for exposing "my-project"
 ```
 kubectl apply -f service.yaml
 ```
-![The Image shows to the service.yaml configuration](image/images/kubectl-apply-service-yaml.png)
+![Screenshot showing Kubernetes Service manifest configuration](image/images/kubectl-apply-service-yaml.png)
 
 
 - Apply the service to my cluster.
 
 - Verify the service has been created
 
-![The Image shows to verify the creation of the service](image/images/kubectl-get-svc.png)
+![Screenshot showing verification of the Kubernetes Service](image/images/kubectl-get-svc.png)
 
  Check Service Details
 
@@ -492,7 +492,7 @@ kubectl apply -f service.yaml
 kubectl describe svc my-project
 ```
 
-![The Image shows to detailed information about the service](image/images/kubectl-describe-svc-my-project.png)
+![Screenshot showing the Kubernetes Service details](image/images/kubectl-describe-svc-my-project.png)
 
 
 # Task 9: Access the Application
@@ -512,7 +512,7 @@ To Access my application locally by forwarding a port to my Kubernetes Service, 
 kubectl get svc
 ```
 
-![The Image shows the list of service in my cluster](image/images/kubectl-get-svc1.png)
+![Screenshot showing Services in the Kubernetes cluster](image/images/kubectl-get-svc1.png)
 
 ## Step 2: Port Forward to the Service
 
@@ -536,7 +536,7 @@ Explanation:
 `Forwarding from 127.0.0.1:8080 -> 80`
 
 
-![The Image shows the port forward to the service](image/images/kubectl-port-forward.png)
+![Screenshot showing a `kubectl port-forward` session for the Service](image/images/kubectl-port-forward.png)
 
 
 Step 3: Access the Application in my web browser
@@ -550,7 +550,7 @@ http://localhost:8080
 2. The simple frontend application should display.
 
 
-![The Image shows the frontend application browser](image/images/frontend-application-browser.png)
+![Screenshot showing the sample frontend application in a browser](image/images/frontend-application-browser.png)
 
 
 

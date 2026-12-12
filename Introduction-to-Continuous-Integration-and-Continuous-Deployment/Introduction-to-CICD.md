@@ -9,7 +9,7 @@ Introduction course on GitHub Actions and Continuous Integration/Continuous Depl
 
 # Why is This Relevant for Learners?
 
-![The image shows the CID Actions](image/images/CID-Action.png)
+![Screenshot showing the CID Actions](image/images/CID-Action.png)
 
 
 For an example, Imagine you're a chef in a busy restaurant. Every dish you prepare is like a piece of software code. Without a systematic approach, you might end up with orders being mixed up, dishes taking too long to prepare, or worse, the quality of the food being inconsistent. This is where a well-organized kitchen, with clear processes and automation (like having appliances that precisely time and cook parts of the dishes), comes into play. In software development, CI/CD is akin to this efficient kitchen. It ensures that your 'dishes'(software builds) are consistently 'cooked'(built, tested, and deployed) with precision and efficiency. By learning GitHub Actions and CI/CD, you're essentially learning how to set up and manage your high-tech kitchen in the software world, allowing you to serve 'dishes' faster, with higher quality, and with fewer 'kitchen mishaps' (bugs and deployment issues).
@@ -174,12 +174,12 @@ This course will help me understand and implement these practices, making my sof
 
     - Create a new repository on GitHub.
 
-![The Image shows the creation of new repository](image/images/new-repository-Github.png)
+![Screenshot showing the creation of new repository](image/images/new-repository-Github.png)
 
 
     - Clone it to your local machine.
 
-![The Image shows the cloning to the local machine](image/images/git-clone-repository.png)
+![Screenshot showing the cloning to the local machine](image/images/git-clone-repository.png)
 
 # 2. Create a Simple Node.js Application:
 
@@ -201,11 +201,11 @@ For Windows you use this site [node.js window installation](https://nodejs.org/e
 [Steps to install npm and node.js in the window](https://phoenixnap.com/kb/install-node-js-npm-on-windows)
 
 
-![The Image shows the installation of node.js using snap package manager](image/images/node-js-installation.png)
+![Screenshot showing the installation of Node.js using snap package manager](image/images/node-js-installation.png)
     
 After the window installation of `npm` then restart the terminal or the system and then initialize `npm` by running `npm init`in the terminal, immediately you run the command `package.json` will be installed automatically.
 
-![The Image shows the package.json installed](image/images/package-json.png)
+![Screenshot showing the package.JSON installed](image/images/package-json.png)
 
 
  ### Bellow is the practice to install `npm` and `node.js` in the server
@@ -230,14 +230,14 @@ Key Features of `nvm`
 
     - Remove versions of Node.js that you no longer need.
 
-[the Image shows the `nvm` link for installation](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating)
+[nvm installation instructions](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating)
 
 Once you have access to the site then scroll down to `Installing and Updating` and copy either of the two command below and run it on the terminal linked to your Linux Ubuntu.
 
-![The Image shows the link to deploy nvm in the server or system](image/images/nvm.png)
+![Screenshot showing the link to deploy nvm in the server or system](image/images/nvm.png)
 
 
-![The Image shows the site channel to deploy nvm in the server or system via Github link](image/images/install-nvm2.png)
+![Screenshot showing the site channel to deploy nvm in the server or system via GitHub link](image/images/install-nvm2.png)
 
 
 `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash`
@@ -247,7 +247,7 @@ Once you have access to the site then scroll down to `Installing and Updating` a
 
 Below are the installation of the `nvm` on the terminal.
 
-![The Image shows the nvm deployment](image/images/nvm.png)
+![Screenshot showing the nvm deployment](image/images/nvm.png)
 
 After the Installation you have to restart the terminal or exit and reload.
 If you want to re-open a new terminal you can use a shortcut keys command like:
@@ -256,15 +256,15 @@ If you want to re-open a new terminal you can use a shortcut keys command like:
 
 After re-opening of the new terminal then, re-enter the `nvm` on the terminal.
 
-![The Image shows the installed nvm](image/images/nvm-installed1.png)
+![Screenshot showing the installed nvm](image/images/nvm-installed1.png)
 
-![The Image shows the installed nvm](image/images/nvm-installed2.png)
+![Screenshot showing the installed nvm](image/images/nvm-installed2.png)
 
-![The Image shows the installed nvm](image/images/nvm-installed3.png)
+![Screenshot showing the installed nvm](image/images/nvm-installed3.png)
 
-![The Image shows the installed nvm](image/images/nvm-installed4.png)
+![Screenshot showing the installed nvm](image/images/nvm-installed4.png)
 
-![The Image shows the installed nvm](image/images/nvm-installed5.png)
+![Screenshot showing the installed nvm](image/images/nvm-installed5.png)
 
  
 - Create a simple server using Express.js to serve a static web page.
@@ -298,7 +298,7 @@ app.listen(port, () => {
   console.log(`App listening at http://localhost:${port}`);
 });
 ```
- ![The image of express.js snippet](image/images/express-js.png)
+ ![Screenshot showing of express.js snippet](image/images/express-js.png)
 
 
 # 3. Writing Your First GitHub Action Workflow:
@@ -313,13 +313,13 @@ Below are the steps to follow:
 
     - Click on the action in the upper interface.
 
-![The Image shows the selection of github workflow](image/images/git-workflow1.png)
+![Screenshot showing the selection of GitHub workflow](image/images/git-workflow1.png)
 
 2. Create the `.github`Directory.
 
     - Click on the "set up a workflow yourself"
 
-![The Image shows the selection of github action workflow](image/images/git-workflow2.png)
+![Screenshot showing the selection of GitHub Actions workflow](image/images/git-workflow2.png)
 
 
 ### Add a workflow file (e.g., `nodejs.yml`).
@@ -367,10 +367,10 @@ jobs:
 
 ```
 
-![The Image shows the workflow file](image/images/node-js-yaml.png)
+![Screenshot showing the workflow file](image/images/node-js-yaml.png)
 
 
-![The Image shows the workflow file](image/images/node-js-wokflow-build-successful.png)
+![Screenshot showing the workflow file](image/images/node-js-wokflow-build-successful.png)
 
 
 ### Explanation:
